@@ -1,0 +1,29 @@
+## The `.status` directory
+
+The directory _.status_ exists as a sub-directory to the file system root.
+
+The file contains global Memory Process File System status and configuration settings not related to individual processes. The status and settings are exposed as files - please find them listed below:
+
+* **cache_file_enable:** in-memory caching of memory pages when reading/writing memory - **read/write**
+* **config_printf_enable:** enable various informational texts in the console window - **read/write**
+* **config_printf_v:** enable verbosity level 1 - **read/write**
+* **config_printf_vv:** enable verbosity level 2 - **read/write**
+* **config_printf_vvv:** enable verbosity level 3 - **read/write**
+* **config_refresh_enable:** is memory/process list refresh enabled (only applies to read/write capable memory acquisition devices) - **read**
+* **config_refresh_tick_period_ms:** tick period in ms for refresh functionality - **read/write**
+* **config_refresh_read:** refresh timeout for read cache - **read/write**
+* **config_refresh_tlb:** refresh timeout for page table cache - **read/write**
+* **config_refresh_proc_partial:** refresh timeout for process list - **read/write**
+* **config_refresh_proc_total:** refresh timeout for process list - **read/write**
+* **native_max_address:** max physical address of target system/memory acquisition device - **read**
+* **native_max_iosize:** max read size per pass supported by memory acquisition device - **read**
+* **statistics:** various internal statistics - **read**
+
+### Example
+
+The example show the status directory and its contents. The statistics file content is generated from various statistics - such as internal cache hits/misses. It is also possible to check and alter various settings. The example shows enabling verbosity by editing the file _config_printf_enable_ and looking at the maximum physical address of the target system.
+
+[[resources/root_status.png]]
+
+### For Developers
+The _.status_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_status.c_ in the _vmm_ project. In addition of being responsible for global status and configuration settings it's responsible for per-process status and configuration settings.

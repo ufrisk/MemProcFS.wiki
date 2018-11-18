@@ -1,0 +1,23 @@
+## Developing native C .DLL plugins
+
+Developing native C .DLL plugins allows for the addition of highly efficient custom parsing functionality to be dropped in the plugin directory. The Memory Process File System will try to load the module. If the module so chooses it may register one or more callback directories both in the root directory and per-process directories.
+
+The plugin .DLLs should be placed in the plugins directory and be named on the form `m_*.dll` in order for them to be loaded. They must also export the function _InitializeVmmPlugin_ function as per below:
+
+```C
+__declspec(dllexport)
+VOID InitializeVmmPlugin(_In_ PVMMDLL_PLUGIN_REGINFO pRegInfo)
+{
+    if(0 == (pRegInfo->fTargetSystem & (VMMDLL_TARGET_UNKNOWN_X64 | VMMDLL_TARGET_WINDOWS_X64))) { return; }
+    strcpy_s(pRegInfo->reg_info.szModuleName, 32, "vmemd");     // module name - 'vmemd'.
+    pRegInfo->reg_info.fProcessModule = TRUE;                   // module shows in process directory.
+    pRegInfo->reg_fn.pfnList = VMemD_List;                      // List function supported.
+    pRegInfo->reg_fn.pfnRead = VMemD_Read;                      // Read function supported.
+    pRegInfo->reg_fn.pfnWrite = VMemD_Write;                    // Write function supported.
+    pRegInfo->pfnPluginManager_Register(pRegInfo);              // Register with the plugin maanger.
+}
+```
+
+The above example is taken from the example plugin _m_vmemd.dll_ which registers itself in every per-process directory as _vmemd_. All struct definitions and API callback functionality may be found in the `vmmdll.h` header file. The plugin must implement a `List` function and a `Read` function. The `Write` and `Close` functions are optional.
+
+It is recommended that each native plugin first checks whether it supports the target system being analyzed before registering anything with the Plugin Manager.

@@ -55,6 +55,7 @@ def VmmPy_ProcessGetMemoryMapEntry(pid, va, is_identify_modules = False):
 def VmmPy_ProcessGetModuleMap(pid):
 def VmmPy_ProcessGetModuleFromName(pid, module_name):
 def VmmPy_ProcessGetInformation(pid):
+def VmmPy_ProcessListInformation():
 def VmmPy_ProcessGetEAT(pid, module_name):
 def VmmPy_ProcessGetIAT(pid, module_name):
 def VmmPy_ProcessGetDirectories(pid, module_name):

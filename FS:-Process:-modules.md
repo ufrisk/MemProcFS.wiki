@@ -4,6 +4,8 @@ The directory _modules_ exists as a sub-directory in each process directory.
 
 The _modules_ directory contains one sub-directory for each loaded module (.DLLs and EXEs)
 
+For _kernel_ "processes" such as the System process in Windows (PID 4) the directory will contain loaded drivers (.SYS-files and .DLLs)
+
 Each module directory contains a number of informational files related to the loaded module. The files and their contents are listed below:
 
 * **base:** base virtual address of the module.

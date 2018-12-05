@@ -9,6 +9,7 @@ The file contains global Memory Process File System status and configuration set
 * **config_printf_v:** enable verbosity level 1 - **read/write**
 * **config_printf_vv:** enable verbosity level 2 - **read/write**
 * **config_printf_vvv:** enable verbosity level 3 - **read/write**
+* **config_process_show_terminated:** show terminated processes - **read/write**
 * **config_refresh_enable:** is memory/process list refresh enabled (only applies to read/write capable memory acquisition devices) - **read**
 * **config_refresh_tick_period_ms:** tick period in ms for refresh functionality - **read/write**
 * **config_refresh_read:** refresh timeout for read cache - **read/write**

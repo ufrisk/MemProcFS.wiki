@@ -8,13 +8,18 @@ The plugin .DLLs should be placed in the plugins directory and be named on the f
 __declspec(dllexport)
 VOID InitializeVmmPlugin(_In_ PVMMDLL_PLUGIN_REGINFO pRegInfo)
 {
-    if(0 == (pRegInfo->fTargetSystem & (VMMDLL_TARGET_UNKNOWN_X64 | VMMDLL_TARGET_WINDOWS_X64))) { return; }
+    if((pRegInfo->magic != VMMDLL_PLUGIN_REGINFO_MAGIC) || (pRegInfo->wVersion != VMMDLL_PLUGIN_REGINFO_VERSION)) { return; }
+    // Ensure that the plugin support the memory model that is used. The plugin
+    // currently supports the 64-bit x64 and 32-bit x86 and x86-pae memory models.
+    if(!((pRegInfo->tpMemoryModel == VMMDLL_MEMORYMODEL_X64) || (pRegInfo->tpMemoryModel == VMMDLL_MEMORYMODEL_X86) || (pRegInfo->tpMemoryModel == VMMDLL_MEMORYMODEL_X86PAE))) { return; }
+    // It is also possible to detect on the system - but no need in the 'vmemd' plugin.
+    // if((pRegInfo->tpSystem != VMM_SYSTEM_WINDOWS_X64) && (pRegInfo->tpSystem != VMM_SYSTEM_WINDOWS_X86)) { return; }
     strcpy_s(pRegInfo->reg_info.szModuleName, 32, "vmemd");     // module name - 'vmemd'.
     pRegInfo->reg_info.fProcessModule = TRUE;                   // module shows in process directory.
     pRegInfo->reg_fn.pfnList = VMemD_List;                      // List function supported.
     pRegInfo->reg_fn.pfnRead = VMemD_Read;                      // Read function supported.
     pRegInfo->reg_fn.pfnWrite = VMemD_Write;                    // Write function supported.
-    pRegInfo->pfnPluginManager_Register(pRegInfo);              // Register with the plugin maanger.
+    pRegInfo->pfnPluginManager_Register(pRegInfo);              // Register with the plugin manager.
 }
 ```
 

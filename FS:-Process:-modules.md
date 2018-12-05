@@ -6,7 +6,7 @@ The _modules_ directory contains one sub-directory for each loaded module (.DLLs
 
 For _kernel_ "processes" such as the System process in Windows (PID 4) the directory will contain loaded drivers (.SYS-files and .DLLs)
 
-Each module directory contains a number of informational files related to the loaded module. The files and their contents are listed below:
+Each module directory contains a number of informational files and directories related to the loaded module. The files and directories and their contents are listed below:
 
 * **base:** base virtual address of the module.
 * **directories:** information about the 16 data directories in the PE/MZ header.
@@ -15,8 +15,10 @@ Each module directory contains a number of informational files related to the lo
 * **import:** functions imported by the module and their corresponding modules.
 * **sections:** sections of the module.
 * **size:** size of the module.
+* **directoriesd:** directory containing a file for each of the 16 data directories.
+* **sectionsd:** directory containing a file for each section.
 
-All files in the individual module directories are read-only.
+Files in the individual module directories are read-only. Files in the **directoriesd** and **sectionsd** sub-directories are writable if a write-capable memory acquisition device is used.
 
 ### Example
 

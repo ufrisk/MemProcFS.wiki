@@ -9,8 +9,8 @@ The files and their functions are listed below:
 * **map:** memory map constructed from walking the actual page tables.
 * **name:** name of the process.
 * **pid:** process identifier (pid).
-* **pml4:** page directory base (PML4) in physical address space.
-* **pml4-user:** user-mode page directory base (PML4) in physical address space (only for processes with Meltdown mitigations enabled).
+* **dtb:** directory table base in physical address space (PML4/PDPT/PT) [memory model dependant]).
+* **dtb-user:** user-mode directory table base in physical address space (only for processes with Meltdown mitigations enabled).
 * **vmem:** the virtual memory as a file.
 * **win-entry:** entry point of the process main executable.
 * **win-eprocess:** virtual address of the EPROCESS struct.
@@ -20,7 +20,7 @@ The files and their functions are listed below:
 
 The memory map is constructed by walking the actual page tables that the CPUs MMU use to translate virtual memory into physical memory. The memory map only contain user-mode accessible memory for normal processes. Kernel memory mapped into the processes are filtered out for normal processes. The most noteworthy exception is the Windows System process (PID 4) which displays kernel memory.
 
-The virtual memory file `vmem` is an 1:1 mapping between file and user-accessible virtual memory located between virtual addresses `0x0-0x7fff'ffffffff`. Non existent memory mappings are null/zero-byte padded. Kernel memory is traditionally put into the range `0x80000000'0000000-0xffffffff'ffffffff` - with the topmost 16 bits set to `0xffff`. Due to file system limitations it's not possible to display this large files on Windows. To analyze kernel memory in the System process it's possible to just remove the top 16-bits (0xffff) from the virtual address and have a look int he file for the correct contents.
+The virtual memory file `vmem` is an 1:1 mapping between file and user-accessible virtual memory. In the 64-bit x64 memory model memory is located between virtual addresses `0x0-0x7fff'ffffffff`. Non existent memory mappings are null/zero-byte padded. Kernel memory is traditionally put into the range `0x80000000'0000000-0xffffffff'ffffffff` - with the topmost 16 bits set to `0xffff`. Due to file system limitations it's not possible to display this large files on Windows. To analyze kernel memory in the System process it's possible to just remove the top 16-bits (0xffff) from the virtual address and have a look int he file for the correct contents. In the 32-bit x86 and PAE memory models memory are shown in the range `0x0-0xffffffff`.
 
 The win-eprocess file shows the address of the EPROCESS structure in virtual memory. Since EPROCESS is a kernel structure it's not displayed by the Memory Process File System in the process memory map or vmem file for the specific process - even though it may exist in it. To view the EPROCESS in the vmem file please address the vmem file of the System process.
 

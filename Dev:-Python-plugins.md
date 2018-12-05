@@ -37,11 +37,11 @@ def Callback_Write(pid, path, bytes_data, bytes_offset):
     # not part of example - please see pym_procstruct.py for example info.
     pass
 
-def Initialize(os_target):
-    # Check that the operating system is 64-bit Windows. If it's not then raise
-    # an exception to terminate loading of this module.
-    if os_target != VMMPY_TARGET_WINDOWS_X64:
-        raise RuntimeError("Only x64 Windows is supported by the python module.")
+def Initialize(target_system, target_memorymodel):
+    # Check that the operating system is 32-bit or 64-bit Windows. If it's not
+    # then raise an exception to terminate loading of this module.
+    if target_system != VMMPY_SYSTEM_WINDOWS_X64 and target_system != VMMPY_SYSTEM_WINDOWS_X86:
+        raise RuntimeError("Only Windows is supported by the pym_procstruct module.")
     # Register a directory with the VmmPyPlugin plugin manager. The directory
     # is a non-root (i.e. a process) directory and have a custom List function.
     VmmPyPlugin_FileRegisterDirectory(False, 'procstruct', Callback_List)

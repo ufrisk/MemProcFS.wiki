@@ -1,6 +1,6 @@
 ## Developing plugins in Python
 
-This section relates to integration python plugin functionality in the Memory Process File System - for including the Memory Process File System in stand alone applications and scripts please check out the [Python API](./API:-Python) section.
+This section relates to integration python plugin functionality in the Memory Process File System - for including the Memory Process File System in stand alone applications and scripts please check out the [Python API](./API_Python) section.
 
 Python plugin functionality requires that the Memory Process File System is able to access a Python 3.6 installation - either an embedded Python in the python36 sub-directory or on the system path.
 

@@ -1,7 +1,7 @@
-**Overview**
+## **Overview**
 - [Home](https://github.com/ufrisk/MemProcFS/wiki)
 
-**File System**
+## **File System**
 - [FS](https://github.com/ufrisk/MemProcFS/wiki/FS_Root)
 - [FS/.status](https://github.com/ufrisk/MemProcFS/wiki/FS_Status)
 - [FS/process](https://github.com/ufrisk/MemProcFS/wiki/FS_Process)
@@ -11,11 +11,11 @@
 - [FS/process/virt2phys](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Virt2Phys)
 - [FS/process/vmemd](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_VMemD)
 
-**API**
+## **API**
 - [C API](https://github.com/ufrisk/MemProcFS/wiki/API_C)
 - [Python API](https://github.com/ufrisk/MemProcFS/wiki/API_Python)
 
-**Development**
+## **Development**
 - [Building](https://github.com/ufrisk/MemProcFS/wiki/Dev_Building)
 - [C Plugins](https://github.com/ufrisk/MemProcFS/wiki/Dev_C)
 - [Python Plugins](https://github.com/ufrisk/MemProcFS/wiki/Dev_Python)

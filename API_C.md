@@ -2,6 +2,8 @@
 
 All functionality in the Memory Process File System is exported in a C/C++ API for use by developers. The header file is named: `vmmdll.h` which use `vmm.dll` / `vmm.lib`.
 
+It may also be interesting to look into the more basic API related to read/write physical memory exported by the [LeechCore library](https://github.com/ufrisk/).
+
 NB! Currently 64-bit Windows is supported. Linux support for the C/C++ API is planned in the future.
 
 The complete documentation is found in `vmmdll.h` - this wiki entry however contains an overview.
@@ -12,12 +14,12 @@ An example file containing a lot of use cases are found in the file `vmmdll_exam
 
 ### Functionality:
 
-After `vmm.dll` is loaded it has to be initialized. Depending on whether it should be initialized from file, fpga or something else different VMMDLL_Initialize* functions have to be called.
+After `vmm.dll` is loaded it has to be initialized.
+
+Depending on whether it should be initialized from file, fpga or something else different VMMDLL_Initialize should be called with a different list of string parameters in the first argument. The arguments are the same as given as options when starting The Memory Process File System except for argv[0] which is recommended to set to blank.
 
 ```C
-BOOL VMMDLL_InitializeFile(_In_ LPSTR szFileName, _In_opt_ LPSTR szPageTableBaseOpt);
-BOOL VMMDLL_InitializeFPGA(_In_opt_ LPSTR szMaxPhysicalAddressOpt, _In_opt_ LPSTR szPageTableBaseOpt);
-BOOL VMMDLL_InitializeTotalMeltdown();
+BOOL VMMDLL_Initialize(_In_ DWORD argc, _In_ LPSTR argv[]);
 BOOL VMMDLL_Close();
 ```
 

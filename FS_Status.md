@@ -19,6 +19,7 @@ The file contains global Memory Process File System status and configuration set
 * **native_max_address:** max physical address of target system/memory acquisition device - **read**
 * **native_max_iosize:** max read size per pass supported by memory acquisition device - **read**
 * **statistics:** various internal statistics - **read**
+* **statistics_fncall:** internal function call statistics - **read**
 
 ### Example
 

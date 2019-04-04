@@ -79,8 +79,21 @@ ULONG64 VMMDLL_ProcessGetModuleBase(_In_ DWORD dwPID, _In_ LPSTR szModuleName);
 
 Windows specific utility functions:
 ```C
-BOOL VMMDLL_WinGetThunkInfoIAT(_In_ DWORD dwPID, _In_ LPSTR szModuleName, _In_ LPSTR szImportModuleName, _In_ LPSTR szImportFunctionName, _Out_ PVMMDLL_WIN_THUNKINFO_IAT pThunkInfoIAT);
-BOOL VMMDLL_WinGetThunkInfoEAT(_In_ DWORD dwPID, _In_ LPSTR szModuleName, _In_ LPSTR szExportFunctionName, _Out_ PVMMDLL_WIN_THUNKINFO_EAT pThunkInfoEAT);
+BOOL VMMDLL_WinGetThunkInfoIAT(
+    _In_ DWORD dwPID,
+    _In_ LPSTR szModuleName,
+    _In_ LPSTR szImportModuleName,
+    _In_ LPSTR szImportFunctionName,
+    _Out_ PVMMDLL_WIN_THUNKINFO_IAT pThunkInfoIAT
+);
+
+BOOL VMMDLL_WinGetThunkInfoEAT(
+    _In_ DWORD dwPID,
+    _In_ LPSTR szModuleName,
+    _In_ LPSTR szExportFunctionName,
+    _Out_ PVMMDLL_WIN_THUNKINFO_EAT pThunkInfoEAT
+);
+
 BOOL VMMDLL_WinMemCompression_DecompressPage(
     _In_ ULONG64 vaCompressedData,
     _In_opt_ DWORD cbCompressedData,

@@ -35,30 +35,130 @@ The entire file system is accessible via API functions. The MemProcFS.exe file i
 
 ```C
 BOOL VMMDLL_VfsList(_In_ LPCWSTR wcsPath, _Inout_ PVMMDLL_VFS_FILELIST pFileList);
-NTSTATUS VMMDLL_VfsRead(_In_ LPCWSTR wcsFileName, _Out_ LPVOID pb, _In_ DWORD cb, _Out_ PDWORD pcbRead, _In_ ULONG64 cbOffset);
-NTSTATUS VMMDLL_VfsWrite(_In_ LPCWSTR wcsFileName, _In_ LPVOID pb, _In_ DWORD cb, _Out_ PDWORD pcbWrite, _In_ ULONG64 cbOffset);
 
-NTSTATUS VMMDLL_UtilVfsReadFile_FromPBYTE(_In_ PBYTE pbFile, _In_ ULONG64 cbFile, _Out_ LPVOID pb, _In_ DWORD cb, _Out_ PDWORD pcbRead, _In_ ULONG64 cbOffset);
-NTSTATUS VMMDLL_UtilVfsReadFile_FromQWORD(_In_ ULONG64 qwValue, _Out_ LPVOID pb, _In_ DWORD cb, _Out_ PDWORD pcbRead, _In_ ULONG64 cbOffset, _In_ BOOL fPrefix);
-NTSTATUS VMMDLL_UtilVfsReadFile_FromDWORD(_In_ DWORD dwValue, _Out_ LPVOID pb, _In_ DWORD cb, _Out_ PDWORD pcbRead, _In_ ULONG64 cbOffset, _In_ BOOL fPrefix);
-NTSTATUS VMMDLL_UtilVfsReadFile_FromBOOL(_In_ BOOL fValue, _Out_ LPVOID pb, _In_ DWORD cb, _Out_ PDWORD pcbRead, _In_ ULONG64 cbOffset);
-NTSTATUS VMMDLL_UtilVfsWriteFile_BOOL(_Inout_ PBOOL pfTarget, _In_ LPVOID pb, _In_ DWORD cb, _Out_ PDWORD pcbWrite, _In_ ULONG64 cbOffset);
-NTSTATUS VMMDLL_UtilVfsWriteFile_DWORD(_Inout_ PDWORD pdwTarget, _In_ LPVOID pb, _In_ DWORD cb, _Out_ PDWORD pcbWrite, _In_ ULONG64 cbOffset, _In_ DWORD dwMinAllow);
+NTSTATUS VMMDLL_VfsRead(
+    _In_ LPCWSTR wcsFileName,
+    _Out_ LPVOID pb,
+    _In_ DWORD cb,
+    _Out_ PDWORD pcbRead,
+    _In_ ULONG64 cbOffset
+);
+
+NTSTATUS VMMDLL_VfsWrite(
+    _In_ LPCWSTR wcsFileName,
+    _In_ LPVOID pb,
+    _In_ DWORD cb,
+    _Out_ PDWORD pcbWrite,
+    _In_ ULONG64 cbOffset
+);
+
+NTSTATUS VMMDLL_UtilVfsReadFile_FromPBYTE(
+    _In_ PBYTE pbFile,
+    _In_ ULONG64 cbFile,
+    _Out_ LPVOID pb,
+    _In_ DWORD cb,
+    _Out_ PDWORD pcbRead,
+    _In_ ULONG64 cbOffset
+);
+
+NTSTATUS VMMDLL_UtilVfsReadFile_FromQWORD(
+    _In_ ULONG64 qwValue,
+    _Out_ LPVOID pb,
+    _In_ DWORD cb,
+    _Out_ PDWORD pcbRead,
+    _In_ ULONG64 cbOffset,
+    _In_ BOOL fPrefix
+);
+
+NTSTATUS VMMDLL_UtilVfsReadFile_FromDWORD(
+    _In_ DWORD dwValue,
+    _Out_ LPVOID pb,
+    _In_ DWORD cb,
+    _Out_ PDWORD pcbRead,
+    _In_ ULONG64 cbOffset,
+    _In_ BOOL fPrefix
+);
+
+NTSTATUS VMMDLL_UtilVfsReadFile_FromBOOL(
+    _In_ BOOL fValue,
+    _Out_ LPVOID pb,
+    _In_ DWORD cb,
+    _Out_ PDWORD pcbRead,
+    _In_ ULONG64 cbOffset
+);
+
+NTSTATUS VMMDLL_UtilVfsWriteFile_BOOL(
+    _Inout_ PBOOL pfTarget,
+    _In_ LPVOID pb,
+    _In_ DWORD cb,
+    _Out_ PDWORD pcbWrite,
+    _In_ ULONG64 cbOffset
+);
+
+NTSTATUS VMMDLL_UtilVfsWriteFile_DWORD(
+    _Inout_ PDWORD pdwTarget,
+    _In_ LPVOID pb, _In_ DWORD cb,
+    _Out_ PDWORD pcbWrite,
+    _In_ ULONG64 cbOffset,
+    _In_ DWORD dwMinAllow
+);
 ```
 
 Read and write both physical and virtual memory via the functions listed below. In most instances it's possible to specify `(DWORD)-1` instead of the process pid to read physical memory instead of process virtual memory.
 
 ```C
-DWORD VMMDLL_MemReadScatter(_In_ DWORD dwPID, _Inout_ PPVMMDLL_MEM_IO_SCATTER_HEADER ppMEMs, _In_ DWORD cpMEMs, _In_ DWORD flags);
-BOOL VMMDLL_MemReadPage(_In_ DWORD dwPID, _In_ ULONG64 qwVA, _Inout_bytecount_(4096) PBYTE pbPage);
-BOOL VMMDLL_MemRead(_In_ DWORD dwPID, _In_ ULONG64 qwVA, _Out_ PBYTE pb, _In_ DWORD cb);
-BOOL VMMDLL_MemReadEx(_In_ DWORD dwPID, _In_ ULONG64 qwVA, _Inout_ PBYTE pb, _In_ DWORD cb, _Out_opt_ PDWORD pcbReadOpt, _In_ ULONG64 flags);
-BOOL VMMDLL_MemPrefetchPages(_In_ DWORD dwPID, _In_reads_(cPrefetchAddresses) PULONG64 pPrefetchAddresses, _In_ DWORD cPrefetchAddresses);
-BOOL VMMDLL_MemWrite(_In_ DWORD dwPID, _In_ ULONG64 qwVA, _Out_ PBYTE pb, _In_ DWORD cb);
-BOOL VMMDLL_MemVirt2Phys(_In_ DWORD dwPID, _In_ ULONG64 qwVA, _Out_ PULONG64 pqwPA);
+DWORD VMMDLL_MemReadScatter(
+    _In_ DWORD dwPID,
+    _Inout_ PPVMMDLL_MEM_IO_SCATTER_HEADER ppMEMs,
+    _In_ DWORD cpMEMs,
+    _In_ DWORD flags
+);
+
+BOOL VMMDLL_MemReadPage(
+    _In_ DWORD dwPID,
+    _In_ ULONG64 qwVA,
+    _Inout_bytecount_(4096) PBYTE pbPage
+);
+
+BOOL VMMDLL_MemRead(
+    _In_ DWORD dwPID,
+    _In_ ULONG64 qwVA,
+    _Out_ PBYTE pb,
+    _In_ DWORD cb
+);
+
+BOOL VMMDLL_MemReadEx(
+    _In_ DWORD dwPID,
+    _In_ ULONG64 qwVA,
+    _Inout_ PBYTE pb,
+    _In_ DWORD cb,
+    _Out_opt_ PDWORD pcbReadOpt,
+    _In_ ULONG64 flags
+);
+
+BOOL VMMDLL_MemPrefetchPages(
+    _In_ DWORD dwPID,
+    _In_reads_(cPrefetchAddresses) PULONG64 pPrefetchAddresses,
+    _In_ DWORD cPrefetchAddresses
+);
+
+BOOL VMMDLL_MemWrite(
+    _In_ DWORD dwPID,
+    _In_ ULONG64 qwVA,
+    _Out_ PBYTE pb,
+    _In_ DWORD cb
+);
+
+BOOL VMMDLL_MemVirt2Phys(
+    _In_ DWORD dwPID,
+    _In_ ULONG64 qwVA,
+    _Out_ PULONG64 pqwPA
+);
 ```
 
-Functionality related to processes running on the target system are exposed in via the functions below:
+
+
+#### Functionality related to processes running on the target system are exposed in via the functions below:
 
 ```C
 BOOL VMMDLL_PidGetFromName(
@@ -148,7 +248,7 @@ ULONG64 VMMDLL_ProcessGetModuleBase(
 ```
 
 
-Windows specific utility functions:
+#### Windows specific utility functions:
 ```C
 BOOL VMMDLL_WinGetThunkInfoIAT(
     _In_ DWORD dwPID,
@@ -174,7 +274,7 @@ BOOL VMMDLL_WinMemCompression_DecompressPage(
 ```
 
 
-Utility functions:
+#### Utility functions:
 
 ```C
 BOOL VMMDLL_UtilFillHexAscii(

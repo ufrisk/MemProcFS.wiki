@@ -14,6 +14,9 @@ An example file containing a lot of use cases are found in the file `vmmdll_exam
 
 ### Functionality:
 
+
+
+#### Initialization API
 After `vmm.dll` is loaded it has to be initialized.
 
 Depending on whether it should be initialized from file, fpga or something else different VMMDLL_Initialize should be called with a different list of string parameters in the first argument. The arguments are the same as given as options when starting The Memory Process File System except for argv[0] which is recommended to set to blank.
@@ -27,7 +30,7 @@ BOOL VMMDLL_Refresh(_In_ DWORD dwReserved);
 
 
 
-#### API to retrieve or set various configuration entries:
+#### Configuration API
 
 ```C
 BOOL VMMDLL_ConfigGet(_In_ ULONG64 fOption, _Out_ PULONG64 pqwValue);
@@ -36,7 +39,7 @@ BOOL VMMDLL_ConfigSet(_In_ ULONG64 fOption, _In_ ULONG64 qwValue);
 
 
 
-#### File System API.
+#### File System API
 The MemProcFS.exe file is just a wrapper around the API below:
 
 ```C
@@ -112,8 +115,8 @@ NTSTATUS VMMDLL_UtilVfsWriteFile_DWORD(
 
 
 
-#### Read and write both physical and virtual memory via the functions listed below.
-In most instances it's possible to specify `(DWORD)-1` instead of the process pid to read physical memory instead of process virtual memory.
+#### Memory Read/Write API:
+Read and write both physical and virtual memory via the functions listed below. In most instances it's possible to specify `(DWORD)-1` instead of the process pid to read physical memory instead of process virtual memory.
 
 ```C
 DWORD VMMDLL_MemReadScatter(
@@ -167,7 +170,8 @@ BOOL VMMDLL_MemVirt2Phys(
 
 
 
-#### Functionality related to processes running on the target system are exposed in via the functions below:
+#### Process API:
+Functionality related to processes running on the target system are exposed in via the functions below:
 
 ```C
 BOOL VMMDLL_PidGetFromName(
@@ -257,7 +261,8 @@ ULONG64 VMMDLL_ProcessGetModuleBase(
 ```
 
 
-#### Windows specific utility functions:
+
+#### Windows specific utility API:
 ```C
 BOOL VMMDLL_WinGetThunkInfoIAT(
     _In_ DWORD dwPID,
@@ -283,7 +288,8 @@ BOOL VMMDLL_WinMemCompression_DecompressPage(
 ```
 
 
-#### Utility functions:
+
+#### Utility API:
 
 ```C
 BOOL VMMDLL_UtilFillHexAscii(

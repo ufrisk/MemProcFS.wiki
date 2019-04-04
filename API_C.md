@@ -61,19 +61,90 @@ BOOL VMMDLL_MemVirt2Phys(_In_ DWORD dwPID, _In_ ULONG64 qwVA, _Out_ PULONG64 pqw
 Functionality related to processes running on the target system are exposed in via the functions below:
 
 ```C
-BOOL VMMDLL_PidGetFromName(_In_ LPSTR szProcName, _Out_ PDWORD pdwPID);
-BOOL VMMDLL_PidList(_Out_opt_ PDWORD pPIDs, _Inout_ PULONG64 pcPIDs);
-BOOL VMMDLL_ProcessGetMemoryMap(_In_ DWORD dwPID, _Out_opt_ PVMMDLL_MEMMAP_ENTRY pMemMapEntries, _Inout_ PULONG64 pcMemMapEntries, _In_ BOOL fIdentifyModules);
-BOOL VMMDLL_ProcessGetMemoryMapEntry(_In_ DWORD dwPID, _Out_ PVMMDLL_MEMMAP_ENTRY pMemMapEntry, _In_ ULONG64 va, _In_ BOOL fIdentifyModules);
-BOOL VMMDLL_ProcessGetModuleMap(_In_ DWORD dwPID, _Out_opt_ PVMMDLL_MODULEMAP_ENTRY pModuleEntries, _Inout_ PULONG64 pcModuleEntries);
-BOOL VMMDLL_ProcessGetModuleFromName(_In_ DWORD dwPID, _In_ LPSTR szModuleName, _Out_ PVMMDLL_MODULEMAP_ENTRY pModuleEntry);
-BOOL VMMDLL_ProcessGetInformation(_In_ DWORD dwPID, _Inout_opt_ PVMMDLL_PROCESS_INFORMATION pProcessInformation, _In_ PSIZE_T pcbProcessInformation);
-BOOL VMMDLL_ProcessGetDirectories(_In_ DWORD dwPID, _In_ LPSTR szModule, _Out_writes_(16) PIMAGE_DATA_DIRECTORY pData, _In_ DWORD cData, _Out_ PDWORD pcData);
-BOOL VMMDLL_ProcessGetSections(_In_ DWORD dwPID, _In_ LPSTR szModule, _Out_opt_ PIMAGE_SECTION_HEADER pData, _In_ DWORD cData, _Out_ PDWORD pcData);
-BOOL VMMDLL_ProcessGetEAT(_In_ DWORD dwPID, _In_ LPSTR szModule, _Out_opt_ PVMMDLL_EAT_ENTRY pData, _In_ DWORD cData, _Out_ PDWORD pcData);
-BOOL VMMDLL_ProcessGetIAT(_In_ DWORD dwPID, _In_ LPSTR szModule, _Out_opt_ PVMMDLL_IAT_ENTRY pData, _In_ DWORD cData, _Out_ PDWORD pcData);
-ULONG64 VMMDLL_ProcessGetProcAddress(_In_ DWORD dwPID, _In_ LPSTR szModuleName, _In_ LPSTR szFunctionName);
-ULONG64 VMMDLL_ProcessGetModuleBase(_In_ DWORD dwPID, _In_ LPSTR szModuleName);
+BOOL VMMDLL_PidGetFromName(
+    _In_ LPSTR szProcName,
+    _Out_ PDWORD pdwPID
+);
+
+BOOL VMMDLL_PidList(
+    _Out_opt_ PDWORD pPIDs,
+    _Inout_ PULONG64 pcPIDs
+);
+
+BOOL VMMDLL_ProcessGetMemoryMap(
+    _In_ DWORD dwPID,
+    _Out_opt_ PVMMDLL_MEMMAP_ENTRY pMemMapEntries,
+    _Inout_ PULONG64 pcMemMapEntries,
+    _In_ BOOL fIdentifyModules
+);
+
+BOOL VMMDLL_ProcessGetMemoryMapEntry(
+    _In_ DWORD dwPID,
+    _Out_ PVMMDLL_MEMMAP_ENTRY pMemMapEntry,
+    _In_ ULONG64 va,
+    _In_ BOOL fIdentifyModules
+);
+
+BOOL VMMDLL_ProcessGetModuleMap(
+    _In_ DWORD dwPID,
+    _Out_opt_ PVMMDLL_MODULEMAP_ENTRY pModuleEntries,
+    _Inout_ PULONG64 pcModuleEntries
+);
+
+BOOL VMMDLL_ProcessGetModuleFromName(
+    _In_ DWORD dwPID,
+    _In_ LPSTR szModuleName,
+    _Out_ PVMMDLL_MODULEMAP_ENTRY pModuleEntry
+);
+
+BOOL VMMDLL_ProcessGetInformation(
+    _In_ DWORD dwPID,
+    _Inout_opt_ PVMMDLL_PROCESS_INFORMATION pProcessInformation,
+    _In_ PSIZE_T pcbProcessInformation
+);
+
+BOOL VMMDLL_ProcessGetDirectories(
+    _In_ DWORD dwPID,
+    _In_ LPSTR szModule,
+    _Out_writes_(16) PIMAGE_DATA_DIRECTORY pData,
+    _In_ DWORD cData,
+    _Out_ PDWORD pcData
+);
+
+BOOL VMMDLL_ProcessGetSections(
+    _In_ DWORD dwPID,
+    _In_ LPSTR szModule,
+    _Out_opt_ PIMAGE_SECTION_HEADER pData,
+    _In_ DWORD cData,
+    _Out_ PDWORD pcData
+);
+
+BOOL VMMDLL_ProcessGetEAT(
+    _In_ DWORD dwPID,
+    _In_ LPSTR szModule,
+    _Out_opt_ PVMMDLL_EAT_ENTRY pData,
+    _In_ DWORD cData,
+    _Out_ PDWORD pcData
+);
+
+BOOL VMMDLL_ProcessGetIAT(
+    _In_ DWORD dwPID,
+    _In_ LPSTR szModule,
+    _Out_opt_ PVMMDLL_IAT_ENTRY pData,
+    _In_ DWORD cData,
+    _Out_ PDWORD pcData
+);
+
+ULONG64 VMMDLL_ProcessGetProcAddress(
+    _In_ DWORD dwPID,
+    _In_ LPSTR szModuleName,
+    _In_ LPSTR szFunctionName
+);
+
+ULONG64 VMMDLL_ProcessGetModuleBase(
+    _In_ DWORD dwPID,
+    _In_ LPSTR szModuleName
+);
 ```
 
 
@@ -106,5 +177,10 @@ BOOL VMMDLL_WinMemCompression_DecompressPage(
 Utility functions:
 
 ```C
-BOOL VMMDLL_UtilFillHexAscii(_In_ PBYTE pb, _In_ DWORD cb, _In_ DWORD cbInitialOffset, _Inout_ LPSTR sz, _Inout_ PDWORD pcsz);
+BOOL VMMDLL_UtilFillHexAscii(
+    _In_ PBYTE pb,
+    _In_ DWORD cb,
+    _In_ DWORD cbInitialOffset,
+    _Inout_ LPSTR sz,
+    _Inout_ PDWORD pcsz);
 ```

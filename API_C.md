@@ -24,14 +24,20 @@ BOOL VMMDLL_Close();
 BOOL VMMDLL_Refresh(_In_ DWORD dwReserved);
 ```
 
-To retrieve or set various configuration entries - please call the functions below:
+
+
+
+#### API to retrieve or set various configuration entries:
 
 ```C
 BOOL VMMDLL_ConfigGet(_In_ ULONG64 fOption, _Out_ PULONG64 pqwValue);
 BOOL VMMDLL_ConfigSet(_In_ ULONG64 fOption, _In_ ULONG64 qwValue);
 ```
 
-The entire file system is accessible via API functions. The MemProcFS.exe file is just a wrapper around the API below:
+
+
+#### The entire file system is accessible via API functions listed below.
+The MemProcFS.exe file is just a wrapper around the API below:
 
 ```C
 BOOL VMMDLL_VfsList(_In_ LPCWSTR wcsPath, _Inout_ PVMMDLL_VFS_FILELIST pFileList);
@@ -104,7 +110,10 @@ NTSTATUS VMMDLL_UtilVfsWriteFile_DWORD(
 );
 ```
 
-Read and write both physical and virtual memory via the functions listed below. In most instances it's possible to specify `(DWORD)-1` instead of the process pid to read physical memory instead of process virtual memory.
+
+
+#### Read and write both physical and virtual memory via the functions listed below.
+In most instances it's possible to specify `(DWORD)-1` instead of the process pid to read physical memory instead of process virtual memory.
 
 ```C
 DWORD VMMDLL_MemReadScatter(

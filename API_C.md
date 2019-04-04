@@ -36,7 +36,7 @@ BOOL VMMDLL_ConfigSet(_In_ ULONG64 fOption, _In_ ULONG64 qwValue);
 
 
 
-#### The entire file system is accessible via API functions listed below.
+#### File System API.
 The MemProcFS.exe file is just a wrapper around the API below:
 
 ```C

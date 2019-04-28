@@ -13,12 +13,24 @@ Each module directory contains a number of informational files and directories r
 * **entry:** entry point virtual address of the module.
 * **export:** functions exported by the module.
 * **import:** functions imported by the module and their corresponding modules.
+* **pefile.dll:** best-effort reconstructed module, .exe/.dll/.sys, file from memory fragments.
 * **sections:** sections of the module.
 * **size:** size of the module.
 * **directoriesd:** directory containing a file for each of the 16 data directories.
 * **sectionsd:** directory containing a file for each section.
 
-Files in the individual module directories are read-only. Files in the **directoriesd** and **sectionsd** sub-directories are writable if a write-capable memory acquisition device is used.
+Files in the individual module directories are read-only. **pefile.dll** and files in the **directoriesd** and **sectionsd** sub-directories are writable if a write-capable memory acquisition device is used.
+
+### File: sections
+The file sections contains information about the module PE sections.
+
+The meaning of the different columns (please see sample file below) are as follows: `number` / `name` / `memory address` / `offset from module base` / `size` / `page permissions` / `file offset` / `file size`
+```
+00 .text     00007ff7959a1000 00001000 0002e338 r-x 00000400 0002e400
+...
+05 .rsrc     00007ff7959fb000 0005b000 000084f8 r-- 0003b600 00008600
+06 .reloc    00007ff795a04000 00064000 00000308 r-- 00043c00 00000400
+```
 
 ### Example
 

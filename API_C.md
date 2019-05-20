@@ -6,7 +6,7 @@ It may also be interesting to look into the more basic API related to read/write
 
 NB! Currently 64-bit Windows is supported. Linux support for the C/C++ API is planned in the future.
 
-The complete documentation is found in `vmmdll.h` - this wiki entry however contains an overview.
+The complete documentation is found in `vmmdll.h`. This wiki entry contains an overview of the C/C++ API.
 
 ### Example:
 
@@ -257,6 +257,34 @@ ULONG64 VMMDLL_ProcessGetProcAddress(
 ULONG64 VMMDLL_ProcessGetModuleBase(
     _In_ DWORD dwPID,
     _In_ LPSTR szModuleName
+);
+```
+
+
+
+#### Windows Registry API:
+The registry API supports enumerating registry hives and the reading/writing of their memory space. Reading and writing individual registry keys are not supported at the moment.
+```C
+BOOL VMMDLL_WinReg_HiveList(
+    _Out_writes_(cHives) PVMMDLL_REGISTRY_HIVE_INFORMATION pHives,
+    _In_ DWORD cHives,
+    _Out_ PDWORD pcHives
+);
+
+BOOL VMMDLL_WinReg_HiveReadEx(
+    _In_ ULONG64 vaCMHive,
+    _In_ DWORD ra,
+    _Out_ PBYTE pb,
+    _In_ DWORD cb,
+    _Out_opt_ PDWORD pcbReadOpt,
+    _In_ ULONG64 flags
+);
+
+BOOL VMMDLL_WinReg_HiveWrite(
+    _In_ ULONG64 vaCMHive,
+    _In_ DWORD ra,
+    _In_ PBYTE pb,
+    _In_ DWORD cb
 );
 ```
 

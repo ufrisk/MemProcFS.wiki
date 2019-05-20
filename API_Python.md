@@ -1,6 +1,6 @@
 ## Python API
 
-Most functionality in the Memory Process File System is exported in a Python API for use by developers. The Python API is a wrapper around the C/C++ API and requires `vmm.dll` and `vmmpyc.pyd`. The Python API itself is found in the file `vmmpy.py`which also contains the complete documentation. This wiki entry however contains an overview of the Python API.
+Most functionality in the Memory Process File System is exported in a Python API for use by developers. The Python API is a wrapper around the C/C++ API and requires `vmm.dll` and `vmmpyc.pyd`. The Python API itself is found in the file `vmmpy.py`which also contains the complete documentation. This wiki entry contains an overview of the Python API.
 
 NB! Currently 64-bit Windows is supported. Linux support for VmmPy is planned in the future.
 
@@ -10,6 +10,7 @@ An example file containing a lot of use cases are found in the file `vmmpy_examp
 
 ### Functionality:
 
+#### Initialization API
 After `VmmPy` is loaded it has to be initialized. Depending on whether it should be initialized from file, fpga or something else different VmmPy_Initialize should be called with a different list of string parameters in the first argument. The arguments are the same as given as options when starting The Memory Process File System.
 
 ```Python
@@ -19,6 +20,9 @@ def VmmPy_Refresh():
 
 ```
 
+
+
+#### Configuration API
 To retrieve or set various configuration entries - please call the functions below:
 
 ```Python
@@ -27,6 +31,8 @@ def VmmPy_ConfigSet(vmmpy_opt_id, value):
 def VmmPy_GetVersion():
 ```
 
+
+#### File System API
 The entire file system is accessible via API functions. Please find them below:
 
 ```Python
@@ -35,6 +41,9 @@ def VmmPy_VfsRead(path_file, length, offset = 0):
 def VmmPy_VfsWrite(path_file, bytes_data, offset = 0):
 ```
 
+
+
+#### Memory Read/Write API:
 Read and write both physical and virtual memory via the functions listed below. In most instances it's possible to specify `-1` instead of the process pid to read physical memory instead of process virtual memory. The main exception is _VmmPy_MemVirt2Phys_ which only accepts valid pids.
 
 ```Python
@@ -44,6 +53,9 @@ def VmmPy_MemWrite(pid, address, bytes_data):
 def VmmPy_MemVirt2Phys(pid, address):
 ```
 
+
+
+#### Process API:
 Functionality related to processes running on the target system are exposed in via the functions below:
 
 ```Python
@@ -61,7 +73,28 @@ def VmmPy_ProcessGetDirectories(pid, module_name):
 def VmmPy_ProcessGetSections(pid, module_name):
 ```
 
-Utility functions:
+
+
+#### Windows specific utility API:
+```Python
+def VmmPy_WinGetThunkInfoEAT(pid, module_name, exported_function):
+def VmmPy_WinGetThunkInfoIAT(pid, module_name, imported_module_name, imported_module_function):
+def VmmPy_WinDecompressPage(va_compressed, len_compressed = 0):
+```
+
+
+
+#### Windows Registry API:
+The registry API supports enumerating registry hives and the reading/writing of their memory space. Reading and writing individual registry keys are not supported at the moment.
+```Python
+def VmmPy_WinReg_HiveList():
+def VmmPy_WinReg_HiveRead(va_hive, address, length, flags = 0):
+def VmmPy_WinReg_HiveWrite(va_hive, address, bytes_data):
+```
+
+
+
+#### Utility API:
 
 ```Python
 def VmmPy_UtilFillHexAscii(data_bytes, cb_initial_offset = 0):

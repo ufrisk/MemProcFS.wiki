@@ -13,4 +13,4 @@ The example shows the **registry/hive_files/** directory and its contents in the
 [[resources/registry_hive_file.png]]
 
 ### For Developers
-The _registry_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_registry.c_ in the _vmm_ project.
+The _registry_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_winreg.c_ in the _vmm_ project.

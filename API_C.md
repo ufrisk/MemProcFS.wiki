@@ -216,6 +216,11 @@ BOOL VMMDLL_ProcessGetInformation(
     _In_ PSIZE_T pcbProcessInformation
 );
 
+LPSTR VMMDLL_ProcessGetInformationString(
+    _In_ DWORD dwPID,
+    _In_ DWORD fOptionString
+);
+
 BOOL VMMDLL_ProcessGetDirectories(
     _In_ DWORD dwPID,
     _In_ LPSTR szModule,

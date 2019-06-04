@@ -12,6 +12,7 @@
 - [FS/process/virt2phys](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Virt2Phys)
 - [FS/process/vmemd](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_VMemD)
 - [FS/registry](https://github.com/ufrisk/MemProcFS/wiki/FS_Registry)
+- [FS/sysinfo](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo)
 
 ## **API**
 - [C API](https://github.com/ufrisk/MemProcFS/wiki/API_C)

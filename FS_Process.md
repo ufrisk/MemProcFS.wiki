@@ -8,13 +8,16 @@ The files and their functions are listed below:
 
 * **map:** memory map constructed from walking the actual page tables.
 * **name:** name of the process.
+* **name-long:** complete name of the process.
 * **pid:** process identifier (pid).
 * **dtb:** directory table base in physical address space (PML4/PDPT/PT) [memory model dependant]).
 * **dtb-user:** user-mode directory table base in physical address space (only for processes with Meltdown mitigations enabled).
 * **vmem:** the virtual memory as a file.
+* **win-cmdline:** process startup command line if existing.
 * **win-entry:** entry point of the process main executable.
 * **win-eprocess:** virtual address of the EPROCESS struct.
 * **win-modules:** loaded modules (.dlls) by walking the Ldr modules list.
+* **win-path:** kernel path of the process executable.
 * **win-peb:** process environment block (peb).
 * **win-peb32:** 32-bit process environment block (peb) if existing.
 

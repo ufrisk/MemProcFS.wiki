@@ -94,6 +94,14 @@ def VmmPy_WinReg_HiveWrite(va_hive, address, bytes_data):
 
 
 
+#### Network API:
+
+```Python
+def VmmPy_WinNet_Get():
+```
+
+
+
 #### Utility API:
 
 ```Python

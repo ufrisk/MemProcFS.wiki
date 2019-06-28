@@ -322,6 +322,13 @@ BOOL VMMDLL_WinMemCompression_DecompressPage(
 
 
 
+#### Network API:
+```C
+PVMMDLL_WIN_TCPIP VMMDLL_WinNet_Get();
+```
+
+
+
 #### Utility API:
 
 ```C

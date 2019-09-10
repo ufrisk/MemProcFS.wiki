@@ -291,6 +291,24 @@ BOOL VMMDLL_WinReg_HiveWrite(
     _In_ PBYTE pb,
     _In_ DWORD cb
 );
+
+BOOL VMMDLL_WinReg_EnumKeyExW(
+    _In_ LPWSTR wszFullPathKey,
+    _In_ DWORD dwIndex,
+    _Out_writes_opt_(*lpcchName) LPWSTR lpName,
+    _Inout_ LPDWORD lpcchName,
+    _Out_opt_ PFILETIME lpftLastWriteTime
+);
+
+BOOL VMMDLL_WinReg_EnumValueW(
+    _In_ LPWSTR wszFullPathKey,
+    _In_ DWORD dwIndex,
+    _Out_writes_opt_(*lpcchValueName) LPWSTR lpValueName,
+    _Inout_ LPDWORD lpcchValueName,
+    _Out_opt_ LPDWORD lpType,
+    _Out_writes_opt_(*lpcbData) LPBYTE lpData,
+    _Inout_opt_ LPDWORD lpcbData
+);
 ```
 
 
@@ -311,13 +329,6 @@ BOOL VMMDLL_WinGetThunkInfoEAT(
     _In_ LPSTR szExportFunctionName,
     _Out_ PVMMDLL_WIN_THUNKINFO_EAT pThunkInfoEAT
 );
-
-BOOL VMMDLL_WinMemCompression_DecompressPage(
-    _In_ ULONG64 vaCompressedData,
-    _In_opt_ DWORD cbCompressedData,
-    _Out_writes_(4096) PBYTE pbDecompressedPage,
-    _Out_opt_ PDWORD pcbCompressedData
-);
 ```
 
 
@@ -336,6 +347,6 @@ BOOL VMMDLL_UtilFillHexAscii(
     _In_ PBYTE pb,
     _In_ DWORD cb,
     _In_ DWORD cbInitialOffset,
-    _Inout_ LPSTR sz,
+    _Out_opt_ LPSTR sz,
     _Inout_ PDWORD pcsz);
 ```

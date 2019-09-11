@@ -79,7 +79,6 @@ def VmmPy_ProcessGetSections(pid, module_name):
 ```Python
 def VmmPy_WinGetThunkInfoEAT(pid, module_name, exported_function):
 def VmmPy_WinGetThunkInfoIAT(pid, module_name, imported_module_name, imported_module_function):
-def VmmPy_WinDecompressPage(va_compressed, len_compressed = 0):
 ```
 
 
@@ -90,6 +89,8 @@ The registry API supports enumerating registry hives and the reading/writing of 
 def VmmPy_WinReg_HiveList():
 def VmmPy_WinReg_HiveRead(va_hive, address, length, flags = 0):
 def VmmPy_WinReg_HiveWrite(va_hive, address, bytes_data):
+def VmmPy_WinReg_KeyList(key):
+def VmmPy_WinReg_ValueRead(keyvalue):
 ```
 
 

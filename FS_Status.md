@@ -5,6 +5,7 @@ The directory _.status_ exists as a sub-directory to the file system root.
 The file contains global Memory Process File System status and configuration settings not related to individual processes. The status and settings are exposed as files - please find them listed below:
 
 * **cache_file_enable:** in-memory caching of memory pages when reading/writing memory - **read/write**
+* **cache_paging_enable:** enable virtual memory - including Win10 compressed memory - **read/write**
 * **config_printf_enable:** enable various informational texts in the console window - **read/write**
 * **config_printf_v:** enable verbosity level 1 - **read/write**
 * **config_printf_vv:** enable verbosity level 2 - **read/write**
@@ -16,6 +17,7 @@ The file contains global Memory Process File System status and configuration set
 * **config_refresh_tlb:** refresh timeout for page table cache - **read/write**
 * **config_refresh_proc_partial:** refresh timeout for process list - **read/write**
 * **config_refresh_proc_total:** refresh timeout for process list - **read/write**
+* **config_refresh_registry:** refresh timeout registry subsystem - on write always force refresh / clear memory - **read/write**
 * **native_max_address:** max physical address of target system/memory acquisition device - **read**
 * **native_max_iosize:** max read size per pass supported by memory acquisition device - **read**
 * **statistics:** various internal statistics - **read**

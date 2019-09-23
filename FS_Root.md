@@ -1,12 +1,20 @@
 ## The `root` directory
 
-The root directory of the Memory Process File System contains multiple directories and file _pmem_ which contains the physical memory of the target.
+The root directory of the Memory Process File System contains multiple directories and files which contains the physical memory of the target.
 
+#### Process directories:
 The `/name/` and `/pid/` directories list processes by name and by pid.
 
+#### Plugin directories:
 Other directories are related to plugins with primary examples being the _.status_ and _py_ directories.
 
-The _pmem_ file is writable if a write-capable memory acquisition device is used.
+#### Files:
+The file `memory.pmem` contains the raw physical memory being analyzed.
+
+The file `memory.dmp` contains the physical memory being analyzed slightly adjusted to conform with the Microsoft crash dump format and WinDbg. The file exists on Windows 7 or later.
+
+The files are writable if a write-capable memory acquisition device is used.
+
 
 ### Example
 

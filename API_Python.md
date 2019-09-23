@@ -75,6 +75,16 @@ def VmmPy_ProcessGetSections(pid, module_name):
 
 
 
+#### Windows specific symbol debugging API:
+Limited functionality for debugging symbols retrieved from the Microsoft symbol server.
+```Python
+def VmmPy_PdbSymbolAddress(module_name, symbol_name):
+def VmmPy_PdbTypeSize(module_name, type_name):
+def VmmPy_PdbTypeChildOffset(module_name, type_name, type_child_name):
+```
+
+
+
 #### Windows specific utility API:
 ```Python
 def VmmPy_WinGetThunkInfoEAT(pid, module_name, exported_function):

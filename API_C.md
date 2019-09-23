@@ -25,6 +25,7 @@ Depending on whether it should be initialized from file, fpga or something else 
 BOOL VMMDLL_Initialize(_In_ DWORD argc, _In_ LPSTR argv[]);
 BOOL VMMDLL_Close();
 BOOL VMMDLL_Refresh(_In_ DWORD dwReserved);
+VOID VMMDLL_MemFree(_Frees_ptr_opt_ PVOID pvMem);
 ```
 
 
@@ -313,6 +314,31 @@ BOOL VMMDLL_WinReg_EnumValueW(
 
 
 
+#### Windows specific symbol debugging API:
+Limited functionality for debugging symbols retrieved from the Microsoft symbol server.
+```C
+BOOL VMMDLL_PdbSymbolAddress(
+    _In_ LPSTR szModule,
+    _In_ LPSTR szSymbolName,
+    _Out_ PULONG64 pvaSymbolAddress
+);
+
+BOOL VMMDLL_PdbTypeSize(
+    _In_ LPSTR szModule,
+    _In_ LPSTR szTypeName,    
+    _Out_ PDWORD pcbTypeSize
+);
+
+BOOL VMMDLL_PdbTypeChildOffset(
+    _In_ LPSTR szModule,
+    _In_ LPSTR szTypeName,
+    _In_ LPWSTR wszTypeChildName,    
+    _Out_ PDWORD pcbTypeChildOffset
+);
+```
+
+
+
 #### Windows specific utility API:
 ```C
 BOOL VMMDLL_WinGetThunkInfoIAT(
@@ -348,5 +374,6 @@ BOOL VMMDLL_UtilFillHexAscii(
     _In_ DWORD cb,
     _In_ DWORD cbInitialOffset,
     _Out_opt_ LPSTR sz,
-    _Inout_ PDWORD pcsz);
+    _Inout_ PDWORD pcsz
+);
 ```

@@ -18,10 +18,21 @@ The file contains global Memory Process File System status and configuration set
 * **config_refresh_proc_partial:** refresh timeout for process list - **read/write**
 * **config_refresh_proc_total:** refresh timeout for process list - **read/write**
 * **config_refresh_registry:** refresh timeout registry subsystem - on write always force refresh / clear memory - **read/write**
+* **config_symbol_enable:** enable debugging symbol subsystem - **read/write**
+* **config_symbolcache:** local debugging symbol cache directory - **read/write**
+* **config_symbolserver:** remote symbol server - **read/write**
+* **config_symbolserver_enable:** enable remote symbol server - **read/write**
 * **native_max_address:** max physical address of target system/memory acquisition device - **read**
 * **native_max_iosize:** max read size per pass supported by memory acquisition device - **read**
 * **statistics:** various internal statistics - **read**
 * **statistics_fncall:** internal function call statistics - **read**
+
+#### Debugging symbols configuration
+MemProcFS utilizes debugging symbols retrieved from .pdb files for some advanced features. By default MemProcFS will load symbols from the Microsoft Symbol Server after a user has accepted the EULA popup into a local cache directory. The local cache directory resides in the `\Symbols` sub-directory from the MemProcFS directory.
+
+It is possible to configure non-default values of the local symbol cache directory and the symbol server by editing the files `config_symbolcache` and `config_symbolserver` in the `.status` directory. Valid non-default changes to these files will be persisted under the registry key `HKCU\Software\UlfFrisk\MemProcFS\` in the per-user registry hive.
+
+It is possible to permanently disable symbols or the symbol server by DWORD values named `SymbolEnable` and `SymbolServerEnable` consisting of the value 0 under the above registry key. It is also possible to disable the symbol server at startup with the `-symbolserverdisable` startup option.
 
 ### Example
 

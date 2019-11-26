@@ -42,7 +42,10 @@ BOOL VMMDLL_ConfigSet(_In_ ULONG64 fOption, _In_ ULONG64 qwValue);
 The MemProcFS.exe file is just a wrapper around the API below:
 
 ```C
-BOOL VMMDLL_VfsList(_In_ LPCWSTR wcsPath, _Inout_ PVMMDLL_VFS_FILELIST pFileList);
+BOOL VMMDLL_VfsList(
+    _In_ LPCWSTR wcsPath,
+    _Inout_ PVMMDLL_VFS_FILELIST pFileList
+);
 
 NTSTATUS VMMDLL_VfsRead(
     _In_ LPCWSTR wcsFileName,

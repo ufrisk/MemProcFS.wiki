@@ -4,8 +4,6 @@ All functionality in the Memory Process File System is exported in a C/C++ API f
 
 It may also be interesting to look into the more basic API related to read/write physical memory exported by the [LeechCore library](https://github.com/ufrisk/).
 
-NB! Currently 64-bit Windows is supported. Linux support for the C/C++ API is planned in the future.
-
 The complete documentation is found in `vmmdll.h`. This wiki entry contains an overview of the C/C++ API.
 
 ### Example:

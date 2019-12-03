@@ -2,18 +2,20 @@
 
 The directory _virt2phys_ exists as a sub-directory in each process directory.
 
-The virt2phys directory contains one special file named _virt_ that the user of the Memory Process File System may write a virtual address into. Once saved the other files will automatically update to reflect the user-selected virtual address written to the _virt_ file.
+The virt2phys directory contains one special file named _virt_ that the user of MemProcFS may write a virtual address into. Once saved the other files will automatically update to reflect the user-selected virtual address written to the _virt_ file.
 
-The directory contains files of virtual memory according to the process memory map. Each file maps towards a memory map entry. A file may consist of one or more contiguous virtual memory pages with the same page permissions (srwx) and should map perfectly against the process memory map.
+NB! Memory may still be readable even though virt2phys may not find it if the memory is "paged out". The virt2phys looks at currently active memory only.
 
-* **virt:** virtual address in hex - **always user writable!**
-* **map:** virtual to physical translation map - showing page table entries and their locations in the PML4, PDPT, PD and PT page tables.
-* **page:** 4kB page that the virt address maps to (or corresponding 4kB section of memory if large pages are used).
-* **phys:** physical address (in hex) that the virtual address maps to.
-* **pt_pml4:** PML4 page table.
-* **pt_pdpt:** PDPT page table.
-* **pt_pd:** Page Directory page table.
-* **pt_pt:** Page Table page table.
+| File            | Description                                                             |
+| --------------- | ----------------------------------------------------------------------- |
+| virt            | Virtual address in hex - **always user writable!**                      |
+| map             | virtual to physical translation map - showing page table entries and their locations in the PML4, PDPT, PD and PT page tables.                                                                |
+| page            | 4kB page that the virt address maps to (or corresponding 4kB section of memory if large pages are used)                                                                                       |
+| phys            | Physical address (in hex) that the virtual address maps to              |
+| pt_pml4         | PML4 page table                                                         |
+| pt_pdpt         | PDPT page table                                                         |
+| pt_pd           | Page Directory page table                                               |
+| pt_pt           | Page Table page table                                                   |
 
 The _virt_ file is always writable. The _map_ file is always read-only while all other files are writable if a write-capable memory acquisition device is used.
 

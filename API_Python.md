@@ -2,8 +2,6 @@
 
 Most functionality in the Memory Process File System is exported in a Python API for use by developers. The Python API is a wrapper around the C/C++ API and requires `vmm.dll` and `vmmpyc.pyd`. The Python API itself is found in the file `vmmpy.py`which also contains the complete documentation. This wiki entry contains an overview of the Python API.
 
-NB! Currently 64-bit Windows is supported. Linux support for VmmPy is planned in the future.
-
 ### Example:
 
 An example file containing a lot of use cases are found in the file `vmmpy_example.py` in the files folder.
@@ -61,8 +59,11 @@ Functionality related to processes running on the target system are exposed in v
 ```Python
 def VmmPy_PidList():
 def VmmPy_PidGetFromName(process_name):
-def VmmPy_ProcessGetMemoryMap(pid, is_identify_modules = False):
-def VmmPy_ProcessGetMemoryMapEntry(pid, va, is_identify_modules = False):
+def VmmPy_ProcessGetPteMap(pid, is_identify_modules = False):
+def VmmPy_ProcessGetVadMap(pid, is_identify_modules = False):
+def VmmPy_ProcessGetHandleMap(pid):
+def VmmPy_ProcessGetHeapMap(pid):
+def VmmPy_ProcessGetThreadMap(pid):
 def VmmPy_ProcessGetModuleMap(pid):
 def VmmPy_ProcessGetModuleFromName(pid, module_name):
 def VmmPy_ProcessGetInformation(pid):

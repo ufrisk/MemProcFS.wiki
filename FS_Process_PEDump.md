@@ -4,7 +4,7 @@ The directory _pedump_ exists as a sub-directory in each process directory.
 
 The _pedump_ directory contains best-effort reconstructed modules such as **.exe**, **.dll** and **.sys** files from memory fragments.
 
-Please note that files in the _pedump_ directory are best-effort reconstructed files. The files may not match the real file system files since all fragments may not reside in memory and as such will be zero-padded.
+Please note that files in the _pedump_ directory are best-effort reconstructed files. The files may not match the real file system files since all fragments may not reside in memory and as such will be zero-padded. Even if most memory is available certain parts, such as the import table, of PE images that changed in runtime will not be re-constructed perfectly.
 
 Files are writable if a write-capable memory acquisition device is used. Please note that physical memory backing modules are normally shared between all processes and that any writes may affect all processes with the module being written into.
 

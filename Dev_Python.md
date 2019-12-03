@@ -1,8 +1,8 @@
 ## Developing plugins in Python
 
-This section relates to integration python plugin functionality in the Memory Process File System - for including the Memory Process File System in stand alone applications and scripts please check out the [Python API](./API_Python) section.
+This section relates to integration python plugin functionality in MemProcFS - for including MemProcFS in stand alone applications and scripts please check out the [Python API](./API_Python) section.
 
-Python plugin functionality requires that the Memory Process File System is able to access a Python 3.6 installation - either an embedded Python in the python36 sub-directory or on the system path.
+Python plugin functionality requires that MemProcFS is able to access a Python 3.6 (or later) installation - either an embedded Python in the `python` sub-directory or on the system path.
 
 Creating a minimal plugin is as simple as dropping a python module called `pym_*` in the plugins directory. Please see the example Python plugin/module _pym_procstruct_ for how to do this.
 
@@ -34,6 +34,10 @@ def Callback_Read(pid, path, bytes_length, bytes_offset):
     pass
 
 def Callback_Write(pid, path, bytes_data, bytes_offset):
+    # not part of example - please see pym_procstruct.py for example info.
+    pass
+
+def Close():
     # not part of example - please see pym_procstruct.py for example info.
     pass
 

@@ -18,9 +18,11 @@ The files are writable if a write-capable memory acquisition device is used.
 
 ### Example
 
-The example below shows hex editing of the _pmem_ file which reflects the physical memory of the target being analyzed. In this example the low stub is being analyzed and the kernel page table base (PML4) is marked at address 0x10a0.
+The example below shows hex editing of the _memory.pmem_ file which reflects the physical memory of the target being analyzed. In this example the low stub is being analyzed and the kernel page table base (PML4) is marked at address 0x10a0.
 
-[[resources/root_root.png]]
+Also shown is WinDbg accessing the auto-generated _memory.dmp_ WinDbg compatible full crash dump file.
+
+[[resources/root_root_2.png]]
 
 ### For Developers
 It is possible to add sub-directories if registering general/root functionality in native plugins.

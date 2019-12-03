@@ -6,6 +6,8 @@ The phys2virt directory contains one special file named _phys_ that the user of 
 
 NB! Scanning the page tables of all processes for matching virtual addresses is an resource intense operation that may take time. Scanning live memory on a 4-core system with 200 active processes typically takes between 10-20 seconds.
 
+NB! The scan is undertaken by walking all process page tables for active physical memory pages. Paged memory, even though otherwise available, will not be detected by this module.
+
 * **phys:** physical address in hex - **always user writable!**
 * **virt:** virtual addresses (in hex) that the virtual physical address maps to. If root module process identifier (PID) will also be displayed.
 

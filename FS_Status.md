@@ -2,33 +2,35 @@
 
 The directory _.status_ exists as a sub-directory to the file system root.
 
-The file contains global Memory Process File System status and configuration settings not related to individual processes. The status and settings are exposed as files - please find them listed below:
+The file contains global Memory Process File System status and configuration settings not related to individual processes. The status and settings are exposed as files and are listed in the table below:
 
-* **cache_file_enable:** in-memory caching of memory pages when reading/writing memory - **read/write**
-* **cache_paging_enable:** enable virtual memory - including Win10 compressed memory - **read/write**
-* **config_printf_enable:** enable various informational texts in the console window - **read/write**
-* **config_printf_v:** enable verbosity level 1 - **read/write**
-* **config_printf_vv:** enable verbosity level 2 - **read/write**
-* **config_printf_vvv:** enable verbosity level 3 - **read/write**
-* **config_process_show_terminated:** show terminated processes - **read/write**
-* **config_refresh_enable:** is memory/process list refresh enabled (only applies to read/write capable memory acquisition devices) - **read**
-* **config_refresh_tick_period_ms:** tick period in ms for refresh functionality - **read/write**
-* **config_refresh_read:** refresh timeout for read cache - **read/write**
-* **config_refresh_tlb:** refresh timeout for page table cache - **read/write**
-* **config_refresh_proc_partial:** refresh timeout for process list - **read/write**
-* **config_refresh_proc_total:** refresh timeout for process list - **read/write**
-* **config_refresh_registry:** refresh timeout registry subsystem - on write always force refresh / clear memory - **read/write**
-* **config_symbol_enable:** enable debugging symbol subsystem - **read/write**
-* **config_symbolcache:** local debugging symbol cache directory - **read/write**
-* **config_symbolserver:** remote symbol server - **read/write**
-* **config_symbolserver_enable:** enable remote symbol server - **read/write**
-* **native_max_address:** max physical address of target system/memory acquisition device - **read**
-* **native_max_iosize:** max read size per pass supported by memory acquisition device - **read**
-* **statistics:** various internal statistics - **read**
-* **statistics_fncall:** internal function call statistics - **read**
+
+| File                 | Type       | Description                                                     |
+| -------------------- | ---------- | --------------------------------------------------------------- |
+| cache_file_enable    | read/write | In-memory caching of memory pages when reading/writing memory   |
+| cache_paging_enable  | read/write | Enable virtual memory - including Win10 compressed memory       |
+| config_printf_enable | read/write | Enable various informational texts in the console window        |
+| config_printf_v      | read/write | Enable verbosity level 1                                        |
+| config_printf_vv     | read/write | Enable verbosity level 2                                        |
+| config_printf_vvv    | read/write | Enable verbosity level 3                                        |
+| config_process_<br>_show_terminated  | read/write | Show terminated processes                            |
+| config_refresh_enable| read | Is memory/process list refresh enabled?<br>_(only applies to read/write capable memory acquisition devices)_ |
+| config_refresh_proc_partial | read/write | Partial refresh of process list every _tick_period_ ms |
+| config_refresh_proc_total | read/write | Total refresh of process list every _tick_period_ ms     |
+| config_refresh_read | read/write | Refresh of memory read cache every _tick_period_ ms            |
+| config_refresh_registry | read/write | Refresh registry                                             |
+| config_refresh_<br>_tick_period_ms | read/write | Refresh tick period in milliseconds (ms)               |
+| config_refresh_tlb  | read/write | Refresh page table cache every _tick_period_ ms                |
+| config_symbol_enable  | read/write | Enable debugging symbol subsystem                              |
+| config_symbolcache  | read/write | Local debugging symbol cache directory                           |
+| config_symbolserver  | read/write | Remote symbol server                                            |
+| config_symbolserver_<br>_enable | read/write | Enable Microsoft remote symbol server functionality       |
+| native_max_address | read | Max physical address of target system/memory acquisition device         |
+| statistics  | read | Various internal statistics primarily related to memory management             |
+| statistics_fncall| read | Internal function call statistics                                         |
 
 #### Debugging symbols configuration
-MemProcFS utilizes debugging symbols retrieved from .pdb files for some advanced features. By default MemProcFS will load symbols from the Microsoft Symbol Server after a user has accepted the EULA popup into a local cache directory. The local cache directory resides in the `\Symbols` sub-directory from the MemProcFS directory.
+MemProcFS utilizes debugging symbols retrieved from .pdb files for some features. By default MemProcFS will load symbols from the Microsoft Symbol Server, after the user has accepted the EULA popup, into a local cache directory. The local cache directory resides by-default in the `\Symbols` sub-directory from the MemProcFS directory.
 
 It is possible to configure non-default values of the local symbol cache directory and the symbol server by editing the files `config_symbolcache` and `config_symbolserver` in the `.status` directory. Valid non-default changes to these files will be persisted under the registry key `HKCU\Software\UlfFrisk\MemProcFS\` in the per-user registry hive.
 

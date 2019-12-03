@@ -4,22 +4,18 @@ The directory _sysinfo_ exists as a sub-directory to the file system root.
 
 The directory contains directories and files displaying various system information.
 
-The files in the **sysinfo** directory and their functions are listed below:
+The files in the **sysinfo** directory and sub-directories are listed in the table below:
 
-* **version:** operating system version on format: major.minor.build.
-* **version-major:** operating system major version.
-* **version-minor:** operating system minor version.
-* **version-build:** operating system build version.
-
-The files in the **sysinfo/proc** directory and their functions are listed below:
-
-* **proc/tree:** process tree - list processes and their parent processes in a tree view.
-* **proc/tree-v:** process tree verbose - also list process image path and command line.
-
-The files in the **sysinfo/net** directory and their functions are listed below:
-
-* **net/netstat:** netstat - list TCP connections. (UDP and TCP listening ports are not yet implemented).
-* **net/netstat-v:** netstat verbose version - also list time and process image path.
+| File            | Description                                                             |
+| --------------- | ----------------------------------------------------------------------- |
+| version         | Operating system version on format: major.minor.build                   |
+| version-major   | Operating system major version                                          |
+| version-minor   | Operating system minor version                                          |
+| version-build   | Operating system build number                                           |
+| proc/tree       | Process tree - list processes and their parent processes in a tree view |
+| proc/tree-v     | Process tree verbose - also list process image path and command line    |
+| net/netstat     | Netstat list of TCP connections. (UDP and TCP listening ports are not yet implemented |
+| net/netstat-v   | Netstat verbose version - also list time and process image path         |
 
 Files in the **sysinfo/** directory and sub-directories are read-only.
 

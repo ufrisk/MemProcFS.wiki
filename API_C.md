@@ -137,14 +137,14 @@ BOOL VMMDLL_MemReadPage(
 BOOL VMMDLL_MemRead(
     _In_ DWORD dwPID,
     _In_ ULONG64 qwVA,
-    _Out_ PBYTE pb,
+    _Out_writes_(cb) PBYTE pb,
     _In_ DWORD cb
 );
 
 BOOL VMMDLL_MemReadEx(
     _In_ DWORD dwPID,
     _In_ ULONG64 qwVA,
-    _Inout_ PBYTE pb,
+    _Out_writes_(cb) PBYTE pb,
     _In_ DWORD cb,
     _Out_opt_ PDWORD pcbReadOpt,
     _In_ ULONG64 flags
@@ -159,7 +159,7 @@ BOOL VMMDLL_MemPrefetchPages(
 BOOL VMMDLL_MemWrite(
     _In_ DWORD dwPID,
     _In_ ULONG64 qwVA,
-    _Out_ PBYTE pb,
+    _In_reads_(cb) PBYTE pb,
     _In_ DWORD cb
 );
 
@@ -182,34 +182,52 @@ BOOL VMMDLL_PidGetFromName(
 );
 
 BOOL VMMDLL_PidList(
-    _Out_opt_ PDWORD pPIDs,
+    _Out_writes_opt_(*pcPIDs) PDWORD pPIDs,
     _Inout_ PULONG64 pcPIDs
 );
 
-BOOL VMMDLL_ProcessGetMemoryMap(
+BOOL VMMDLL_ProcessMap_GetPte(
     _In_ DWORD dwPID,
-    _Out_opt_ PVMMDLL_MEMMAP_ENTRY pMemMapEntries,
-    _Inout_ PULONG64 pcMemMapEntries,
+    _Out_writes_bytes_opt_(*pcbPteMap) PVMMDLL_MAP_PTE pPteMap,
+    _Inout_ PDWORD pcbPteMap,
     _In_ BOOL fIdentifyModules
 );
 
-BOOL VMMDLL_ProcessGetMemoryMapEntry(
+BOOL VMMDLL_ProcessMap_GetVad(
     _In_ DWORD dwPID,
-    _Out_ PVMMDLL_MEMMAP_ENTRY pMemMapEntry,
-    _In_ ULONG64 va,
+    _Out_writes_bytes_opt_(*pcbVadMap) PVMMDLL_MAP_VAD pVadMap,
+    _Inout_ PDWORD pcbVadMap,
     _In_ BOOL fIdentifyModules
 );
 
-BOOL VMMDLL_ProcessGetModuleMap(
+BOOL VMMDLL_ProcessMap_GetModule(
     _In_ DWORD dwPID,
-    _Out_opt_ PVMMDLL_MODULEMAP_ENTRY pModuleEntries,
-    _Inout_ PULONG64 pcModuleEntries
+    _Out_writes_bytes_opt_(*pcbModuleMap) PVMMDLL_MAP_MODULE pModuleMap,
+    _Inout_ PDWORD pcbModuleMap
 );
 
-BOOL VMMDLL_ProcessGetModuleFromName(
+BOOL VMMDLL_ProcessMap_GetModuleFromName(
     _In_ DWORD dwPID,
-    _In_ LPSTR szModuleName,
-    _Out_ PVMMDLL_MODULEMAP_ENTRY pModuleEntry
+    _In_ LPWSTR wszModuleName,
+    _Out_ PVMMDLL_MAP_MODULEENTRY pModuleMapEntry
+);
+
+BOOL VMMDLL_ProcessMap_GetHeap(
+    _In_ DWORD dwPID,
+    _Out_writes_bytes_opt_(*pcbHeapMap) PVMMDLL_MAP_HEAP pHeapMap,
+    _Inout_ PDWORD pcbHeapMap
+);
+
+BOOL VMMDLL_ProcessMap_GetThread(
+    _In_ DWORD dwPID,
+    _Out_writes_bytes_opt_(*pcbThreadMap) PVMMDLL_MAP_THREAD pThreadMap,
+    _Inout_ PDWORD pcbThreadMap
+);
+
+BOOL VMMDLL_ProcessMap_GetHandle(
+    _In_ DWORD dwPID,
+    _Out_writes_bytes_opt_(*pcbHandleMap) PVMMDLL_MAP_HANDLE pHandleMap,
+    _Inout_ PDWORD pcbHandleMap
 );
 
 BOOL VMMDLL_ProcessGetInformation(
@@ -225,7 +243,7 @@ LPSTR VMMDLL_ProcessGetInformationString(
 
 BOOL VMMDLL_ProcessGetDirectories(
     _In_ DWORD dwPID,
-    _In_ LPSTR szModule,
+    _In_ LPWSTR wszModule,
     _Out_writes_(16) PIMAGE_DATA_DIRECTORY pData,
     _In_ DWORD cData,
     _Out_ PDWORD pcData
@@ -233,7 +251,7 @@ BOOL VMMDLL_ProcessGetDirectories(
 
 BOOL VMMDLL_ProcessGetSections(
     _In_ DWORD dwPID,
-    _In_ LPSTR szModule,
+    _In_ LPWSTR wszModule,
     _Out_opt_ PIMAGE_SECTION_HEADER pData,
     _In_ DWORD cData,
     _Out_ PDWORD pcData
@@ -241,7 +259,7 @@ BOOL VMMDLL_ProcessGetSections(
 
 BOOL VMMDLL_ProcessGetEAT(
     _In_ DWORD dwPID,
-    _In_ LPSTR szModule,
+    _In_ LPWSTR wszModule,
     _Out_opt_ PVMMDLL_EAT_ENTRY pData,
     _In_ DWORD cData,
     _Out_ PDWORD pcData
@@ -257,13 +275,13 @@ BOOL VMMDLL_ProcessGetIAT(
 
 ULONG64 VMMDLL_ProcessGetProcAddress(
     _In_ DWORD dwPID,
-    _In_ LPSTR szModuleName,
+    _In_ LPWSTR wszModuleName,
     _In_ LPSTR szFunctionName
 );
 
 ULONG64 VMMDLL_ProcessGetModuleBase(
     _In_ DWORD dwPID,
-    _In_ LPSTR szModuleName
+    _In_ LPWSTR wszModuleName
 );
 ```
 

@@ -23,6 +23,6 @@ VOID InitializeVmmPlugin(_In_ PVMMDLL_PLUGIN_REGINFO pRegInfo)
 }
 ```
 
-The above example is taken from the example plugin _m_vmemd.dll_ which registers itself in every per-process directory as _vmemd_. All struct definitions and API callback functionality may be found in the `vmmdll.h` header file. The plugin must implement a `List` function and a `Read` function. The `Write` and `Close` functions are optional.
+The above example is taken from the example plugin _m_vmemd.dll_ which registers itself in every per-process directory as _vmemd_. All struct definitions and API callback functionality may be found in the `vmmdll.h` header file. The plugin must implement a `List` function and a `Read` function. The `Write`, `Notify` and `Close` functions are optional.
 
-It is recommended that each native plugin first checks whether it supports the target system being analyzed before registering anything with the Plugin Manager.
+It is recommended that each native plugin, in its Initialize function, first checks whether it supports the target system being analyzed before registering with the Plugin Manager.

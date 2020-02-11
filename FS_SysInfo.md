@@ -27,19 +27,19 @@ The file proc/tree contains a per-pid tree view of the known processes in the sy
 `*` Process is outside standard paths.
 
 ```
-   Process                  Pid Parent Flag 
---------------------------------------------
- - System                     4      0      
- -- Registry                 88      4      
- -- smss.exe                304      4      
- -- MemCompression         1592      4      
- - csrss.exe                396    388      
- - wininit.exe              468    388      
- -- services.exe            604    468      
+   Process                  Pid Parent Flag User
+-----------------------------------------------------
+ - System                     4      0      SYSTEM
+ -- Registry                 88      4      SYSTEM
+ -- smss.exe                304      4      SYSTEM
+ -- MemCompression         1592      4      SYSTEM
+ - csrss.exe                396    388      SYSTEM
+ - wininit.exe              468    388      SYSTEM
+ -- services.exe            604    468      SYSTEM
 ...
- -- userinit.exe           3996    564   T  
- --- explorer.exe          4028   3996      
- ---- mspaint.exe          1832   4028 
+ -- userinit.exe           3996    564   T  JohnSmith
+ --- explorer.exe          4028   3996      JohnSmith
+ ---- mspaint.exe          1832   4028      JohnSmith
 ...
 ```
 
@@ -67,4 +67,4 @@ The example shows the **sysinfo/** directory, the operating system version and t
 [[resources/root_sysinfo.png]]
 
 ### For Developers
-The _sysinfo_ directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sysinfo.c_ in the _vmm_ project.
+The _sysinfo_ directory is implemented as three built-in native C-code plugins. The plugin source is located in the files _m_sysinfo.c_, _m_sysinfo_net.c_, _m_sysinfo_proc.c_ in the _vmm_ project.

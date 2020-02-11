@@ -86,8 +86,9 @@ def VmmPy_PdbTypeChildOffset(module_name, type_name, type_child_name):
 
 
 
-#### Windows specific utility API:
+#### Windows specific API:
 ```Python
+def VmmPy_GetUsers():
 def VmmPy_WinGetThunkInfoEAT(pid, module_name, exported_function):
 def VmmPy_WinGetThunkInfoIAT(pid, module_name, imported_module_name, imported_module_function):
 ```

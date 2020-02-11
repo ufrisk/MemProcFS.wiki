@@ -358,8 +358,13 @@ BOOL VMMDLL_PdbTypeChildOffset(
 
 
 
-#### Windows specific utility API:
+#### Windows specific API:
 ```C
+BOOL VMMDLL_GetUsers(
+    _Out_writes_bytes_opt_(*pcbUserMap) PVMMDLL_MAP_USER pUserMap,
+    _Inout_ PDWORD pcbUserMap
+);
+
 BOOL VMMDLL_WinGetThunkInfoIAT(
     _In_ DWORD dwPID,
     _In_ LPSTR szModuleName,

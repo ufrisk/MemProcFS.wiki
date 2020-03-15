@@ -4,18 +4,43 @@ The directory _sysinfo_ exists as a sub-directory to the file system root.
 
 The directory contains directories and files displaying various system information.
 
-The files in the **sysinfo** directory and sub-directories are listed in the table below:
 
+The files in the **sysinfo** directory are listed in the table below:
+| File            | Description                                                             |
+| ----------------- | ----------------------------------------------------------------------- |
+| computername.txt  | Name of the computer                                                    |
+| version.txt       | Operating system version on format: major.minor.build                   |
+| version-major.txt | Operating system major version                                          |
+| version-minor.txt | Operating system minor version                                          |
+| version-build.txt | Operating system build number                                           |
+
+
+The files in the **sysinfo/certificates** directory are listed in the table below:
+| File                           | Description                                              |
+| ------------------------------ | -------------------------------------------------------- |
+| certificates/certificates.txt  | certificate information for all located certificates     |
+| certificates/[user]/*.cer      | certificate files                                        |
+
+The files in the **sysinfo/memory** directory are listed in the table below:
+| File                  | Description                                              |
+| ----------------------| -------------------------------------------------------- |
+| memory/pfndbaddr.txt  | virtual address of the PFN database                      |
+| memory/pfndb.txt      | short information about each PFN                         |
+| memory/physmemmap.txt | physical memory map as interpreted by Windows registry   |
+
+
+The files in the **sysinfo/net** directory are listed in the table below:
 | File            | Description                                                             |
 | --------------- | ----------------------------------------------------------------------- |
-| version         | Operating system version on format: major.minor.build                   |
-| version-major   | Operating system major version                                          |
-| version-minor   | Operating system minor version                                          |
-| version-build   | Operating system build number                                           |
-| proc/tree       | Process tree - list processes and their parent processes in a tree view |
-| proc/tree-v     | Process tree verbose - also list process image path and command line    |
 | net/netstat     | Netstat list of TCP connections. (UDP and TCP listening ports are not yet implemented |
 | net/netstat-v   | Netstat verbose version - also list time and process image path         |
+
+
+The files in the **sysinfo/proc** directory are listed in the table below:
+| File            | Description                                                             |
+| --------------- | ----------------------------------------------------------------------- |
+| proc/tree       | Process tree - list processes and their parent processes in a tree view |
+| proc/tree-v     | Process tree verbose - also list process image path and command line    |
 
 Files in the **sysinfo/** directory and sub-directories are read-only.
 
@@ -67,4 +92,9 @@ The example shows the **sysinfo/** directory, the operating system version and t
 [[resources/root_sysinfo.png]]
 
 ### For Developers
-The _sysinfo_ directory is implemented as three built-in native C-code plugins. The plugin source is located in the files _m_sysinfo.c_, _m_sysinfo_net.c_, _m_sysinfo_proc.c_ in the _vmm_ project.
+The _sysinfo_ directory is implemented as three built-in native C-code plugins. The plugin sources are located in the vmm project in the files:
+- _m_sysinfo.c_
+- _m_sysinfo_cert.c_
+- _m_sysinfo_mem.c_
+- _m_sysinfo_net.c_
+- _m_sysinfo_proc.c_

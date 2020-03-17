@@ -365,6 +365,18 @@ BOOL VMMDLL_GetUsers(
     _Inout_ PDWORD pcbUserMap
 );
 
+BOOL VMMDLL_Map_GetPhysMem(
+    _Out_writes_bytes_opt_(*pcbPhysMemMap) PVMMDLL_MAP_PHYSMEM pPhysMemMap,
+    _Inout_ PDWORD pcbPhysMemMap
+);
+
+BOOL VMMDLL_Map_GetPfn(
+    _In_ DWORD pPfns[],
+    _In_ DWORD cPfns,
+    _Out_writes_bytes_opt_(*pcbPfnMap) PVMMDLL_MAP_PFN pPfnMap,
+    _Inout_ PDWORD pcbPfnMap
+);
+
 BOOL VMMDLL_WinGetThunkInfoIAT(
     _In_ DWORD dwPID,
     _In_ LPSTR szModuleName,

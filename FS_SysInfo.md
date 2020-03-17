@@ -30,17 +30,17 @@ The files in the **sysinfo/memory** directory are listed in the table below:
 
 
 The files in the **sysinfo/net** directory are listed in the table below:
-| File            | Description                                                             |
-| --------------- | ----------------------------------------------------------------------- |
-| net/netstat     | Netstat list of TCP connections. (UDP and TCP listening ports are not yet implemented |
-| net/netstat-v   | Netstat verbose version - also list time and process image path         |
+| File              | Description                                                           |
+| ----------------- | --------------------------------------------------------------------- |
+| net/netstat.txt   | Netstat list of TCP connections. (UDP and TCP listening ports are not yet implemented |
+| net/netstat-v.txt | Netstat verbose version - also list time and process image path       |
 
 
 The files in the **sysinfo/proc** directory are listed in the table below:
 | File            | Description                                                             |
 | --------------- | ----------------------------------------------------------------------- |
-| proc/tree       | Process tree - list processes and their parent processes in a tree view |
-| proc/tree-v     | Process tree verbose - also list process image path and command line    |
+| proc/tree.txt   | Process tree - list processes and their parent processes in a tree view |
+| proc/tree-v.txt | Process tree verbose - also list process image path and command line    |
 
 Files in the **sysinfo/** directory and sub-directories are read-only.
 

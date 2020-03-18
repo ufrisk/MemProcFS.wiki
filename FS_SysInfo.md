@@ -44,8 +44,8 @@ The files in the **sysinfo/proc** directory are listed in the table below:
 
 Files in the **sysinfo/** directory and sub-directories are read-only.
 
-### File: proc/tree
-The file proc/tree contains a per-pid tree view of the known processes in the system. The view includes all processes including terminated ones.
+### File: proc/tree.txt
+The file proc/tree.txt contains a per-pid tree view of the known processes in the system. The view includes all processes including terminated ones.
 
 #### Flags: 
 `T` Process is terminated<br>
@@ -68,8 +68,8 @@ The file proc/tree contains a per-pid tree view of the known processes in the sy
 ...
 ```
 
-### File: net/netstat
-The file net/netstat contains a listing of active TCP connections similar to _netstat -no_. The listing currently does not display UDP and TCP listening ports - which will be implemented in the future.
+### File: net/netstat.txt
+The file net/netstat.txt contains a listing of active TCP connections similar to _netstat -no_. The listing currently does not display UDP and TCP listening ports - which will be implemented in the future.
 
 ```
 TCPv4  10.8.0.101:53176  10.8.0.5:445          ESTABLISHED      4  System
@@ -82,6 +82,18 @@ TCPv4  10.8.0.101:57644  13.93.117.220:443     ESTABLISHED  11824  vsls-agent.ex
 TCPv4  127.0.0.1:57949   127.0.0.1:57950       ESTABLISHED  13192  firefox.exe
 TCPv6  [::1]:28473       [::1]:58231           ESTABLISHED  17180  leechagent.exe
 TCPv6  [::1]:28473       [::1]:58228           ESTABLISHED  17180  leechagent.exe
+...
+```
+
+### File: memory/pfndb.txt
+The file memory/pfndb.txt contains information from the Windows page frame number (PFN) database. Each PFN denotes one 0x1000 (4096) byte physical memory page. For memory mapped as process private the process PID is shown. The flags are as following: [Priority 0-7][Modified M/-][Prototype P/-]. Also the corresponding virtual address is shown if it can be derived.
+```
+PFN#     PID TYPE    SUBTYPE    FLAG  VIRTUALADDRESS
+====================================================
+2be54      0 Active  File       7-P                0
+2be55      0 Active  File       7-P                0
+2be56   3908 Active  ProcPriv   5M-     7ff836d72000
+2be57   2828 Active  ProcPriv   5M-      20d24013000
 ...
 ```
 

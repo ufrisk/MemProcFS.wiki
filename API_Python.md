@@ -14,7 +14,6 @@ After `VmmPy` is loaded it has to be initialized. Depending on whether it should
 ```Python
 def VmmPy_Initialize(args, is_printf = True, is_verbose = False, is_verbose_extra = False, is_verbose_tlp = False, page_table_base = 0):
 def VmmPy_Close():
-def VmmPy_Refresh():
 
 ```
 

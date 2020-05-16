@@ -22,7 +22,6 @@ Depending on whether it should be initialized from file, fpga or something else 
 ```C
 BOOL VMMDLL_Initialize(_In_ DWORD argc, _In_ LPSTR argv[]);
 BOOL VMMDLL_Close();
-BOOL VMMDLL_Refresh(_In_ DWORD dwReserved);
 VOID VMMDLL_MemFree(_Frees_ptr_opt_ PVOID pvMem);
 ```
 

@@ -21,7 +21,9 @@ Depending on whether it should be initialized from file, fpga or something else 
 
 ```C
 BOOL VMMDLL_Initialize(_In_ DWORD argc, _In_ LPSTR argv[]);
+BOOL VMMDLL_InitializePlugins();
 BOOL VMMDLL_Close();
+BOOL VMMDLL_Refresh(_In_ DWORD dwReserved);
 VOID VMMDLL_MemFree(_Frees_ptr_opt_ PVOID pvMem);
 ```
 
@@ -335,6 +337,19 @@ BOOL VMMDLL_WinReg_EnumValueW(
 #### Windows specific symbol debugging API:
 Limited functionality for debugging symbols retrieved from the Microsoft symbol server.
 ```C
+BOOL VMMDLL_PdbLoad(
+    _In_ DWORD dwPID,
+    _In_ ULONG64 vaModuleBase,
+    _Out_writes_(MAX_PATH) LPSTR szModuleName
+);
+
+BOOL VMMDLL_PdbSymbolName(
+    _In_ LPSTR szModule,
+    _In_ DWORD cbSymbolOffset,
+    _Out_writes_(MAX_PATH) LPSTR szSymbolName,
+    _Out_opt_ PDWORD pdwSymbolDisplacement
+);
+
 BOOL VMMDLL_PdbSymbolAddress(
     _In_ LPSTR szModule,
     _In_ LPSTR szSymbolName,
@@ -359,7 +374,12 @@ BOOL VMMDLL_PdbTypeChildOffset(
 
 #### Windows specific API:
 ```C
-BOOL VMMDLL_GetUsers(
+BOOL VMMDLL_Map_GetNet(
+    _Out_writes_bytes_opt_(*pcbNetMap) PVMMDLL_MAP_NET pNetMap,
+    _Inout_ PDWORD pcbNetMap
+);
+
+BOOL VMMDLL_Map_GetUsers(
     _Out_writes_bytes_opt_(*pcbUserMap) PVMMDLL_MAP_USER pUserMap,
     _Inout_ PDWORD pcbUserMap
 );
@@ -390,13 +410,6 @@ BOOL VMMDLL_WinGetThunkInfoEAT(
     _In_ LPSTR szExportFunctionName,
     _Out_ PVMMDLL_WIN_THUNKINFO_EAT pThunkInfoEAT
 );
-```
-
-
-
-#### Network API:
-```C
-PVMMDLL_WIN_TCPIP VMMDLL_WinNet_Get();
 ```
 
 

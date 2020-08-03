@@ -11,7 +11,7 @@ Each module directory contains a number of informational files and directories r
 | File               | Description                                                                   |
 | ------------------ | ----------------------------------------------------------------------------- |
 | __threads.txt__    | Summary of threads related to the current process.                            |
-| [tid]/__info.txt__ | Information about the current thread.                                         |
+| [tid]/__info.txt__ | Information about the current thread including its user and kernel mode stack, CPU instruction and stack pointers and additional information. |
 | [tid]/__ethread__  | The ETHREAD kernel structure.                                                 |
 | [tid]/__kstack__   | The kernel mode thread stack.                                                 |
 | [tid]/__stack__    | The user mode thread stack.                                                   |
@@ -45,11 +45,9 @@ The file _threads.txt_ contains information about threads related to the process
 
 ### Example
 
-The example below shows the files in the _modules/Actioncenter.dll_ sub-directory of the _explorer.exe_ process. All files are related to the _Actioncenter.dll_ module which is loaded into the explorer.exe process.
-
-Shown in Notepad++ are the sections of the .DLL. While Ubuntu shows the entry, size, exported functions and the three first imported functions.
+The example below shows the files in the _threads/5372_ sub-directory of the _mspaint.exe_ process where 5372 is a thread id (TID).
 
 [[resources/proc_threads.png]]
 
 ### For Developers
-The _threads_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_threads.c_ in the _vmm_ project.
+The _threads_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_threadinfo.c_ in the _vmm_ project.

@@ -19,4 +19,4 @@ The example below shows hex editing of the file _0x00007ff750930000-explorer.exe
 [[resources/proc_vmemd_2.png|hexediting a virtual memory file in the vmemd directory.]]
 
 ### For Developers
-The _vmemd_ sub-directory is implemented as a "stand alone" native C-code plugin. The plugin _m_vmemd.dll_ is located in the plugins directory that exists as a sub-directory to the directory of _MemProcFS.exe_. Well documented source code exists in the _m_vmemd_ project in the Visual Studio solution.
+The _vmemd_ sub-directory is implemented as a separate native C-code plugin. The plugin _m_vmemd.dll_ is located in the plugins directory that exists as a sub-directory to the directory of _MemProcFS.exe_. Well documented source code exists in the _m_vmemd_ project in the Visual Studio solution.

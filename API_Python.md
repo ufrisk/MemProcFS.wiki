@@ -13,7 +13,9 @@ After `VmmPy` is loaded it has to be initialized. Depending on whether it should
 
 ```Python
 def VmmPy_Initialize(args, is_printf = True, is_verbose = False, is_verbose_extra = False, is_verbose_tlp = False, page_table_base = 0):
+def VmmPy_Initialize_Plugins():
 def VmmPy_Close():
+def VmmPy_Refresh():
 
 ```
 
@@ -78,6 +80,8 @@ def VmmPy_ProcessGetSections(pid, module_name):
 #### Windows specific symbol debugging API:
 Limited functionality for debugging symbols retrieved from the Microsoft symbol server.
 ```Python
+def VmmPy_PdbLoad(pid, module_base_address):
+def VmmPy_PdbSymbolName(module_name, symbol_offset):
 def VmmPy_PdbSymbolAddress(module_name, symbol_name):
 def VmmPy_PdbTypeSize(module_name, type_name):
 def VmmPy_PdbTypeChildOffset(module_name, type_name, type_child_name):

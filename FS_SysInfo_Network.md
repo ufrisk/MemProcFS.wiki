@@ -7,13 +7,13 @@ The directory contains networking related information.
 The files in the **sysinfo/net** directory are listed in the table below:
 | File              | Description                                                                            |
 | ----------------- | -------------------------------------------------------------------------------------- |
-| net/netstat.txt   | Netstat list of TCP connections. (UDP and TCP listening ports are not yet implemented. |
-| net/netstat-v.txt | Netstat verbose version - also list time and process image path.                       |
+| net/netstat.txt   | Netstat list of TCP connections.                                                       |
+| net/netstat-v.txt | Netstat verbose version - also list time, kernel object address and process image path.|
 
 Files in the _sysinfo/net_ directory are read-only.
 
 ### File: net/netstat.txt
-The file net/netstat.txt contains a listing of active TCP connections similar to _netstat -no_. The listing currently does not display UDP and TCP listening ports - which will be implemented in the future.
+The file net/netstat.txt contains a listing of active TCP connections similar to _netstat -ano_.
 
 ```
 TCPv4  10.8.0.101:53176  10.8.0.5:445          ESTABLISHED      4  System

@@ -2,7 +2,7 @@
 
 The directory _memmap_ exists as a sub-directory in each process directory.
 
-The _memmap_ directory contains two memory maps, one generated from the page tables the CPU uses to translate virtual memory into physical memory and one from the internal operating system virtual address descriptors.
+The _memmap_ directory contains two memory maps, one generated from the page tables the CPU uses to translate virtual memory into physical memory and one from the internal operating system virtual address descriptors. The _memmap_ directory also contains a sub-directory for verbose information about the vad map.
 
 | File            | Description                                                                  |
 | --------------- | ---------------------------------------------------------------------------- |
@@ -47,6 +47,28 @@ The file _vad.txt_ contains the virtual address descriptors and their memory ran
 016e   8104 ffffa508508c83d0       54        4 0 00007ffa9d080000-00007ffa9d0d3fff Image ---wxc \Windows\System32\sti.dll
 016f   8104 ffffa508508c77f0       d7        5 0 00007ffaa31f0000-00007ffaa32c6fff Image ---wxc \Windows\System32\efswrt.dll
 ```
+
+
+### File: vad-v/_vad-v.txt
+
+The file __vad-v.txt_ contains information about each page in each VAD about its virtual and physical address. The individual files contains the same information but on a per-VAD basis. The meaning of the different columns are as follows:
+
+```
+#         PID virtual_address  phys_addr    PTE             TP ACC VAD_addr         proto_phys   proto_PTE        Type  Rights Tag
+==================================================================================================================================
+...
+00016f   6892 000002b6d66b4000 000026751000 8100000026751847 A rw- ffffdc0fe34e0ea0 000000000000 0000000000000000 Heap  p-rw-- HEAP-02                         
+000170   6892 000002b6d66b5000 000026752000 8200000026752847 A rw- ffffdc0fe34e0ea0 000000000000 0000000000000000 Heap  p-rw-- HEAP-02                         
+000171   6892 000002b6d66b6000 000026753000 8100000026753847 A rw- ffffdc0fe34e0ea0 000000000000 0000000000000000 Heap  p-rw-- HEAP-02                         
+000172   6892 000002b6d66b7000 000026750000 8100000026750847 A rw- ffffdc0fe34e0ea0 000000000000 0000000000000000 Heap  p-rw-- HEAP-02                         
+000173   6892 000002b6d66b8000 00012ab4f000 810000012ab4f847 A rw- ffffdc0fe34e0ea0 000000000000 0000000000000000 Heap  p-rw-- HEAP-02                         
+000174   6892 000002b6d67a0000 00000099d000 920000000099d005 A r-- ffffdc0fe3476540 00000099d000 0a0000000099d921 File  --r--- \Windows\System32\locale.nls
+000175   6892 000002b6d67a1000 0000de69c000 92000000de69c005 A r-- ffffdc0fe3476540 0000de69c000 0a000000de69c921 File  --r--- \Windows\System32\locale.nls
+000176   6892 000002b6d67a2000 000000a9b000 9200000000a9b005 A r-- ffffdc0fe3476540 000000a9b000 0a00000000a9b921 File  --r--- \Windows\System32\locale.nls
+000177   6892 000002b6d67a3000 000000f9a000 9200000000f9a005 A r-- ffffdc0fe3476540 000000f9a000 0a00000000f9a921 File  --r--- \Windows\System32\locale.nls
+...
+```
+
 
 ### Example
 

@@ -15,6 +15,7 @@
   - [__memory__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Memory)
   - [__net__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Network)
   - [__proc__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Process)
+  - [__services__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Services)
   - [__syscall__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Syscall)
 
 ## **Per-Process File System**

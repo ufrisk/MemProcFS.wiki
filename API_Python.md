@@ -92,6 +92,7 @@ def VmmPy_PdbTypeChildOffset(module_name, type_name, type_child_name):
 #### Windows specific API:
 ```Python
 def VmmPy_GetUsers():
+def VmmPy_MapGetServices():
 def VmmPy_MapGetPhysMem():
 def VmmPy_MapGetPfns(pfns):
 def VmmPy_WinGetThunkInfoEAT(pid, module_name, exported_function):

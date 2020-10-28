@@ -201,6 +201,14 @@ BOOL VMMDLL_ProcessMap_GetVad(
     _In_ BOOL fIdentifyModules
 );
 
+BOOL VMMDLL_ProcessMap_GetVadEx(
+    _In_ DWORD dwPID,
+    _Out_writes_bytes_opt_(*pcbVadExMap) PVMMDLL_MAP_VADEX pVadExMap,
+    _Inout_ PDWORD pcbVadExMap,
+    _In_ DWORD oPage,
+    _In_ DWORD cPage
+);
+
 BOOL VMMDLL_ProcessMap_GetModule(
     _In_ DWORD dwPID,
     _Out_writes_bytes_opt_(*pcbModuleMap) PVMMDLL_MAP_MODULE pModuleMap,
@@ -382,6 +390,11 @@ BOOL VMMDLL_Map_GetNet(
 BOOL VMMDLL_Map_GetUsers(
     _Out_writes_bytes_opt_(*pcbUserMap) PVMMDLL_MAP_USER pUserMap,
     _Inout_ PDWORD pcbUserMap
+);
+
+BOOL VMMDLL_Map_GetServices(
+    _Out_writes_bytes_opt_(*pcbServiceMap) PVMMDLL_MAP_SERVICE pServiceMap,
+    _Inout_ PDWORD pcbServiceMap
 );
 
 BOOL VMMDLL_Map_GetPhysMem(

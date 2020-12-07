@@ -8,27 +8,41 @@ For _kernel_ "processes" such as the System process in Windows (PID 4) the direc
 
 Each module directory contains a number of informational files and directories related to the loaded module. The files and directories and their contents are listed below:
 
-| File            | Description                                                                  |
-| --------------- | ---------------------------------------------------------------------------- |
-| base            | Base virtual address of the module                                           |
-| directories     | Information about the 16 data directories in the PE/MZ header                |
-| entry           | Entry point virtual address of the module                                    |
-| export          | Functions exported by the module                                             |
-| import          | Functions imported by the module and their corresponding modules             |
-| pefile.dll      | Best-effort reconstructed module, .exe/.dll/.sys, file from memory fragments |
-| sections        | Sections of the module                                                       |
-| size            | Size of the module                                                           |
-| directoriesd    | Directory containing a file for each of the 16 data directories              |
-| sectionsd       | Directory containing a file for each section                                 |
+| File             | Description                                                                  |
+| ---------------- | ---------------------------------------------------------------------------- |
+| base.txt         | Base virtual address of the module                                           |
+| directories.txt  | Information about the 16 data directories in the PE/MZ header                |
+| entry.txt        | Entry point virtual address of the module                                    |
+| export.txt       | Functions exported by the module                                             |
+| import.txt       | Functions imported by the module and their corresponding modules             |
+| pefile.dll       | Best-effort reconstructed module, .exe/.dll/.sys, file from memory fragments |
+| sections.txt     | Sections of the module                                                       |
+| size.txt         | Size of the module                                                           |
+| **directoriesd** | **Directory containing a file for each of the 16 data directories**          |
+| **sectionsd**    | **Directory containing a file for each section**                             |
 
 Files in the individual module directories are read-only. pefile.dll and files in the **directoriesd** and **sectionsd** sub-directories are writable if a write-capable memory acquisition device is used.
 
-### File: sections
+### File: export.txt
 
-The file sections contains information about the module PE sections. The meaning of the different columns are as follows:
+The file _export.txt_ contains information about exported functions. The meaning of the columns are as follows:
+```
+#   ordinal fn_offset  function_address  function_name
+======================================================
+0000   1000     37410  00007ffd77347410  ---                                      
+0001   1001     2c880  00007ffd7733c880  I_ScGetCurrentGroupStateW                
+0002   1002     91868  00007ffd773a1868  A_SHAFinal                               
+0003   1003     91883  00007ffd773a1883  A_SHAInit                                
+0004   1004     9189f  00007ffd773a189f  A_SHAUpdate                              
+0005   1005     41890  00007ffd77351890  AbortSystemShutdownA                  
+```
+
+### File: sections.txt
+
+The file _sections.txt_ contains information about the module PE sections. The meaning of the columns are as follows:
 
 ```
-#   name  memory address   base offset   size page file offset   size
+#   name  memory_address   base_offset   size page file_offset   size
 =====================================================================
 00 .text  00007ff7959a1000 00001000  0002e338 r-x  00000400  0002e400
 ...

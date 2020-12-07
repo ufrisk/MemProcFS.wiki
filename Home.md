@@ -5,7 +5,7 @@ Welcome to the MemProcFS Wiki and Guide! In addition to this guide please check 
 
 For individual guide items please have a look at the sidebar to the right containing information on a wide area of functionality. It is recommended to start looking at the command line and file system **guide found in the menu to the right.**
 
-If you are interested in using MemProcFS as a part of your own project - or just script against it please have a look at the API functionality for [C/C++](wiki/API_C) and [Python](wiki/API_Python).
+If you are interested in using MemProcFS as a part of your own project - or just script against it please have a look at the API functionality for [C/C++](wiki/API_C), [C#](https://github.com/ufrisk/MemProcFS/wiki/API_CSharp) and [Python](wiki/API_Python).
 
 If you are interesting in creating your own plugin functionality please have a look in the plugins sections in this wiki. Well documented example plugins exist for both C and Python plugins.
 

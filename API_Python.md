@@ -67,6 +67,7 @@ def VmmPy_ProcessGetHeapMap(pid):
 def VmmPy_ProcessGetThreadMap(pid):
 def VmmPy_ProcessGetModuleMap(pid):
 def VmmPy_ProcessGetModuleFromName(pid, module_name):
+def VmmPy_ProcessGetUnloadedModuleMap(pid):
 def VmmPy_ProcessGetInformation(pid):
 def VmmPy_ProcessListInformation():
 def VmmPy_ProcessGetEAT(pid, module_name):
@@ -95,8 +96,6 @@ def VmmPy_GetUsers():
 def VmmPy_MapGetServices():
 def VmmPy_MapGetPhysMem():
 def VmmPy_MapGetPfns(pfns):
-def VmmPy_WinGetThunkInfoEAT(pid, module_name, exported_function):
-def VmmPy_WinGetThunkInfoIAT(pid, module_name, imported_module_name, imported_module_function):
 ```
 
 

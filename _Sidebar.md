@@ -6,9 +6,12 @@
 - [__(root)__](https://github.com/ufrisk/MemProcFS/wiki/FS_Root)
 - [__.status__](https://github.com/ufrisk/MemProcFS/wiki/FS_Status)
 - [__forensic__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic)
+  - [__findevil__](https://github.com/ufrisk/MemProcFS/wiki/FS_FindEvil)
   - [__ntfs__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Ntfs)
   - [__timeline__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Timeline)
-- [__phys2virt__](https://github.com/ufrisk/MemProcFS/wiki/FS_Phys2Virt)
+- [__misc__](https://github.com/ufrisk/MemProcFS/wiki/FS_Misc)
+  - [__findevil__](https://github.com/ufrisk/MemProcFS/wiki/FS_FindEvil)
+  - [__phys2virt__](https://github.com/ufrisk/MemProcFS/wiki/FS_Phys2Virt)
 - [__registry__](https://github.com/ufrisk/MemProcFS/wiki/FS_Registry)
 - [__sysinfo__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo)
   - [__certificates__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Certificates)
@@ -21,6 +24,7 @@
 ## **Per-Process File System**
 - [__(root)__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process)
 - [__files__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Files)
+- [__findevil__](https://github.com/ufrisk/MemProcFS/wiki/FS_FindEvil)
 - [__handles__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Handles)
 - [__memmap__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_MemMap)
 - [__minidump__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Minidump)
@@ -33,7 +37,8 @@
 - [__vmemd__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_VMemD)
 
 ## **API**
-- [__C API__](https://github.com/ufrisk/MemProcFS/wiki/API_C)
+- [__C/C++ API__](https://github.com/ufrisk/MemProcFS/wiki/API_C)
+- [__C# API__](https://github.com/ufrisk/MemProcFS/wiki/API_CSharp)
 - [__Python API__](https://github.com/ufrisk/MemProcFS/wiki/API_Python)
 
 ## **Development**

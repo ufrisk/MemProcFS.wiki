@@ -6,9 +6,12 @@ The directory contains directories and files displaying various system informati
 
 
 The files in the **sysinfo** directory are listed in the table below:
-| File            | Description                                                             |
+| File              | Description                                                             |
 | ----------------- | ----------------------------------------------------------------------- |
 | computername.txt  | Name of the computer                                                    |
+| time-boot.txt     | Time of system boot                                                     |
+| time-current.txt  | Time of system                                                          |
+| timezone.txt      | TimeZone of system                                                      |
 | version.txt       | Operating system version on format: major.minor.build                   |
 | version-major.txt | Operating system major version                                          |
 | version-minor.txt | Operating system minor version                                          |

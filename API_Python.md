@@ -106,7 +106,7 @@ The registry API supports enumerating registry hives and the reading/writing of 
 def VmmPy_WinReg_HiveList():
 def VmmPy_WinReg_HiveRead(va_hive, address, length, flags = 0):
 def VmmPy_WinReg_HiveWrite(va_hive, address, bytes_data):
-def VmmPy_WinReg_KeyList(key):
+def VmmPy_WinReg_KeyList(key, is_value_data = False):
 def VmmPy_WinReg_ValueRead(keyvalue):
 ```
 
@@ -124,4 +124,19 @@ def VmmPy_WinNet_Get():
 
 ```Python
 def VmmPy_UtilFillHexAscii(data_bytes, cb_initial_offset = 0):
+```
+
+
+
+#### Registry related utility API:
+
+```Python
+def regutil_ft2str(ft_int):
+def regutil_print_keyvalue(indent_int, key_str, value_str = '', line_length = 80, is_line_truncate = False, is_value_bracket = False):
+def regutil_print_filetime(indent_int, key_str, ft_int, line_length = 80, is_line_truncate = False, is_value_bracket = False):
+def regutil_read_utf16(reg_value_path, is_skip_typecheck = False):
+def regutil_read_ascii(reg_value_path):
+def regutil_read_qword(reg_value_path, is_skip_typecheck = False):
+def regutil_read_dword(reg_value_path, is_skip_typecheck = False):
+def regutil_mrulistex_expand(mrulistex_bytes):
 ```

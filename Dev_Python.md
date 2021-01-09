@@ -1,4 +1,24 @@
-## Developing plugins in Python
+# Developing plugins in Python
+
+## Light plugins
+
+Light plugins are smaller faster-to-run plugins which is utilizing the VmmPy API.
+
+Light plugins are easy-to-construct and print its output to stdout (with Python print() function). They show up in sub-directories of the /py/ root directory. They may be constructed on a global basis or per-user basis, not on a per-process basis.
+
+It's important that light plugins are fairly quick to render and that output isn't too large since it will be cached in-memory.
+
+Light plugins are placed in the plugin directory and should be named according to the following convention: `pyp_<ignored>_<root|user>_<subdir>_<filename>.py`
+where:
+  * `<ignored>` is ignored.
+  * `<root|user>` should be either of root (standard global plugin) or user (by-user plugin). NB! it's not possible to have per-process light plugins.
+  * `<subdir>` is the sub-directory, for nested sub-directories use $ i.e. dir1$dir2 -> dir1/dir2.
+  * `<filename>` is the file name without the standard .txt file extension.
+
+Examples of light plugins may be found in the MemProcFS plugins directory.
+
+
+## Standard plugins
 
 This section relates to integration python plugin functionality in MemProcFS - for including MemProcFS in stand alone applications and scripts please check out the [Python API](./API_Python) section.
 

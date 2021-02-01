@@ -1,20 +1,21 @@
-## The `sysinfo/syscall` directory
+## The `sys/syscall` directory
 
-The directory _sysinfo/syscall_ exists as a sub-directory to the file system root.
+The directory _sys/syscall_ exists as a sub-directory to the file system root.
 
 The directory contain files with the syscalls of the system. The files are derived from parsing the System Service Dispatch Table (SSDT).
 
-The files in the **sysinfo/syscall** directory are listed in the table below:
-| File               | Description                                                             |
-| ------------------ | ----------------------------------------------------------------------- |
-| syscall_nt.txt     | Syscall table for kernel (ntoskrnl.exe) functionality.                  |
-| syscall_win32k.txt | Syscall table for GDI/GUI (win32k.sys) functionality.                   |
+The files in the **sys/syscall** directory are listed in the table below:
+| File                  | Description                                                             |
+| --------------------- | ----------------------------------------------------------------------- |
+| syscall_nt.txt        | Syscall table for kernel (ntoskrnl.exe) functionality.                  |
+| syscall_nt_shadow.txt | Syscall shadow table for kernel (ntoskrnl.exe) functionality.           |
+| syscall_win32k.txt    | Syscall table for GDI/GUI (win32k.sys) functionality.                   |
 
-Files in the _sysinfo/syscall_ directory are read-only.
+Files in the _sys/syscall_ directory are read-only.
 
 
-### Files: syscall_nt.txt and syscall_win32k.txt:
-The files syscall_nt.txt and syscall_win32k.txt contains syscall information as described below:
+### Files: syscall_nt.txt, syscall_nt_shadow.txt and syscall_win32k.txt:
+The files syscall_nt.txt, syscall_nt_shadow.txt and syscall_win32k.txt contains syscall information as described below:
 
 ```
 SYSCALL#  TABLE_DATA  OFFSET   VIRTUAL_ADDRESS   TYPE   FUNCTION_NAME
@@ -31,11 +32,11 @@ Where TABLE_DATA is the raw entry in the SSDT and OFFSET is the function offset 
 
 ### Example
 
-The example shows the _sysinfo/syscall_ directory with the files _syscall_nt.txt_ and _syscall_win32k.txt_. The files contains the syscall tables for the kernel syscalls (nt) and the GUI related syscalls (win32k).
+The example shows the _sys/syscall_ directory with the files _syscall_nt.txt_ and _syscall_win32k.txt_. The files contains the syscall tables for the kernel syscalls (nt) and the GUI related syscalls (win32k).
 
 [[resources/root_sysinfo_syscall.png]]
 
 
 ### For Developers
-The _sysinfo/syscall_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sysinfo_syscall.c_ in the _vmm_ project.
+The _sys/syscall_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys_syscall.c_ in the _vmm_ project.
 

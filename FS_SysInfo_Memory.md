@@ -1,17 +1,17 @@
-## The `sysinfo/memory` directory
+## The `sys/memory` directory
 
-The directory _sysinfo/memory_ exists as a sub-directory to the file system root.
+The directory _sys/memory_ exists as a sub-directory to the file system root.
 
 The directory contains information related to physical memory and its usage.
 
-The files in the **sysinfo/memory** directory are listed in the table below:
+The files in the **sys/memory** directory are listed in the table below:
 | File                  | Description                                               |
 | ----------------------| --------------------------------------------------------- |
 | memory/pfndbaddr.txt  | virtual address of the PFN database.                      |
 | memory/pfndb.txt      | short information about each PFN.                         |
 | memory/physmemmap.txt | physical memory map as interpreted by Windows registry.   |
 
-Files in the _sysinfo/memory_ directory are read-only.
+Files in the _sys/memory_ directory are read-only.
 
 
 ### File: pfndb.txt
@@ -29,9 +29,9 @@ PFN#     PID TYPE    SUBTYPE    FLAG  VIRTUALADDRESS
 
 ### Example
 
-The example shows the _sysinfo/memory_ directory with the physical memory map and select entries from the page frame number (PFN) database describing physical memory pages.
+The example shows the _sys/memory_ directory with the physical memory map and select entries from the page frame number (PFN) database describing physical memory pages.
 
 [[resources/root_sysinfo_memory.png]]
 
 ### For Developers
-The _sysinfo/memory_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sysinfo_mem.c_ in the vmm project.
+The _sys/memory_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys_mem.c_ in the vmm project.

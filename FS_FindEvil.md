@@ -64,20 +64,11 @@ Indicators of Evil are generally sorted by likelyhood and severeness. Some indic
 
 ---
 
-| `PROC_NOLINK`    | Unlinked Processes          |
-| ---------------- | --------------------------- |
-| Description:     | PROC_NOLINK locates processes not found in the kernel EPROCESS linked list. |
-| False&nbsp;Positives: | HIGH : May also trigger on corrupt memory caused by memory drift during acquisition time. |
-| Side Effects:    | None. |
-
----
-
 | `BAD_PEB_LDR`    | No Modules enumerated from PEB/LDR_DATA |
 | ---------------- | ----------------------------------------- |
 | Description:     | BAD_PEB_LDR will flag if no in-process modules are enumerated from the PEB/LDR_DATA structures. |
 | False&nbsp;Positives: | HIGH : Often trigger on corrupt PEB/LDR_DATA memory for non-malware reasons - such as paged out or otherwise unavailable memory; or drift during memory acquisition. |
 | Side Effects:    | PE_NOLINK findings are suppressed.        |
-
 
 ---
 

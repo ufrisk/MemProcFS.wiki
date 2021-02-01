@@ -8,7 +8,7 @@ The directory contains a best-efford reconstructed file system reconstructed fro
 
 The file _ntfs_files.txt_ contains a complete record of the recovered NTFS MFT enties and their path. It's also possible to view the recovered files by clicking around in the sub-folders. Please note that the reconstruction is a best-efford reconstruction and may contain errors as well as missing files and folders.
 
-Each folder contains a special meta-data folder named _$_MFT_INFO_. The _$_MFT_INFO_ folder contains a directory populated with metadata information about the NTFS MFT record. The metadata files are:
+Each folder contains a special meta-data folder named _$_INFO_. The _$_INFO_ folder contains a directory populated with metadata information about the NTFS MFT record. The metadata files are:
 
 | File        | Description                                             |
 | ----------- | ------------------------------------------------------- |

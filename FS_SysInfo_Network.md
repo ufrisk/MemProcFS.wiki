@@ -1,16 +1,16 @@
-## The `sysinfo/net` directory
+## The `sys/net` directory
 
-The directory _sysinfo/net_ exists as a sub-directory to the file system root.
+The directory _sys/net_ exists as a sub-directory to the file system root.
 
 The directory contains networking related information.
 
-The files in the **sysinfo/net** directory are listed in the table below:
+The files in the **sys/net** directory are listed in the table below:
 | File              | Description                                                                            |
 | ----------------- | -------------------------------------------------------------------------------------- |
 | net/netstat.txt   | Netstat list of TCP connections.                                                       |
 | net/netstat-v.txt | Netstat verbose version - also list time, kernel object address and process image path.|
 
-Files in the _sysinfo/net_ directory are read-only.
+Files in the _sys/net_ directory are read-only.
 
 ### File: net/netstat.txt
 The file net/netstat.txt contains a listing of active TCP connections similar to _netstat -ano_.
@@ -31,9 +31,9 @@ TCPv6  [::1]:28473       [::1]:58228           ESTABLISHED  17180  leechagent.ex
 
 ### Example
 
-The example shows the _sysinfo/net_ directory and the ordinary non-verbose networking information.
+The example shows the _sys/net_ directory and the ordinary non-verbose networking information.
 
 [[resources/root_sysinfo_net.png]]
 
 ### For Developers
-The _sysinfo/net_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sysinfo_net.c_ in the vmm project.
+The _sys/net_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys_net.c_ in the vmm project.

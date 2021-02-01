@@ -1,19 +1,19 @@
-## The `sysinfo/services` directory
+## The `sys/services` directory
 
-The directory _sysinfo/services_ exists as a sub-directory to the file system root.
+The directory _sys/services_ exists as a sub-directory to the file system root.
 
 The directory and its sub-directories contains information about services extracted from the service control manager (SCM).
 
-The files in the **sysinfo/services** directory are listed in the table below:
+The files in the **sys/services** directory are listed in the table below:
 | File                           | Description                                               |
 | ------------------------------ | --------------------------------------------------------- |
-| __services.txt__               | Summary inforamtion about all services listed by ordinal. |
+| __services.txt__               | Summary information about all services listed by ordinal. |
 | by-id/[id]/registry/           | Service registry key.                                     |
 | by-id/[id]/__svcinfo.txt__     | Detailed information about each service.                  |
 | by-name/[name]/registry/       | Service registry key.                                     |
 | by-name/[name]/__svcinfo.txt__ | Detailed information about each service.                  |
 
-Files in the _sysinfo/services_ directory and sub-directories are read-only except for binary registry key/values.
+Files in the _sys/services_ directory and sub-directories are read-only except for binary registry key/values.
 
 ### File: services.txt
 
@@ -51,9 +51,9 @@ User Account:     SYSTEM
 
 ### Example
 
-The example shows the _sysinfo/services_ directory with the summary information and detailed information about one service.
+The example shows the _sys/services_ directory with the summary information and detailed information about one service.
 
 [[resources/root_sysinfo_services.png]]
 
 ### For Developers
-The _sysinfo/services_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sysinfo_services.c_ in the vmm project.
+The _sys/services_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys_services.c_ in the vmm project.

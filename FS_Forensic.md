@@ -13,11 +13,12 @@ The forensic mode may take some time to analyze. It will read the complete memor
 **Note! The forensic sub-system is not available for live memory - such as memory retrieved by the PCILeech FPGA devices. If one wish to run the forensic mode analysis on live memory dump it first to a file and then run the forensic mode analysis.**
 
 <br>The files in the **forensic** directory are listed in the table below:
-| File                | Access     | Description                                   |
-| ------------------- | ---------- | --------------------------------------------- |
-| database.txt        | Read       | Path and name of sqlite database (if exists). |
-| forensic_enable.txt | Read/Write | Forensic mode number (see table below)        |
-| readme.txt          | Read       | Readme file.                                  |
+| File                 | Access     | Description                                           |
+| -------------------- | ---------- | ----------------------------------------------------- |
+| database.txt         | Read       | Path and name of sqlite database (if exists).         |
+| forensic_enable.txt  | Read/Write | Forensic mode number (see table below).               |
+| progress_percent.txt | Read       | Progress indicator in percent % of forensic progress. |
+| readme.txt           | Read       | Readme file.                                          |
 
 
 <br>The values of the **forensic_enable.txt** file and **-forensic** startup parameter are listed in the table below:

@@ -358,7 +358,7 @@ BOOL VMMDLL_PdbLoad(
 
 BOOL VMMDLL_PdbSymbolName(
     _In_ LPSTR szModule,
-    _In_ DWORD cbSymbolOffset,
+    _In_ QWORD cbSymbolAddressOrOffset,
     _Out_writes_(MAX_PATH) LPSTR szSymbolName,
     _Out_opt_ PDWORD pdwSymbolDisplacement
 );

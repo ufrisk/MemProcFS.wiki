@@ -2,6 +2,14 @@
 - [__Home__](https://github.com/ufrisk/MemProcFS/wiki)
 - [__Command Line__](https://github.com/ufrisk/MemProcFS/wiki/_CommandLine)
 
+## **API**
+- [__C/C++ API__](https://github.com/ufrisk/MemProcFS/wiki/API_C)
+- [__C# API__](https://github.com/ufrisk/MemProcFS/wiki/API_CSharp)
+- [__Python API__](https://github.com/ufrisk/MemProcFS/wiki/API_Python)
+  - [__base__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Base)
+  - [__process__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Process)
+  - [__registry__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Registry)
+
 ## **Root File System**
 - [__(root)__](https://github.com/ufrisk/MemProcFS/wiki/FS_Root)
 - [__.status__](https://github.com/ufrisk/MemProcFS/wiki/FS_Status)
@@ -35,13 +43,9 @@
 - [__py__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_PythonRoot)
   - [__procstruct__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_ProcStruct)
 - [__threads__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Threads)
+- [__token__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Token)
 - [__virt2phys__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Virt2Phys)
 - [__vmemd__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_VMemD)
-
-## **API**
-- [__C/C++ API__](https://github.com/ufrisk/MemProcFS/wiki/API_C)
-- [__C# API__](https://github.com/ufrisk/MemProcFS/wiki/API_CSharp)
-- [__Python API__](https://github.com/ufrisk/MemProcFS/wiki/API_Python)
 
 ## **Development**
 - [__Building__](https://github.com/ufrisk/MemProcFS/wiki/Dev_Building)

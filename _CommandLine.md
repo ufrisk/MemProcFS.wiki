@@ -39,6 +39,15 @@ Use a non-default 64-bit Python installation at _C:\Program Files\Python37_:<br>
 
 <hr>
 
+### `-pythondisable`
+MemProcFS allows for Python plugin functionality. If this is not desirable it's possible to disable loading of the Python plugin sub-system by supplying the `-pythondisable` command line argument.
+
+#### Example:
+Disable the use of Python plugins:<br>
+`-pythondisable`
+
+<hr>
+
 ### `-pagefileX`
 Windows use page files to page out memory not frequently used to disk. Page files are in a state of flux and are usually not recommended to use for memory analysis unless they are acquired at the same time, or at the very least very close in time, to the memory dump file acquisition.
 

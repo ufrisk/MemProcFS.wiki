@@ -4,7 +4,7 @@
 
 Light plugins are smaller faster-to-run plugins which is utilizing the VmmPy API.
 
-Light plugins are easy-to-construct and print its output to stdout (with Python print() function). They show up in sub-directories of the /py/ root directory. They may be constructed on a global basis or per-user basis, not on a per-process basis.
+Light plugins are easy-to-construct and print its output to stdout (with Python print() function). They show up in sub-directories of the `/py/` root directory. They may be constructed on a global basis or per-user basis, not on a per-process basis.
 
 It's important that light plugins are fairly quick to render and that output isn't too large since it will be cached in-memory.
 
@@ -15,7 +15,12 @@ where:
   * `<subdir>` is the sub-directory, for nested sub-directories use $ i.e. dir1$dir2 -> dir1/dir2.
   * `<filename>` is the file name without the standard .txt file extension.
 
-Examples of light plugins may be found in the MemProcFS plugins directory.
+Each light plugin is treated as a standalone python file. They however have access to the following built-in objects:
+  * `vmm` - the memprocfs root object (see Python API documentation).
+  * `path` - the plugin path in the virtual file system as string.
+  * `user` - user information as a dict.
+
+An example is: `pyp_reg_root_reg$usb_usb$storage.py`. More examples of light plugins may be found in the MemProcFS plugins directory.
 
 
 ## Standard plugins
@@ -42,8 +47,8 @@ __all__ = [
 
 **pym_testmodule.py**:
 ```Python
-from vmmpy import *
-from vmmpycc import *
+import memprocfs
+from vmmpyplugin import *
 
 def Callback_List(pid, path):
     # not part of example - please see pym_procstruct.py for example info.
@@ -64,7 +69,7 @@ def Close():
 def Initialize(target_system, target_memorymodel):
     # Check that the operating system is 32-bit or 64-bit Windows. If it's not
     # then raise an exception to terminate loading of this module.
-    if target_system != VMMPY_SYSTEM_WINDOWS_X64 and target_system != VMMPY_SYSTEM_WINDOWS_X86:
+    if target_system != memprocfs.VMMPY_SYSTEM_WINDOWS_X64 and target_system != memprocfs.VMMPY_SYSTEM_WINDOWS_X86:
         raise RuntimeError("Only Windows is supported by the pym_procstruct module.")
     # Register a directory with the VmmPyPlugin plugin manager. The directory
     # is a non-root (i.e. a process) directory and have a custom List function.

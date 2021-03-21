@@ -1,142 +1,136 @@
 ## Python API
 
-Most functionality in the Memory Process File System is exported in a Python API for use by developers. The Python API is a wrapper around the C/C++ API and requires `vmm.dll` and `vmmpyc.pyd`. The Python API itself is found in the file `vmmpy.py`which also contains the complete documentation. This wiki entry contains an overview of the Python API.
+**MemProcFS since v3.9 contains a new rewritten Python API. The new API is NOT compatible with the previous API.**
 
-### Example:
+**MemProcFS is available on Python pip!** `pip install memprocfs`
 
-An example file containing a lot of use cases are found in the file `vmmpy_example.py` in the files folder.
+Most functionality in MemProcFS is exported in a Python API. To make things easier the API is packaged in a pip package which is available as [`memprocfs`](https://pypi.org/project/memprocfs/) on Python PIP. This is also the preferred way of installing the Python package even though it's completely possible to compile and install locally or to run it from the MemProcFS folder.
 
-### Functionality:
+If using the Python API outside the Python PIP package please note that Python may have to be started from the same folder as `vmmpyc.pyd`.
 
-#### Initialization API
-After `VmmPy` is loaded it has to be initialized. Depending on whether it should be initialized from file, fpga or something else different VmmPy_Initialize should be called with a different list of string parameters in the first argument. The arguments are the same as given as options when starting The Memory Process File System.
+The Python pippackage is a native binary CPython C Extension.
+
+**NB! MemProcFS is only supported on 64-bit Windows**. MemProcFS is not supported on Linux yet.
+
+
+
+## Installing:
+
+To install MemProcFS for Python please run:
+
+`pip install memprocfs`
+
+If successful, MemProcFS should now be installed and possible to use. Please note that a 64-bit Python installation is required. 32-bit Python installations will not work! Also for some functionality (such as remembering choices about debug symbols) it may be preferred to install in user-context rather than machine context; alternatively run MemProcFS as administrator the first time to persist the debug symbol choice.
+
+It's also possible use MemProcFS for Python without installing the pip package. Please then start Python from the MemProcFS folder in which `vmmpyc.pyd` resides.
+
+
+
+## Overview:
+
+The MemProcFS Python API is mostly built as a native CPython extension with minor Python components.
+
+Please also see the guide entries about [base](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Base), [process](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Process) and [registry](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Registry#VmmRegKey) in the guide menu.
+
+The components are roughly related to eachother as given in the tree below:
+
+* `memprocfs` - package.
+  * [`Vmm`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Base#Vmm) - base object.
+    * `VmmMap` - info maps.
+    * `VmmVfs` - virtual file system (vfs) info.
+    * `VmmKernel` - kernel info.
+    * `VmmPysicalMemory`
+    * [`VmmProcess`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Process#VmmProcess)
+      * `VmmMap` - process info maps.
+      * `VmmVirtualMemory`
+      * [`VmmModule`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Process#VmmModule)
+        * `VmmMap` - module info maps.
+        * [`VmmPdb`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Base#VmmPdb) - PDB debug symbols.
+    * [`VmmRegHive`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Registry#VmmRegHive)
+      * `VmmRegMemory`
+    * [`VmmRegKey`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Registry#VmmRegKey)
+    * [`VmmRegValue`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Registry#VmmRegValue)
+  * [`CONSTANTS`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Base#CONSTANTS) - MemProcFS constants.
+  * [`RegUtil`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Registry#RegUtil) - registry utility functions.
+
+
+
+## Getting Started with Examples:
+
+Best way to getting started with examples is to have a look at the [`memprocfs_example.py`](https://github.com/ufrisk/MemProcFS/blob/master/files/memprocfs_example.py) file which contains a multitude of examples.
+
+### Example #1 - Initialize from memory dump and read memory:
+
+This example initializes a physical memory dump file for analysis. It then reads from physical memory as well as from process virtual memory.
 
 ```Python
-def VmmPy_Initialize(args, is_printf = True, is_verbose = False, is_verbose_extra = False, is_verbose_tlp = False, page_table_base = 0):
-def VmmPy_Initialize_Plugins():
-def VmmPy_Close():
-def VmmPy_Refresh():
+import memprocfs
 
+# Initialize base object vmm from dump file
+vmm = memprocfs.Vmm(['-device', 'C:/Dumps/WIN10-X64-1909-18363-1.dmp'])
+
+# read 0x20 bytes of physical memory from address 0x1000 and print it
+# in hexascii on-screen.
+print(vmm.hex( vmm.memory.read(0x1000, 0x20) ))
+
+# retrieve the process object for 'explorer.exe'
+process_explorer = vmm.process('explorer.exe')
+
+# retrieve the module object 'kernel32' as seen by 'explorer.exe'
+module_kernel32 = process_explorer.module('kernel32.dll')
+
+# read 0x80 bytes from the base of 'kernel32' and print it as hexascii
+virtual_address_kernel32 = module_kernel32.base
+print(vmm.hex( process_explorer.memory.read(virtual_address_kernel32, 0x80) ))
 ```
 
 
 
-#### Configuration API
-To retrieve or set various configuration entries - please call the functions below:
+### Example #2 - Extract registry autorun keys from FPGA PCIe DMA live memory:
+
+Initialize from FPGA using PCIe DMA and query the live system for it's registry keys under HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run.
 
 ```Python
-def VmmPy_ConfigGet(vmmpy_opt_id):
-def VmmPy_ConfigSet(vmmpy_opt_id, value):
-def VmmPy_GetVersion():
-```
+import memprocfs
 
+# Initialize base object vmm from dump file
+vmm = memprocfs.Vmm(['-device', 'fpga'])
 
-#### File System API
-The entire file system is accessible via API functions. Please find them below:
+# Retrieve the RUN registry key
+regkey_run = vmm.reg_key('HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run')
 
-```Python
-def VmmPy_VfsList(path):
-def VmmPy_VfsRead(path_file, length, offset = 0):
-def VmmPy_VfsWrite(path_file, bytes_data, offset = 0):
-```
-
-
-
-#### Memory Read/Write API:
-Read and write both physical and virtual memory via the functions listed below. In most instances it's possible to specify `-1` instead of the process pid to read physical memory instead of process virtual memory. The main exception is _VmmPy_MemVirt2Phys_ which only accepts valid pids.
-
-```Python
-def VmmPy_MemRead(pid, address, length, flags = 0):
-def VmmPy_MemReadScatter(pid, address_list, flags = 0):
-def VmmPy_MemWrite(pid, address, bytes_data):
-def VmmPy_MemVirt2Phys(pid, address):
+# Loop over the autorun keys and print their values
+for regvalue in regkey_run.values():
+    print(regvalue.name + ':   ' + regvalue.vstr())
 ```
 
 
 
-#### Process API:
-Functionality related to processes running on the target system are exposed in via the functions below:
+### Example #3 - Extract powershell event log from memory dump:
+
+This example initializes a physical memory dump file for analysis. It then tries to locate the powershell event log and copy it to `c:\temp\powershell_eventlog_from_memory.evtx`. Files may be partially recovered from processes with open file handles. One of the svchost processes is responsible for event logging and will hold a handle to the powershell event log.
 
 ```Python
-def VmmPy_PidList():
-def VmmPy_PidGetFromName(process_name):
-def VmmPy_ProcessGetPteMap(pid, is_identify_modules = False):
-def VmmPy_ProcessGetVadMap(pid, is_identify_modules = False):
-def VmmPy_ProcessGetHandleMap(pid):
-def VmmPy_ProcessGetHeapMap(pid):
-def VmmPy_ProcessGetThreadMap(pid):
-def VmmPy_ProcessGetModuleMap(pid):
-def VmmPy_ProcessGetModuleFromName(pid, module_name):
-def VmmPy_ProcessGetUnloadedModuleMap(pid):
-def VmmPy_ProcessGetInformation(pid):
-def VmmPy_ProcessListInformation():
-def VmmPy_ProcessGetEAT(pid, module_name):
-def VmmPy_ProcessGetIAT(pid, module_name):
-def VmmPy_ProcessGetDirectories(pid, module_name):
-def VmmPy_ProcessGetSections(pid, module_name):
-```
+import memprocfs
 
+# Initialize base object vmm from dump file
+vmm = memprocfs.Vmm(['-device', 'C:/Dumps/WIN10-X64-1909-18363-1.dmp'])
 
+# Initialize plugin functionality
+# This is required to access the virtual file system (vfs)
+vmm.initialize_plugins()
 
-#### Windows specific symbol debugging API:
-Limited functionality for debugging symbols retrieved from the Microsoft symbol server.
-```Python
-def VmmPy_PdbLoad(pid, module_base_address):
-def VmmPy_PdbSymbolName(module_name, symbol_offset):
-def VmmPy_PdbSymbolAddress(module_name, symbol_name):
-def VmmPy_PdbTypeSize(module_name, type_name):
-def VmmPy_PdbTypeChildOffset(module_name, type_name, type_child_name):
-```
-
-
-
-#### Windows specific API:
-```Python
-def VmmPy_GetUsers():
-def VmmPy_MapGetServices():
-def VmmPy_MapGetPhysMem():
-def VmmPy_MapGetPfns(pfns):
-```
-
-
-
-#### Windows Registry API:
-The registry API supports enumerating registry hives and the reading/writing of their memory space. Reading and writing individual registry keys are not supported at the moment.
-```Python
-def VmmPy_WinReg_HiveList():
-def VmmPy_WinReg_HiveRead(va_hive, address, length, flags = 0):
-def VmmPy_WinReg_HiveWrite(va_hive, address, bytes_data):
-def VmmPy_WinReg_KeyList(key, is_value_data = False):
-def VmmPy_WinReg_ValueRead(keyvalue):
-```
-
-
-
-#### Network API:
-
-```Python
-def VmmPy_WinNet_Get():
-```
-
-
-
-#### Utility API:
-
-```Python
-def VmmPy_UtilFillHexAscii(data_bytes, cb_initial_offset = 0):
-```
-
-
-
-#### Registry related utility API:
-
-```Python
-def regutil_ft2str(ft_int):
-def regutil_print_keyvalue(indent_int, key_str, value_str = '', line_length = 80, is_line_truncate = False, is_value_bracket = False):
-def regutil_print_filetime(indent_int, key_str, ft_int, line_length = 80, is_line_truncate = False, is_value_bracket = False):
-def regutil_read_utf16(reg_value_path, is_skip_typecheck = False):
-def regutil_read_ascii(reg_value_path):
-def regutil_read_qword(reg_value_path, is_skip_typecheck = False):
-def regutil_read_dword(reg_value_path, is_skip_typecheck = False):
-def regutil_mrulistex_expand(mrulistex_bytes):
+# Iterate over all processes in the system
+# if a svchost is found list its files under: 'files/handles'
+for process in vmm.process_list():
+    if process.name == 'svchost.exe':
+        vfs_file_list = vmm.vfs.list('/pid/' + str(process.pid) + '/files/handles')
+        for file_name in vfs_file_list:
+            if 'PowerShell' in file_name and 'Operational' in file_name:
+                file_path = '/pid/' + str(process.pid) + '/files/handles/' + file_name
+                file_bytes = vmm.vfs.read(file_path, vfs_file_list[file_name]['size'])
+                outfile = open('c:\\temp\\powershell_eventlog_from_memory.evtx', 'wb')
+                outfile.write(file_bytes)
+                outfile.close()
+                print('powershell log extracted to: c:\\temp\\powershell_events.evtx')
 ```

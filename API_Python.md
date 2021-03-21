@@ -12,6 +12,10 @@ The Python pippackage is a native binary CPython C Extension.
 
 **NB! MemProcFS is only supported on 64-bit Windows**. MemProcFS is not supported on Linux yet.
 
+An introduction demo is available on YouTube.
+
+<a href="https://www.youtube.com/watch?v=pLFU1lxBNM0" alt="Demo of MemProcFS Python API" target="_new"><img src="http://img.youtube.com/vi/pLFU1lxBNM0/0.jpg" height="250"/>
+
 
 
 ## Installing:

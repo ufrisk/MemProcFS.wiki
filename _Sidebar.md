@@ -15,6 +15,7 @@
 - [__.status__](https://github.com/ufrisk/MemProcFS/wiki/FS_Status)
 - [__forensic__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic)
   - [__findevil__](https://github.com/ufrisk/MemProcFS/wiki/FS_FindEvil)
+  - [__json__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_JSON)
   - [__ntfs__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Ntfs)
   - [__timeline__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Timeline)
 - [__misc__](https://github.com/ufrisk/MemProcFS/wiki/FS_Misc)
@@ -30,6 +31,7 @@
   - [__proc__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Process)
   - [__services__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Services)
   - [__syscall__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Syscall)
+  - [__tasks__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_ScheduledTasks)
 
 ## **Per-Process File System**
 - [__(root)__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process)

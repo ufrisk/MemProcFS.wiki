@@ -8,13 +8,13 @@ Most functionality in MemProcFS is exported in a Python API. To make things easi
 
 If using the Python API outside the Python PIP package please note that Python may have to be started from the same folder as `vmmpyc.pyd`.
 
-The Python pippackage is a native binary CPython C Extension.
+The Python pip package is a native binary CPython C Extension.
 
 **NB! MemProcFS is only supported on 64-bit Windows**. MemProcFS is not supported on Linux yet.
 
 An introduction demo is available on YouTube.
 
-<a href="https://www.youtube.com/watch?v=pLFU1lxBNM0" alt="Demo of MemProcFS Python API" target="_new"><img src="http://img.youtube.com/vi/pLFU1lxBNM0/0.jpg" height="250"/>
+<a href="https://www.youtube.com/watch?v=pLFU1lxBNM0" alt="Demo of MemProcFS Python API" target="_new"><img src="http://img.youtube.com/vi/pLFU1lxBNM0/0.jpg" height="350"/>
 
 
 

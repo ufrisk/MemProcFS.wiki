@@ -12,6 +12,7 @@ The files in the **sys** directory are listed in the table below:
 | time-boot.txt     | Time of system boot                                                     |
 | time-current.txt  | Time of system                                                          |
 | timezone.txt      | TimeZone of system                                                      |
+| unique-tag.txt    | MemProcFS derived ID for the current memory image                       |
 | version.txt       | Operating system version on format: major.minor.build                   |
 | version-major.txt | Operating system major version                                          |
 | version-minor.txt | Operating system minor version                                          |

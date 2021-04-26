@@ -21,12 +21,23 @@ Files in the _forensic/timeline_ directory are read-only.
 
 The timeline have the following format:
 ```
-TIMESTAMP                TYPE   ACTION   PID  ADDRESS          TEXT
-=======================  ====   ======   ==== ================ =================================
-2019-03-29 15:42:08 UTC  PROC   DEL      4376 ffffcf00cbad7080 backgroundTask [*] backgroundTask
-2019-03-29 15:40:38 UTC  PROC   CRE      5968 ffffcf00cec0e080 svchost.exe [*LOCAL SERVICE] \Device\HarddiskVolume2\Windows\System32\svchost.exe
-2019-03-29 15:40:38 UTC  PROC   CRE      4376 ffffcf00cbad7080 backgroundTask [*] backgroundTask
+DATE                     TYPE   ACTION  PID    NUM               HEX DESC
+=======================  ====   ======  ====  ====  ================ =================================
+2019-03-29 15:42:08 UTC  PROC   DEL     4376   540  ffffcf00cbad7080 backgroundTask [*] backgroundTask
+2019-03-29 15:40:38 UTC  PROC   CRE     5968    48  ffffcf00cec0e080 svchost.exe [*LOCAL SERVICE] \Device\HarddiskVolume2\Windows\System32\svchost.exe
+2019-03-29 15:40:38 UTC  PROC   CRE     4376   540  ffffcf00cbad7080 backgroundTask [*] backgroundTask
 ```
+
+The columns NUM, HEX and DESC have different meaning depending on the type. A few examples are listed in the table below:
+
+| Type   | NUM                   | HEX                          |
+| ------ | --------------------- | ---------------------------- |
+| KObj   |                       | Object address               |
+| Net    |                       | Object address               |
+| NTFS   | File size             | MFT record physical address  |
+| PROC   | Parent PID            | EPROCESS address             |
+| THREAD | TID (Thread ID)       | ETHREAD address              |
+
 
 ### Example
 

@@ -23,11 +23,14 @@ An introduction demo is available on YouTube.
 
 ## Elasticsearch integration:
 
-The MemProcFS JSON files are optimized for Elasticsearch importation. By the default the import script will create required indexes and import some initial dashboards. The import script will only work together with a non-authenticated Elasticsearch instance running at localhost; but it should be fairly easy to adapt to your own Elasticsearch instance.
+The MemProcFS JSON files are optimized for Elasticsearch importation. By the default the import script will create required indexes and import some initial dashboards. The import script will only work together with a non-authenticated Elasticsearch instance running at localhost; but it should be possible to adapt to your own Elasticsearch instance.
+
+The JSON files will be imported into three index patterns - `mp_general`, `mp_registry` and `mp_timeline`.
+<img src="https://github.com/ufrisk/MemProcFS/wiki/resources/fc/json_index_pattern.png"/>
 
 ## General JSON:
 
-The index `mp_general` contains different types - which are listed below. In addition to this every record contains the system id in the `sys` field.
+The index pattern `mp_general` contains different types - which are listed below. In addition to this every record contains the system id in the `sys` field.
 
 <details><summary>type: systeminformation</summary>
 System Information. Only one entry per system. `desc`: computername, `desc2`: detailed information such as time zones and boot time.
@@ -120,8 +123,8 @@ Information about Virtual Address Descriptors (VADs).
 </details>
 
 ## Timeline JSON:
-
+For information about the timeline please check out the demo video and the [forensic timeline](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Timeline) information.
 
 ## Registry JSON:
-
+The registry JSON contains two types, one for registry `key` and one for registry `value`.
 

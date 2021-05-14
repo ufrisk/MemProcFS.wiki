@@ -120,10 +120,6 @@ import memprocfs
 # Initialize base object vmm from dump file
 vmm = memprocfs.Vmm(['-device', 'C:/Dumps/WIN10-X64-1909-18363-1.dmp'])
 
-# Initialize plugin functionality
-# This is required to access the virtual file system (vfs)
-vmm.initialize_plugins()
-
 # Iterate over all processes in the system
 # if a svchost is found list its files under: 'files/handles'
 for process in vmm.process_list():

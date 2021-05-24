@@ -19,6 +19,10 @@ Each module directory contains a number of informational files and directories r
 
 Files _threads.txt_ and _info.txt_ are read only. Other files in the individual thread sub-directories are writable if a write-capable memory acquisition device is used.
 
+The directory exists only on Windows. Linux support is planned for the future.
+
+
+
 ### File: threads.txt
 
 The file _threads.txt_ contains information about threads related to the process. The meaning of the different columns are as follows:

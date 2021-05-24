@@ -1,6 +1,7 @@
 ## **Overview**
 - [__Home__](https://github.com/ufrisk/MemProcFS/wiki)
 - [__Command Line__](https://github.com/ufrisk/MemProcFS/wiki/_CommandLine)
+- [__MemProcFS on Linux__](https://github.com/ufrisk/MemProcFS/wiki/_Linux)
 
 ## **API**
 - [__C/C++ API__](https://github.com/ufrisk/MemProcFS/wiki/API_C)
@@ -12,7 +13,7 @@
 
 ## **Root File System**
 - [__(root)__](https://github.com/ufrisk/MemProcFS/wiki/FS_Root)
-- [__.status__](https://github.com/ufrisk/MemProcFS/wiki/FS_Status)
+- [__conf__](https://github.com/ufrisk/MemProcFS/wiki/FS_Conf)
 - [__forensic__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic)
   - [__findevil__](https://github.com/ufrisk/MemProcFS/wiki/FS_FindEvil)
   - [__json__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_JSON)

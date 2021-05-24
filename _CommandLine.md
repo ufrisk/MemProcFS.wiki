@@ -18,11 +18,15 @@ The `-vvv` option enables extra extra verbosity and will generate a large amount
 <hr>
 
 ### `-mount`
-MemProcFS tries to mount as drive letter __M:__ by default. MemProcFS may mount at other drive letters as specified by the `-mount` option. 
+MemProcFS tries to mount as drive letter __M:__ by default on Windows. MemProcFS may mount at other drive letters as specified by the `-mount` option. On Linux the `-mount` option must be given with the path to mount the fuse file system on. 
 
-#### Example:
+#### Example (Windows):
 To mount MemProcFS as drive letter __Q__ specify command line option:<br>
 `-mount Q`
+
+#### Example (Linux):
+To mount MemProcFS at __/home/pi/mnt__ specify command line option:<br>
+`-mount /home/pi/mnt`
 
 <hr>
 
@@ -36,6 +40,9 @@ If loading of a Python installation fails or one wish to load a separate Python 
 #### Example:
 Use a non-default 64-bit Python installation at _C:\Program Files\Python37_:<br>
 `-pythonpath C:\Program Files\Python37`
+
+#### Note:
+Python plugins are not yet supported on Linux.
 
 <hr>
 
@@ -74,6 +81,9 @@ By default MemProcFS tries to download symbols from the Microsoft Symbol Server.
 Symbols already in the local cache will still be loaded, but no connections towards the Microsoft Symbol Server will take place when the `-symbolserverdisable` command line option is specified.
 
 Please also note that the 1st time MemProcFS is started the user is asked to accept an EULA for the Microsoft Symbol Server. If the user answers no a file __symsrv.no__ will be created and the symbol server will be permanently disabled until the __symsrv.no__ file is deleted manually from the MemProcFS directory.
+
+#### Note:
+Debug symbols are not yet supported on Linux.
 
 <hr>
 

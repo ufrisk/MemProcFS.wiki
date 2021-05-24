@@ -12,6 +12,8 @@ The files in the **sys/objects** directory are listed in the table below:
 
 Files in the _sys/objects_ directory and sub-directories are read-only.
 
+The directory exists only on Windows. Linux support is planned for the future.
+
 
 
 ### File: objects.txt

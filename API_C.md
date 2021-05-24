@@ -1,10 +1,12 @@
 ## Native C/C++ API
 
-All functionality in the Memory Process File System is exported in a C/C++ API for use by developers. The header file is named: `vmmdll.h` which use `vmm.dll` / `vmm.lib`.
+All functionality in the Memory Process File System is exported in a C/C++ API for use by developers. The header file is named: `vmmdll.h` which use `vmm.dll` / `vmm.lib` (Windows) or `vmm.so` (Linux).
 
 It may also be interesting to look into the more basic API related to read/write physical memory exported by the [LeechCore library](https://github.com/ufrisk/).
 
 The complete documentation is found in `vmmdll.h`. This wiki entry contains an overview of the C/C++ API.
+
+Linux is supported on x64 and ARM64 in addition to Windows x64. Wide-Char `*W` versions of API functions are only supported on Windows while UTF-8 `*U` versions of API functions are supported on both Linux and Windows.
 
 ### Example:
 
@@ -21,9 +23,9 @@ Depending on whether it should be initialized from file, fpga or something else 
 
 ```C
 BOOL VMMDLL_Initialize(_In_ DWORD argc, _In_ LPSTR argv[]);
+BOOL VMMDLL_InitializeEx(_In_ DWORD argc, _In_ LPSTR argv[], _Out_opt_ PPLC_CONFIG_ERRORINFO ppLcErrorInfo);
 BOOL VMMDLL_InitializePlugins();
 BOOL VMMDLL_Close();
-BOOL VMMDLL_Refresh(_In_ DWORD dwReserved);
 VOID VMMDLL_MemFree(_Frees_ptr_opt_ PVOID pvMem);
 ```
 
@@ -43,22 +45,43 @@ BOOL VMMDLL_ConfigSet(_In_ ULONG64 fOption, _In_ ULONG64 qwValue);
 The MemProcFS.exe file is just a wrapper around the API below:
 
 ```C
-BOOL VMMDLL_VfsList(
-    _In_ LPCWSTR wcsPath,
-    _Inout_ PVMMDLL_VFS_FILELIST pFileList
+BOOL VMMDLL_VfsListU(
+    _In_ LPSTR  uszPath,
+    _Inout_ PVMMDLL_VFS_FILELIST2 pFileList
 );
 
-NTSTATUS VMMDLL_VfsRead(
-    _In_ LPCWSTR wcsFileName,
-    _Out_ LPVOID pb,
+BOOL VMMDLL_VfsListW(
+    _In_ LPWSTR wszPath,
+    _Inout_ PVMMDLL_VFS_FILELIST2 pFileList
+);
+
+NTSTATUS VMMDLL_VfsReadU(
+    _In_ LPSTR  uszFileName,
+    _Out_writes_to_(cb, *pcbRead) PBYTE pb,
     _In_ DWORD cb,
     _Out_ PDWORD pcbRead,
     _In_ ULONG64 cbOffset
 );
 
-NTSTATUS VMMDLL_VfsWrite(
-    _In_ LPCWSTR wcsFileName,
-    _In_ LPVOID pb,
+NTSTATUS VMMDLL_VfsReadW(
+    _In_ LPWSTR wszFileName,
+    _Out_writes_to_(cb, *pcbRead) PBYTE pb,
+    _In_ DWORD cb,
+    _Out_ PDWORD pcbRead,
+    _In_ ULONG64 cbOffset
+);
+
+NTSTATUS VMMDLL_VfsWriteU(
+    _In_ LPSTR  uszFileName,
+    _In_reads_(cb) PBYTE pb,
+    _In_ DWORD cb,
+    _Out_ PDWORD pcbWrite,
+    _In_ ULONG64 cbOffset
+);
+
+NTSTATUS VMMDLL_VfsWriteW(
+    _In_ LPWSTR wszFileName,
+    _In_reads_(cb) PBYTE pb,
     _In_ DWORD cb,
     _Out_ PDWORD pcbWrite,
     _In_ ULONG64 cbOffset
@@ -67,7 +90,7 @@ NTSTATUS VMMDLL_VfsWrite(
 NTSTATUS VMMDLL_UtilVfsReadFile_FromPBYTE(
     _In_ PBYTE pbFile,
     _In_ ULONG64 cbFile,
-    _Out_ LPVOID pb,
+    _Out_writes_to_(cb, *pcbRead) PBYTE pb,
     _In_ DWORD cb,
     _Out_ PDWORD pcbRead,
     _In_ ULONG64 cbOffset
@@ -75,7 +98,7 @@ NTSTATUS VMMDLL_UtilVfsReadFile_FromPBYTE(
 
 NTSTATUS VMMDLL_UtilVfsReadFile_FromQWORD(
     _In_ ULONG64 qwValue,
-    _Out_ LPVOID pb,
+    _Out_writes_to_(cb, *pcbRead) PBYTE pb,
     _In_ DWORD cb,
     _Out_ PDWORD pcbRead,
     _In_ ULONG64 cbOffset,
@@ -84,7 +107,7 @@ NTSTATUS VMMDLL_UtilVfsReadFile_FromQWORD(
 
 NTSTATUS VMMDLL_UtilVfsReadFile_FromDWORD(
     _In_ DWORD dwValue,
-    _Out_ LPVOID pb,
+    _Out_writes_to_(cb, *pcbRead) PBYTE pb,
     _In_ DWORD cb,
     _Out_ PDWORD pcbRead,
     _In_ ULONG64 cbOffset,
@@ -93,7 +116,7 @@ NTSTATUS VMMDLL_UtilVfsReadFile_FromDWORD(
 
 NTSTATUS VMMDLL_UtilVfsReadFile_FromBOOL(
     _In_ BOOL fValue,
-    _Out_ LPVOID pb,
+    _Out_writes_to_(cb, *pcbRead) PBYTE pb,
     _In_ DWORD cb,
     _Out_ PDWORD pcbRead,
     _In_ ULONG64 cbOffset
@@ -101,7 +124,7 @@ NTSTATUS VMMDLL_UtilVfsReadFile_FromBOOL(
 
 NTSTATUS VMMDLL_UtilVfsWriteFile_BOOL(
     _Inout_ PBOOL pfTarget,
-    _In_ LPVOID pb,
+    _In_reads_(cb) PBYTE pb,
     _In_ DWORD cb,
     _Out_ PDWORD pcbWrite,
     _In_ ULONG64 cbOffset
@@ -109,7 +132,8 @@ NTSTATUS VMMDLL_UtilVfsWriteFile_BOOL(
 
 NTSTATUS VMMDLL_UtilVfsWriteFile_DWORD(
     _Inout_ PDWORD pdwTarget,
-    _In_ LPVOID pb, _In_ DWORD cb,
+    _In_reads_(cb) PBYTE pb,
+    _In_ DWORD cb,
     _Out_ PDWORD pcbWrite,
     _In_ ULONG64 cbOffset,
     _In_ DWORD dwMinAllow
@@ -124,27 +148,27 @@ Read and write both physical and virtual memory via the functions listed below. 
 ```C
 DWORD VMMDLL_MemReadScatter(
     _In_ DWORD dwPID,
-    _Inout_ PPVMMDLL_MEM_IO_SCATTER_HEADER ppMEMs,
+    _Inout_ PPMEM_SCATTER ppMEMs,
     _In_ DWORD cpMEMs,
     _In_ DWORD flags
 );
 
 BOOL VMMDLL_MemReadPage(
     _In_ DWORD dwPID,
-    _In_ ULONG64 qwVA,
+    _In_ ULONG64 qwA,
     _Inout_bytecount_(4096) PBYTE pbPage
 );
 
 BOOL VMMDLL_MemRead(
     _In_ DWORD dwPID,
-    _In_ ULONG64 qwVA,
+    _In_ ULONG64 qwA,
     _Out_writes_(cb) PBYTE pb,
     _In_ DWORD cb
 );
 
 BOOL VMMDLL_MemReadEx(
     _In_ DWORD dwPID,
-    _In_ ULONG64 qwVA,
+    _In_ ULONG64 qwA,
     _Out_writes_(cb) PBYTE pb,
     _In_ DWORD cb,
     _Out_opt_ PDWORD pcbReadOpt,
@@ -159,7 +183,7 @@ BOOL VMMDLL_MemPrefetchPages(
 
 BOOL VMMDLL_MemWrite(
     _In_ DWORD dwPID,
-    _In_ ULONG64 qwVA,
+    _In_ ULONG64 qwA,
     _In_reads_(cb) PBYTE pb,
     _In_ DWORD cb
 );
@@ -187,14 +211,72 @@ BOOL VMMDLL_PidList(
     _Inout_ PULONG64 pcPIDs
 );
 
-BOOL VMMDLL_Map_GetPte(
+
+BOOL VMMDLL_PidGetFromName(
+    _In_ LPSTR szProcName,
+    _Out_ PDWORD pdwPID
+);
+
+BOOL VMMDLL_PidList(
+    _Out_writes_opt_(*pcPIDs) PDWORD pPIDs,
+    _Inout_ PULONG64 pcPIDs
+);
+
+BOOL VMMDLL_ProcessGetInformation(
+    _In_ DWORD dwPID,
+    _Inout_opt_ PVMMDLL_PROCESS_INFORMATION pProcessInformation,
+    _In_ PSIZE_T pcbProcessInformation
+);
+
+LPSTR VMMDLL_ProcessGetInformationString(
+    _In_ DWORD dwPID,
+    _In_ DWORD fOptionString
+);
+
+ULONG64 VMMDLL_ProcessGetProcAddressU(
+    _In_ DWORD dwPID,
+    _In_ LPSTR  uszModuleName,
+    _In_ LPSTR szFunctionName
+);
+
+ULONG64 VMMDLL_ProcessGetProcAddressW(
+    _In_ DWORD dwPID,
+    _In_ LPWSTR wszModuleName,
+    _In_ LPSTR szFunctionName
+);
+
+ULONG64 VMMDLL_ProcessGetModuleBaseU(
+    _In_ DWORD dwPID,
+    _In_ LPSTR  uszModuleName
+);
+
+ULONG64 VMMDLL_ProcessGetModuleBaseW(
+    _In_ DWORD dwPID,
+    _In_ LPWSTR wszModuleName
+);
+
+BOOL VMMDLL_Map_GetPteU(
     _In_ DWORD dwPID,
     _Out_writes_bytes_opt_(*pcbPteMap) PVMMDLL_MAP_PTE pPteMap,
     _Inout_ PDWORD pcbPteMap,
     _In_ BOOL fIdentifyModules
 );
 
-BOOL VMMDLL_Map_GetVad(
+BOOL VMMDLL_Map_GetPteW(
+    _In_ DWORD dwPID,
+    _Out_writes_bytes_opt_(*pcbPteMap) PVMMDLL_MAP_PTE pPteMap,
+    _Inout_ PDWORD pcbPteMap,
+    _In_ BOOL fIdentifyModules
+);
+
+BOOL VMMDLL_Map_GetVadU(
+    _In_ DWORD dwPID,
+    _Out_writes_bytes_opt_(*pcbVadMap) PVMMDLL_MAP_VAD pVadMap,
+    _Inout_ PDWORD pcbVadMap,
+    _In_ BOOL fIdentifyModules
+);
+
+BOOL VMMDLL_Map_GetVadW(
     _In_ DWORD dwPID,
     _Out_writes_bytes_opt_(*pcbVadMap) PVMMDLL_MAP_VAD pVadMap,
     _Inout_ PDWORD pcbVadMap,
@@ -209,33 +291,66 @@ BOOL VMMDLL_Map_GetVadEx(
     _In_ DWORD cPage
 );
 
-BOOL VMMDLL_Map_GetModule(
+BOOL VMMDLL_Map_GetModuleU(
     _In_ DWORD dwPID,
     _Out_writes_bytes_opt_(*pcbModuleMap) PVMMDLL_MAP_MODULE pModuleMap,
     _Inout_ PDWORD pcbModuleMap
 );
 
-BOOL VMMDLL_Map_GetModuleFromName(
+BOOL VMMDLL_Map_GetModuleW(
+    _In_ DWORD dwPID,
+    _Out_writes_bytes_opt_(*pcbModuleMap) PVMMDLL_MAP_MODULE pModuleMap,
+    _Inout_ PDWORD pcbModuleMap
+);
+
+BOOL VMMDLL_Map_GetModuleFromNameU(
+    _In_ DWORD dwPID,
+    _In_ LPSTR  uszModuleName,
+    _Out_writes_bytes_opt_(*pcbModuleMapEntry) PVMMDLL_MAP_MODULEENTRY pModuleMapEntry,
+    _Inout_opt_ PDWORD pcbModuleMapEntry
+);
+
+BOOL VMMDLL_Map_GetModuleFromNameW(
     _In_ DWORD dwPID,
     _In_ LPWSTR wszModuleName,
     _Out_writes_bytes_opt_(*pcbModuleMapEntry) PVMMDLL_MAP_MODULEENTRY pModuleMapEntry,
     _Inout_opt_ PDWORD pcbModuleMapEntry
 );
 
-BOOL VMMDLL_Map_GetUnloadedModule(
+BOOL VMMDLL_Map_GetUnloadedModuleU(
     _In_ DWORD dwPID,
     _Out_writes_bytes_opt_(*pcbUnloadedModuleMap) PVMMDLL_MAP_UNLOADEDMODULE pUnloadedModuleMap,
     _Inout_ PDWORD pcbUnloadedModuleMap
 );
 
-BOOL VMMDLL_Map_GetEAT(
+BOOL VMMDLL_Map_GetUnloadedModuleW(
+    _In_ DWORD dwPID,
+    _Out_writes_bytes_opt_(*pcbUnloadedModuleMap) PVMMDLL_MAP_UNLOADEDMODULE pUnloadedModuleMap,
+    _Inout_ PDWORD pcbUnloadedModuleMap
+);
+
+BOOL VMMDLL_Map_GetEATU(
+    _In_ DWORD dwPID,
+    _In_ LPSTR  uszModuleName,
+    _Out_writes_bytes_opt_(*pcbEatMap) PVMMDLL_MAP_EAT pEatMap,
+    _Inout_ PDWORD pcbEatMap
+);
+
+BOOL VMMDLL_Map_GetEATW(
     _In_ DWORD dwPID,
     _In_ LPWSTR wszModuleName,
     _Out_writes_bytes_opt_(*pcbEatMap) PVMMDLL_MAP_EAT pEatMap,
     _Inout_ PDWORD pcbEatMap
 );
 
-BOOL VMMDLL_Map_GetIAT(
+BOOL VMMDLL_Map_GetIATU(
+    _In_ DWORD dwPID,
+    _In_ LPSTR uszModuleName,
+    _Out_writes_bytes_opt_(*pcbIatMap) PVMMDLL_MAP_IAT pIatMap,
+    _Inout_ PDWORD pcbIatMap
+);
+
+BOOL VMMDLL_Map_GetIATW(
     _In_ DWORD dwPID,
     _In_ LPWSTR wszModuleName,
     _Out_writes_bytes_opt_(*pcbIatMap) PVMMDLL_MAP_IAT pIatMap,
@@ -254,24 +369,27 @@ BOOL VMMDLL_Map_GetThread(
     _Inout_ PDWORD pcbThreadMap
 );
 
-BOOL VMMDLL_Map_GetHandle(
+BOOL VMMDLL_Map_GetHandleU(
     _In_ DWORD dwPID,
     _Out_writes_bytes_opt_(*pcbHandleMap) PVMMDLL_MAP_HANDLE pHandleMap,
     _Inout_ PDWORD pcbHandleMap
 );
 
-BOOL VMMDLL_ProcessGetInformation(
+BOOL VMMDLL_Map_GetHandleW(
     _In_ DWORD dwPID,
-    _Inout_opt_ PVMMDLL_PROCESS_INFORMATION pProcessInformation,
-    _In_ PSIZE_T pcbProcessInformation
+    _Out_writes_bytes_opt_(*pcbHandleMap) PVMMDLL_MAP_HANDLE pHandleMap,
+    _Inout_ PDWORD pcbHandleMap
 );
 
-LPSTR VMMDLL_ProcessGetInformationString(
+BOOL VMMDLL_ProcessGetDirectoriesU(
     _In_ DWORD dwPID,
-    _In_ DWORD fOptionString
+    _In_ LPSTR  uszModule,
+    _Out_writes_(16) PIMAGE_DATA_DIRECTORY pData,
+    _In_ DWORD cData,
+    _Out_ PDWORD pcData
 );
 
-BOOL VMMDLL_ProcessGetDirectories(
+BOOL VMMDLL_ProcessGetDirectoriesW(
     _In_ DWORD dwPID,
     _In_ LPWSTR wszModule,
     _Out_writes_(16) PIMAGE_DATA_DIRECTORY pData,
@@ -279,7 +397,15 @@ BOOL VMMDLL_ProcessGetDirectories(
     _Out_ PDWORD pcData
 );
 
-BOOL VMMDLL_ProcessGetSections(
+BOOL VMMDLL_ProcessGetSectionsU(
+    _In_ DWORD dwPID,
+    _In_ LPSTR  uszModule,
+    _Out_opt_ PIMAGE_SECTION_HEADER pData,
+    _In_ DWORD cData,
+    _Out_ PDWORD pcData
+);
+
+BOOL VMMDLL_ProcessGetSectionsW(
     _In_ DWORD dwPID,
     _In_ LPWSTR wszModule,
     _Out_opt_ PIMAGE_SECTION_HEADER pData,
@@ -287,15 +413,20 @@ BOOL VMMDLL_ProcessGetSections(
     _Out_ PDWORD pcData
 );
 
-ULONG64 VMMDLL_ProcessGetProcAddress(
+BOOL VMMDLL_WinGetThunkInfoIATU(
     _In_ DWORD dwPID,
-    _In_ LPWSTR wszModuleName,
-    _In_ LPSTR szFunctionName
+    _In_ LPSTR  uszModuleName,
+    _In_ LPSTR szImportModuleName,
+    _In_ LPSTR szImportFunctionName,
+    _Out_ PVMMDLL_WIN_THUNKINFO_IAT pThunkInfoIAT
 );
 
-ULONG64 VMMDLL_ProcessGetModuleBase(
+BOOL VMMDLL_WinGetThunkInfoIATW(
     _In_ DWORD dwPID,
-    _In_ LPWSTR wszModuleName
+    _In_ LPWSTR wszModuleName,
+    _In_ LPSTR szImportModuleName,
+    _In_ LPSTR szImportFunctionName,
+    _Out_ PVMMDLL_WIN_THUNKINFO_IAT pThunkInfoIAT
 );
 ```
 
@@ -326,6 +457,14 @@ BOOL VMMDLL_WinReg_HiveWrite(
     _In_ DWORD cb
 );
 
+BOOL VMMDLL_WinReg_EnumKeyExU(
+    _In_ LPSTR uszFullPathKey,
+    _In_ DWORD dwIndex,
+    _Out_writes_opt_(*lpcchName) LPSTR lpName,
+    _Inout_ LPDWORD lpcchName,
+    _Out_opt_ PFILETIME lpftLastWriteTime
+);
+
 BOOL VMMDLL_WinReg_EnumKeyExW(
     _In_ LPWSTR wszFullPathKey,
     _In_ DWORD dwIndex,
@@ -333,6 +472,17 @@ BOOL VMMDLL_WinReg_EnumKeyExW(
     _Inout_ LPDWORD lpcchName,
     _Out_opt_ PFILETIME lpftLastWriteTime
 );
+
+BOOL VMMDLL_WinReg_EnumValueU(
+    _In_ LPSTR uszFullPathKey,
+    _In_ DWORD dwIndex,
+    _Out_writes_opt_(*lpcchValueName) LPSTR lpValueName,
+    _Inout_ LPDWORD lpcchValueName,
+    _Out_opt_ LPDWORD lpType,
+    _Out_writes_opt_(*lpcbData) LPBYTE lpData,
+    _Inout_opt_ LPDWORD lpcbData
+);
+
 
 BOOL VMMDLL_WinReg_EnumValueW(
     _In_ LPWSTR wszFullPathKey,
@@ -342,6 +492,20 @@ BOOL VMMDLL_WinReg_EnumValueW(
     _Out_opt_ LPDWORD lpType,
     _Out_writes_opt_(*lpcbData) LPBYTE lpData,
     _Inout_opt_ LPDWORD lpcbData
+);
+
+BOOL VMMDLL_WinReg_QueryValueExU(
+    _In_ LPSTR uszFullPathKeyValue,
+    _Out_opt_ LPDWORD lpType,
+    _Out_writes_opt_(*lpcbData) LPBYTE lpData,
+    _When_(lpData == NULL, _Out_opt_) _When_(lpData != NULL, _Inout_opt_) LPDWORD lpcbData
+);
+
+BOOL VMMDLL_WinReg_QueryValueExW(
+    _In_ LPWSTR wszFullPathKeyValue,
+    _Out_opt_ LPDWORD lpType,
+    _Out_writes_opt_(*lpcbData) LPBYTE lpData,
+    _When_(lpData == NULL, _Out_opt_) _When_(lpData != NULL, _Inout_opt_) LPDWORD lpcbData
 );
 ```
 
@@ -387,19 +551,11 @@ BOOL VMMDLL_PdbTypeChildOffset(
 
 #### Windows specific API:
 ```C
-BOOL VMMDLL_Map_GetNet(
-    _Out_writes_bytes_opt_(*pcbNetMap) PVMMDLL_MAP_NET pNetMap,
-    _Inout_ PDWORD pcbNetMap
-);
-
-BOOL VMMDLL_Map_GetUsers(
-    _Out_writes_bytes_opt_(*pcbUserMap) PVMMDLL_MAP_USER pUserMap,
-    _Inout_ PDWORD pcbUserMap
-);
-
-BOOL VMMDLL_Map_GetServices(
-    _Out_writes_bytes_opt_(*pcbServiceMap) PVMMDLL_MAP_SERVICE pServiceMap,
-    _Inout_ PDWORD pcbServiceMap
+BOOL VMMDLL_Map_GetPfn(
+    _In_ DWORD pPfns[],
+    _In_ DWORD cPfns,
+    _Out_writes_bytes_opt_(*pcbPfnMap) PVMMDLL_MAP_PFN pPfnMap,
+    _Inout_ PDWORD pcbPfnMap
 );
 
 BOOL VMMDLL_Map_GetPhysMem(
@@ -407,11 +563,34 @@ BOOL VMMDLL_Map_GetPhysMem(
     _Inout_ PDWORD pcbPhysMemMap
 );
 
-BOOL VMMDLL_Map_GetPfn(
-    _In_ DWORD pPfns[],
-    _In_ DWORD cPfns,
-    _Out_writes_bytes_opt_(*pcbPfnMap) PVMMDLL_MAP_PFN pPfnMap,
-    _Inout_ PDWORD pcbPfnMap
+BOOL VMMDLL_Map_GetNetU(
+    _Out_writes_bytes_opt_(*pcbNetMap) PVMMDLL_MAP_NET pNetMap,
+    _Inout_ PDWORD pcbNetMap
+);
+
+BOOL VMMDLL_Map_GetNetW(
+    _Out_writes_bytes_opt_(*pcbNetMap) PVMMDLL_MAP_NET pNetMap,
+    _Inout_ PDWORD pcbNetMap
+);
+
+BOOL VMMDLL_Map_GetUsersU(
+    _Out_writes_bytes_opt_(*pcbUserMap) PVMMDLL_MAP_USER pUserMap,
+    _Inout_ PDWORD pcbUserMap
+);
+
+BOOL VMMDLL_Map_GetUsersW(
+    _Out_writes_bytes_opt_(*pcbUserMap) PVMMDLL_MAP_USER pUserMap,
+    _Inout_ PDWORD pcbUserMap
+);
+
+BOOL VMMDLL_Map_GetServicesU(
+    _Out_writes_bytes_opt_(*pcbServiceMap) PVMMDLL_MAP_SERVICE pServiceMap,
+    _Inout_ PDWORD pcbServiceMap
+);
+
+BOOL VMMDLL_Map_GetServicesW(
+    _Out_writes_bytes_opt_(*pcbServiceMap) PVMMDLL_MAP_SERVICE pServiceMap,
+    _Inout_ PDWORD pcbServiceMap
 );
 ```
 
@@ -421,10 +600,10 @@ BOOL VMMDLL_Map_GetPfn(
 
 ```C
 BOOL VMMDLL_UtilFillHexAscii(
-    _In_ PBYTE pb,
+    _In_reads_opt_(cb) PBYTE pb,
     _In_ DWORD cb,
     _In_ DWORD cbInitialOffset,
-    _Out_opt_ LPSTR sz,
+    _Out_writes_opt_(*pcsz) LPSTR sz,
     _Inout_ PDWORD pcsz
 );
 ```

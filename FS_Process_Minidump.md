@@ -12,8 +12,8 @@ The minidump file contains:
 Minidump files are reconstructed on a best-effort basis. Process memory may be valid, missing or zero-padded depending whether the backing memory is available or inaccessible due to paging.
 
 Minidump files are only generated if certain prerequisites are met:
- 1) Symbols from the Microsoft symbol server must be activated and downloaded for the Windows kernel. This is the default setting - but it requires a network connection to Microsoft unless symbol files are already being cached locally.
- 2) The process must be an active user-mode process. Special "kernel" processes such as System, Registry and MemCompression won't have minidump files generated.
+ 1) The process must be an active user-mode process. Special "kernel" processes such as System, Registry and MemCompression won't have minidump files generated.
+ 2) If debug symbols from the Microsoft symbol server is missing certain functionality will be missing (Threads). The minidump will however still be generated.
 
 The minidump.dmp file for the _lsass.exe_ process is compatible with _Mimikatz_.
 

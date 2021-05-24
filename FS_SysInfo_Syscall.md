@@ -13,6 +13,8 @@ The files in the **sys/syscall** directory are listed in the table below:
 
 Files in the _sys/syscall_ directory are read-only.
 
+The directory exists only on Windows. Linux support is planned for the future.
+
 
 ### Files: syscall_nt.txt, syscall_nt_shadow.txt and syscall_win32k.txt:
 The files syscall_nt.txt, syscall_nt_shadow.txt and syscall_win32k.txt contains syscall information as described below:

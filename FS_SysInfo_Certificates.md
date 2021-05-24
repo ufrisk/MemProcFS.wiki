@@ -12,6 +12,8 @@ The files in the **sys/certificates** directory are listed in the table below:
 
 Files in the _sys/certificates_ directory are read-only.
 
+The directory exists only on Windows. Linux support is planned for the future.
+
 
 ### Example
 

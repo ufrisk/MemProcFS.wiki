@@ -14,6 +14,8 @@ The files and directories and their contents are listed below:
 | sid.txt        | The User SID.                              |
 | user.txt       | The Username                               |
 
+The directory exists only on Windows.
+
 
 
 ### File: privileges.txt

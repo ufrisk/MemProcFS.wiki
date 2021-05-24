@@ -1,8 +1,8 @@
-## The `.status` directory
+## The `conf` directory
 
-The directory _.status_ exists as a sub-directory to the file system root.
+The directory _conf_ exists as a sub-directory to the file system root.
 
-The file contains global Memory Process File System status and configuration settings not related to individual processes. The status and settings are exposed as files and are listed in the table below:
+The file contains global Memory Process File System status and configuration settings not related to individual processes. The settings are exposed as files and are listed in the table below:
 
 
 | File                     | Type       | Description                                                     |
@@ -33,15 +33,15 @@ The file contains global Memory Process File System status and configuration set
 #### Debugging symbols configuration
 MemProcFS utilizes debugging symbols retrieved from .pdb files for some features. By default MemProcFS will load symbols from the Microsoft Symbol Server, after the user has accepted the EULA popup, into a local cache directory. The local cache directory resides by-default in the `\Symbols` sub-directory from the MemProcFS directory.
 
-It is possible to configure non-default values of the local symbol cache directory and the symbol server by editing the files `config_symbolcache.txt` and `config_symbolserver.txt` in the `.status` directory. Valid non-default changes to these files will be persisted under the registry key `HKCU\Software\UlfFrisk\MemProcFS\` in the per-user registry hive.
+It is possible to configure non-default values of the local symbol cache directory and the symbol server by editing the files `config_symbolcache.txt` and `config_symbolserver.txt` in the `conf` directory. Valid non-default changes to these files will be persisted under the registry key `HKCU\Software\UlfFrisk\MemProcFS\` in the per-user registry hive.
 
 It is possible to permanently disable symbols or the symbol server by DWORD values named `SymbolEnable` and `SymbolServerEnable` consisting of the value 0 under the above registry key. It is also possible to disable the symbol server at startup with the `-symbolserverdisable` startup option.
 
 ### Example
 
-The example show the status directory and its contents. The statistics file content is generated from various statistics - such as internal cache hits/misses. It is also possible to check and alter various settings. The example shows enabling verbosity by editing the file _config_printf_enable.txt_ and looking at the maximum physical address of the target system.
+The example show the conf directory and its contents. The statistics file content is generated from various statistics - such as internal cache hits/misses. It is also possible to check and alter various settings. The example shows enabling verbosity by editing the file _config_printf_enable.txt_ and looking at the maximum physical address of the target system.
 
 [[resources/root_status.png]]
 
 ### For Developers
-The _.status_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_status.c_ in the _vmm_ project. In addition of being responsible for global status and configuration settings it's responsible for per-process status and configuration settings.
+The _conf_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_conf.c_ in the _vmm_ project. In addition of being responsible for global status and configuration settings it's responsible for per-process status and configuration settings.

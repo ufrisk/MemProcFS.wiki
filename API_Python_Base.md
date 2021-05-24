@@ -38,13 +38,6 @@ vmm.close() # -> None
 #   vmm.close() -> None
 
 
-# Initialize the MemProcFS plugin sub-system. Plugin initialization must
-# be done before accessing the virtual file system vmm.vfs.* - functions.
-vmm.initialize_plugins() # -> None
-# example:
-#   vmm.initialize_plugins() -> None
-
-
 # Retrieve a VMM numeric config value denoted by config id.
 # -- config_id = memprocfs.OPT_*.
 # -- return
@@ -205,7 +198,6 @@ vmm.maps.pfn(list<int>: pfns_to_query) # -> dict:dict
 
 
 # List a directory in the MemProcFS virtual file system.
-# NB! vmm.initialize_plugins() must be called prior!
 # -- path = virtual file system path starting with '/' or '\\'
 # -- return = dict keyed by file name
 vmm.vfs.list(str: path) # -> dict:dict
@@ -217,7 +209,6 @@ vmm.vfs.list(str: path) # -> dict:dict
 
 
 # Read a file in the virtual file system.
-# NB! vmm.initialize_plugins() must be called prior!
 # -- filepath
 # -- length = optional max length to read, default = 1MB.
 # -- offset = optional starting file offset.
@@ -228,7 +219,6 @@ vmm.vfs.read(str: filepath, opt int: length, opt int: offset) # -> bytes
 
 
 # Write to a file in the virtual file system (if supported).
-# NB! vmm.initialize_plugins() must be called prior!
 # -- filepath
 # -- data
 # -- offset = optional starting file offset.

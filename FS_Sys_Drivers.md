@@ -13,8 +13,6 @@ The files in the **sys/drivers** directory are listed in the table below:
 
 Files in the _sys/drivers_ directory and sub-directories are read-only.
 
-The directory exists only on Windows. Linux support is planned for the future.
-
 
 
 ### File: drivers.txt

@@ -28,6 +28,8 @@ DATE                     TYPE   ACTION  PID    NUM               HEX DESC
 2019-03-29 15:40:38 UTC  PROC   CRE     4376   540  ffffcf00cbad7080 backgroundTask [*] backgroundTask
 ```
 
+The column ACTION may take the following values: **CRE** = Create/Start, **MOD** = Modify, **RD** = Read, **DEL** = Delete/Stop.
+
 The columns NUM, HEX and DESC have different meaning depending on the type. A few examples are listed in the table below:
 
 | Type   | NUM                   | HEX                          |

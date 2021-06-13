@@ -31,8 +31,6 @@ The file _ntfs_files.txt_ have the following format:
 
 Files in the _forensic/ntfs_ directory and its sub-directories are read-only.
 
-The directory exists only on Windows. Linux support is planned for the future.
-
 
 
 ### Example

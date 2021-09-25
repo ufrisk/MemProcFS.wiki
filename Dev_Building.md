@@ -6,4 +6,6 @@ The Memory Process File System is built with Visual Studio 2019. Please ensure t
 MemProcFS only targets 64-bit platforms. 32-bit is currently not supported. MemProcFS is however able to analyze memory of 32-bit platforms.
 
 ### Linux:
-Linux is not supported.
+MemProcFS is dependent on packages, before building please do a: `sudo apt-get install make gcc pkg-config libusb-1.0 libusb-1.0-0-dev fuse libfuse-dev openssl libssl-dev lz4 liblz4-dev`
+
+MemProcFS is also available on the [LeechCore library](https://github.com/ufrisk/LeechCore). Clone leechcore and place it alongside MemProcFS. First build LeechCore. Then build MemProcFS vmm.so by typing `make` in the` MemProcFS/vmm` directory. Then build the MemProcFS FUSE wrapper by typing `make` in the` MemProcFS/memprocfs` directory.

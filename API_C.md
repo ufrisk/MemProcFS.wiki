@@ -558,6 +558,11 @@ BOOL VMMDLL_Map_GetPfn(
     _Inout_ PDWORD pcbPfnMap
 );
 
+BOOL VMMDLL_Map_GetPool(
+    _Out_writes_bytes_opt_(*pcbPoolMap) PVMMDLL_MAP_POOL pPoolMap,
+    _Inout_ PDWORD pcbPoolMap
+);
+
 BOOL VMMDLL_Map_GetPhysMem(
     _Out_writes_bytes_opt_(*pcbPhysMemMap) PVMMDLL_MAP_PHYSMEM pPhysMemMap,
     _Inout_ PDWORD pcbPhysMemMap

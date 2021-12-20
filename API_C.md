@@ -197,6 +197,58 @@ BOOL VMMDLL_MemVirt2Phys(
 
 
 
+#### Memory Read/Write API:
+Read physical and virtual memory in an efficient way using the Scatter API using the functions listed below. In most instances it's possible to specify `(DWORD)-1` instead of the process pid to read physical memory instead of process virtual memory.
+
+Flow is as follows:
+1) Call VMMDLL_Scatter_Initialize to initialize handle.
+2) Populate memory ranges with multiple calls to VMMDLL_Scatter_Prepare and/or VMMDLL_Scatter_PrepareEx functions. The memory buffer given to VMMDLL_Scatter_PrepareEx will be populated with contents in step (3).
+3) Retrieve the memory by calling VMMDLL_Scatter_ExecuteRead function.
+4) If VMMDLL_Scatter_Prepare was used (i.e. not VMMDLL_Scatter_PrepareEx) then retrieve the memory read in (3).
+5) Clear the handle for reuse by calling VMMDLL_Scatter_Clear alternatively close the handle to free resources with VMMDLL_Scatter_CloseHandle.
+```C
+VMMDLL_SCATTER_HANDLE VMMDLL_Scatter_Initialize(
+    _In_ DWORD dwPID,
+    _In_ DWORD flags
+);
+
+BOOL VMMDLL_Scatter_Prepare(
+    _In_ VMMDLL_SCATTER_HANDLE hS,
+    _In_ QWORD va,
+    _In_ DWORD cb
+);
+
+BOOL VMMDLL_Scatter_PrepareEx(
+    _In_ VMMDLL_SCATTER_HANDLE hS,
+    _In_ QWORD va,
+    _In_ DWORD cb,
+    _Out_writes_opt_(cb) PBYTE pb,
+    _Out_opt_ PDWORD pcbRead
+);
+
+BOOL VMMDLL_Scatter_ExecuteRead(
+_In_ VMMDLL_SCATTER_HANDLE hS
+);
+
+BOOL VMMDLL_Scatter_Read(
+    _In_ VMMDLL_SCATTER_HANDLE hS,
+    _In_ QWORD va,
+    _In_ DWORD cb,
+    _Out_writes_opt_(cb) PBYTE pb,
+    _Out_opt_ PDWORD pcbRead
+);
+
+BOOL VMMDLL_Scatter_Clear(
+    _In_ VMMDLL_SCATTER_HANDLE hS,
+    _In_ DWORD dwPID,
+    _In_ DWORD flags
+);
+
+VOID VMMDLL_Scatter_CloseHandle(
+    _In_opt_ _Post_ptr_invalid_ VMMDLL_SCATTER_HANDLE hS
+);
+```
+
 #### Process API:
 Functionality related to processes running on the target system are exposed in via the functions below:
 

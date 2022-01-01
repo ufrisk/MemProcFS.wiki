@@ -72,6 +72,18 @@ process.memory.read_scatter([int: address_virtual1, ...], opt_int flags) # -> li
 #   process.memory.read_scatter([0x7FF750930000, 0x7FF750931000]) ->
 #   [{'addr': 140700185460736, 'va': 140700185460736, 'data': b'MZ\x90\x00\x03...', 'size': 4096},
 #    {'addr': 140700185464832, 'va': 140700185464832, 'data': b'H\x83\xec(\xe8...', 'size': 4096}]
+```
+
+Please see **[`VmmScatterMemory`](API_Python_ScatterMemory)** for information about how to use the `VmmScatterObject` returned by function `vmm.memory.scatter_initialize(opt int: flags)` which is documented below.
+
+```Python
+# Initialize a Scatter Virtual Memory Read object which is used to simplify efficient memory reads.
+# This is accomplished by using the simplified native MemProcFS VMMDLL_Scatter_* functionality.
+# -- flags = flags as specified by memprocfs.FLAG_*.
+# -- return
+vmm.memory.scatter_initialize(opt int: flags) # -> VmmScatterMemory
+# example:
+#   vmm.memory.scatter_initialize(memprocfs.FLAG_NOCACHE) -> VmmScatterMemory
 
 
 # Write data (if supported) to already mapped process virtual memory.

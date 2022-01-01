@@ -119,11 +119,23 @@ vmm.memory.read(int: address_physical, int: size_to_read, opt int: flags) # -> b
 # 0x1000 byte aligned addresses.
 # -- address_list = list of 0x1000-aligned physical addresses.
 # -- return
-vmm.memory.read_scatter([int: address_physical1, ...], opt_int flags) # -> list:dict
+vmm.memory.read_scatter([int: address_physical1, ...], opt int: flags) # -> list:dict
 # example:
 #   vmm.memory.read_scatter([0x1000, 0x2000]) ->
 #   [{'addr': 4096, 'pa': 4096, 'data': b'\xe8@\xf3\xdf\x00\x00\x00\x00+\x00...', 'size': 4096},
 #    {'addr': 8192, 'pa': 8192, 'data': b'c\x18\x10\x00\x00\x00...', 'size': 4096}]
+```
+
+Please see **[`VmmScatterMemory`](API_Python_ScatterMemory)** for information about how to use the `VmmScatterObject` returned by function `vmm.memory.scatter_initialize(opt int: flags)` which is documented below.
+
+```Python
+# Initialize a Scatter Physical Memory Read object which is used to simplify efficient memory reads.
+# This is accomplished by using the simplified native MemProcFS VMMDLL_Scatter_* functionality.
+# -- flags = flags as specified by memprocfs.FLAG_*.
+# -- return
+vmm.memory.scatter_initialize(opt int: flags) # -> VmmScatterMemory
+# example:
+#   vmm.memory.scatter_initialize(memprocfs.FLAG_NOCACHE) -> VmmScatterMemory
 
 
 # Write data (if supported) to physical memory.

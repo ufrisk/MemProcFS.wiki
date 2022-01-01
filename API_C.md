@@ -197,7 +197,7 @@ BOOL VMMDLL_MemVirt2Phys(
 
 
 
-#### Memory Read/Write API:
+#### Memory Read Scatter API:
 Read physical and virtual memory in an efficient way using the Scatter API using the functions listed below. In most instances it's possible to specify `(DWORD)-1` instead of the process pid to read physical memory instead of process virtual memory.
 
 Flow is as follows:

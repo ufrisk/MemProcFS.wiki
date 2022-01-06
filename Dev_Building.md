@@ -1,9 +1,9 @@
 ## Building the Memory Process File System
 
 ### Windows:
-The Memory Process File System is built with Visual Studio 2019. Please ensure that the C/C++ dev environment and the Visual Studio Python Tools are both installed.
+The Memory Process File System is built with Visual Studio 2022. Please ensure that the C/C++ dev environment and the Visual Studio Python Tools are both installed.
 
-MemProcFS only targets 64-bit platforms. 32-bit is currently not supported. MemProcFS is however able to analyze memory of 32-bit platforms.
+MemProcFS targets both 64-bit and 32-bit platforms. 32-bit however not pre-built and not recommended. MemProcFS is however able to analyze memory of both 64-bit and 32-bit platforms.
 
 ### Linux:
 MemProcFS is dependent on packages, before building please do a: `sudo apt-get install make gcc pkg-config libusb-1.0 libusb-1.0-0-dev fuse libfuse-dev openssl libssl-dev lz4 liblz4-dev`

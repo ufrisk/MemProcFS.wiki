@@ -193,6 +193,13 @@ BOOL VMMDLL_MemVirt2Phys(
     _In_ ULONG64 qwVA,
     _Out_ PULONG64 pqwPA
 );
+
+BOOL VMMDLL_MemSearch(
+    _In_ DWORD dwPID,
+    _Inout_ PVMMDLL_MEM_SEARCH_CONTEXT ctx,
+    _Out_ PQWORD *ppva,
+    _Out_ PDWORD pcva
+);
 ```
 
 
@@ -226,8 +233,18 @@ BOOL VMMDLL_Scatter_PrepareEx(
     _Out_opt_ PDWORD pcbRead
 );
 
+BOOL VMMDLL_Scatter_PrepareWrite(
+    _In_ VMMDLL_SCATTER_HANDLE hS,
+    _In_ QWORD va, _Out_writes_(cb) PBYTE pb,
+    _In_ DWORD cb
+);
+
+BOOL VMMDLL_Scatter_Execute(
+    _In_ VMMDLL_SCATTER_HANDLE hS
+);
+
 BOOL VMMDLL_Scatter_ExecuteRead(
-_In_ VMMDLL_SCATTER_HANDLE hS
+    _In_ VMMDLL_SCATTER_HANDLE hS
 );
 
 BOOL VMMDLL_Scatter_Read(
@@ -648,6 +665,26 @@ BOOL VMMDLL_Map_GetServicesU(
 BOOL VMMDLL_Map_GetServicesW(
     _Out_writes_bytes_opt_(*pcbServiceMap) PVMMDLL_MAP_SERVICE pServiceMap,
     _Inout_ PDWORD pcbServiceMap
+);
+```
+
+
+
+#### Logging API:
+
+```C
+VOID VMMDLL_Log(
+    _In_opt_ VMMDLL_MODULE_ID MID,
+    _In_ VMMDLL_LOGLEVEL dwLogLevel,
+    _In_z_ _Printf_format_string_ LPSTR uszFormat,
+    ...
+);
+
+VOID VMMDLL_LogEx(
+    _In_opt_ VMMDLL_MODULE_ID MID,
+    _In_ VMMDLL_LOGLEVEL dwLogLevel,
+    _In_z_ _Printf_format_string_ LPSTR uszFormat,
+    va_list arglist
 );
 ```
 

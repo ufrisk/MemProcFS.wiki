@@ -4,16 +4,84 @@ This guide describes the various command line options that is possible to start 
 
 MemProcFS uses the [LeechCore](https://github.com/ufrisk/LeechCore) library for physical memory acquisition and alteration. MemProcFS forwards LeechCore related command line options, primarily related to physical memory acquisition devices, to the LeechCore library. Please find a short description about such options primarily the [`-device`](#-device) option in the LeechCore section below.
 
+
+
 <hr>
 
 ### `-v` `-vv` `-vvv`
 Verbosity level. By default MemProcFS only print a select few info messages in the console window.
+
+<details>
 
 The `-v` option enables verbosity.
 
 The `-vv` option enables extra verbosity.
 
 The `-vvv` option enables extra extra verbosity and will generate a large amount of data including all memory read/written to/from files or devices. The `-vvv` option is not recommended.
+</details>
+
+
+
+<hr>
+
+### `-loglevel`
+Logging level. `-loglevel` is a comma-separated list of logging options. `-loglevel` is more fine grained than `-v` and `-vv`.
+
+
+<details>
+
+| loglevel | description      |
+| -------- | ---------------- |
+| 0        | off / no logging |
+| 1        | critical         |
+| 2        | warning          |
+| 3        | info / normal    |
+| 4        | verbose          |
+| 5        | debug            |
+| 6        | trace            |
+| 7        | all              |
+
+Each loglevel item may be specified as either:
+
+* `[loglevel]` = apply [loglevel] to all modules.
+* `[module]:[loglevel]` = apply [loglevel] to specified [module].
+* `f:[module]:[loglevel]` = apply [loglevel] to specified [module] and log its output to file specified in `-logfile` option.
+
+#### Examples: 
+* `-loglevel 4` = Set default log level to verbose (4)
+* `-loglevel 4,vmm:7` = Set default log level to verbose (4) and loglevel of the VMM module to all.
+* `-loglevel f::4,f:registry:7` = Enable verbose file logging to file specified in `-logfile <file>` option except for registry module which will log all to file.
+
+</details>
+
+
+
+<hr>
+
+### `-logfile`
+Logfile. Use in conjunction with `-loglevel`. Example: `-logfile c:\temp\memprocfslog.txt`.
+
+
+
+<hr>
+
+### `-forensic`
+Enable forensic mode by command line (recommended way to run forensic mode). Example: `-forensic 2`
+
+<details>
+
+Enable forensic mode by command line. The option takes a 2nd argument which is the forensic mode detailed below.
+
+When forensic mode is enabled command line and the analysis takes place on a file the forensic results should be reproducible between runs on the same MemProcFS versions. If not enabled on startup (enabled in the file system) multi-threading and read-caches may result in slightly different results due to ordering. When doing forensic processing it's recommended to enabled the forensic mode via command line.
+
+| Value | Forensic mode                                          |
+| ----- | ------------------------------------------------------ |
+| 1     | In-memory only SQLITE database.                        |
+| 2     | Temporary SQLITE database deleted upon MemProcFS exit. |
+| 3     | Temporary SQLITE database kept upon MemProcFS exit.    |
+| 4     | Well known SQLITE database kept upon MemProcFS exit.   |
+</details>
+
 
 <hr>
 
@@ -27,6 +95,8 @@ To mount MemProcFS as drive letter __Q__ specify command line option:<br>
 #### Example (Linux):
 To mount MemProcFS at __/home/pi/mnt__ specify command line option:<br>
 `-mount /home/pi/mnt`
+
+
 
 <hr>
 
@@ -44,6 +114,8 @@ Use a non-default 64-bit Python installation at _C:\Program Files\Python37_:<br>
 #### Note:
 Python plugins are not yet supported on Linux.
 
+
+
 <hr>
 
 ### `-pythondisable`
@@ -52,6 +124,8 @@ MemProcFS allows for Python plugin functionality. If this is not desirable it's 
 #### Example:
 Disable the use of Python plugins:<br>
 `-pythondisable`
+
+
 
 <hr>
 
@@ -66,12 +140,16 @@ To use page files with MemProcFS please use the `-pagefileX` command line option
 Use _pagefile.sys_ and _swapfile.sys_ to increase memory analysis quality of a Windows 10 memory dump:<br>
 `-pagefile0 pagefile.sys -pagefile1 swapfile.sys`
 
+
+
 <hr>
 
 ### `-norefresh`
 If live memory is captured either via driver or PCIleech FPGA device MemProcFS will auto-detect this and do background updates to update process listings and other information. Background refreshes are done to keep data up-to-date and to provide a good user experience (= fast and responsive with relevant current data).
 
 Background refreshes take up small amounts of system resources and may not always be desirable. It's possible to disable background refreshes by specifying the `-norefresh` command line option. Please note that it's usually not recommended to set this option. This option have no meaning if static memory such as a memory dump file is analyzed.
+
+
 
 <hr>
 
@@ -85,12 +163,16 @@ Please also note that the 1st time MemProcFS is started the user is asked to acc
 #### Note:
 Debug symbols are not yet supported on Linux.
 
+
+
 <hr>
 
 ### `-waitinitialize`
 To decrease startup time tasks, such as starting the .pdb debug symbol sub-system, is started asynchronously after system startup. This may lead to certain functionality being unavailable for the first seconds after startup. This may in some cases have undesirable effects - such as missing data and limited memory recovery rates for the first seconds after startup.
 
 If it's desirable to have full functionality available immediately after MemProcFS startup please specify the `-waitinitialize` command line option. Startup times may increase somewhat.
+
+
 
 <hr>
 

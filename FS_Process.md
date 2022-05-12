@@ -18,10 +18,13 @@ The files and their functions are listed in the table below:
 | state.txt           | EPROCESS state of the process (0 = active).                                              |
 | time-create.txt     | Process creation time.                                                                   |
 | time-exit.txt       | Process exit time (does not exist on active processes).                                  |
+| win-cmdline.txt     | Command line of the application                                                          |
+| win-environment.txt | Environment variables.                                                                   |
 | win-eprocess.txt    | Virtual address of the EPROCESS struct.                                                  |
-| win-path.txt        |  Kernel path of the process executable.                                                  |
+| win-path.txt        | Kernel path of the process executable.                                                   |
 | win-peb.txt         | Process Environment Block (PEB).                                                         |
 | win-peb32.txt       | 32-bit Process Environment Block (PEB) if existing.                                      |
+| win-title           | Window title of the application.                                                         |
 
 The memory map only contain user-mode accessible memory for normal processes. Kernel memory mapped into the processes are filtered out for normal processes. The most noteworthy exception is the Windows System process (PID 4) which displays kernel memory.
 

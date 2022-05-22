@@ -26,4 +26,4 @@ The example below shows the files _minidump.dmp_ and _readme.txt_ for the _explo
 [[resources/proc_minidump.png]]
 
 ### For Developers
-The _minidump_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_minidump.c_ in the _vmm_ project.
+The _minidump_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_proc_minidump.c_ in the _vmm_ project.

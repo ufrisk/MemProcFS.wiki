@@ -56,75 +56,99 @@ The example below shows the global _misc/findevil/findevil.txt_ and with indicat
 ### Indicators of Evil
 Indicators of Evil are generally sorted by likelyhood and severeness. Some indicators are only reported a certain number of times before being suppressed.
 
-| `PE_INJECT`      | Injected Modules            |
-| ---------------- | --------------------------- |
-| Description:     | PE_INJECT locates malware by scanning for valid .DLLs and .EXEs with executable pages in their page tables located in a private (non-image) virtual address descriptor. |
+| `PE_INJECT`           | Injected Modules            |
+| --------------------- | --------------------------- |
+| Description:          | PE_INJECT locates malware by scanning for valid .DLLs and .EXEs with executable pages in their page tables located in a private (non-image) virtual address descriptor. |
 | False&nbsp;Positives: | LOW |
-| Side Effects:    | Injected modules are loaded into the general module map and may be accessed as [files](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Files) and [modules](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Modules). |
+| Side Effects:         | Injected modules are loaded into the general module map and may be accessed as [files](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Files) and [modules](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Modules). |
 
 ---
 
-| `PEB_MASQ`       | PEB Masquerading                          |
-| ---------------- | ----------------------------------------- |
-| Description:     | PEB_MASQ will flag PEB Masquerading attempts. If PEB_MASQ is detected please investigate further in /sys/proc/proc-v.txt |
+| `PEB_MASQ`            | PEB Masquerading                          |
+| --------------------- | ----------------------------------------- |
+| Description:          | PEB_MASQ will flag PEB Masquerading attempts. If PEB_MASQ is detected please investigate further in /sys/proc/proc-v.txt |
 | False&nbsp;Positives: | LOW                                  |
-| Side Effects:    | PE_NOLINK findings are suppressed.        |
+| Side Effects:         | PE_NOLINK findings are suppressed.        |
 
 ---
 
-| `PEB_BAD_LDR`    | No Modules enumerated from PEB/LDR_DATA |
-| ---------------- | ----------------------------------------- |
-| Description:     | BAD_PEB_LDR will flag if no in-process modules are enumerated from the PEB/LDR_DATA structures. |
+| `PEB_BAD_LDR`         | No Modules enumerated from PEB/LDR_DATA |
+| --------------------- | ----------------------------------------- |
+| Description:          | BAD_PEB_LDR will flag if no in-process modules are enumerated from the PEB/LDR_DATA structures. |
 | False&nbsp;Positives: | HIGH : Often trigger on corrupt PEB/LDR_DATA memory for non-malware reasons - such as paged out or otherwise unavailable memory; or drift during memory acquisition. |
-| Side Effects:    | PE_NOLINK findings are suppressed.        |
+| Side Effects:         | PE_NOLINK findings are suppressed.        |
 
 ---
 
-| `PE_NOLINK`      | Unlinked Modules            |
-| ---------------- | --------------------------- |
-| Description:     | PE_NOLINK locates malware in image virtual address descriptors which is not linked from the in-process PEB/Ldr lists. |
+| `PROC_NOLINK`         | Module not found in EPROCESS linked list  |
+| --------------------- | ----------------------------------------- |
+| Description:          | PROC_NOLINK will flag if the process does not exist in the kernel _EPROCESS linked list. |
+| False&nbsp;Positives: | MEDIUM: May trigger on slightly corrupt memory as well as malware activities. |
+| Side Effects:         | None.                                     |
+
+---
+
+| `PROC_PARENT`         | Well known process has bad parent process |
+| --------------------- | ----------------------------------------- |
+| Description:          | PROC_PARENT will flag if a well known process has a bad parent process. |
+| False&nbsp;Positives: | MEDIUM: May trigger if another process has the same name as a well known process. |
+| Side Effects:         | None.                                     |
+
+---
+
+| `PROC_USER`           | Process is executing as non standard user |
+| --------------------- | ----------------------------------------- |
+| Description:          | PROC_USER may trigger if well known processes are executing as a strange user. Example cmd.exe as SYSTEM. |
+| False&nbsp;Positives: | MEDIUM: May trigger if another process has the same name as a well known process. |
+| Side Effects:         | None.                                     |
+
+---
+
+| `PE_NOLINK`           | Unlinked Modules            |
+| --------------------- | --------------------------- |
+| Description:          | PE_NOLINK locates malware in image virtual address descriptors which is not linked from the in-process PEB/Ldr lists. |
 | False&nbsp;Positives: | HIGH : Often trigger on corrupt memory for non-malware reasons - such as paged out or otherwise unavailable memory; or drift during memory acquisition. |
-| Side Effects:    | None. |
+| Side Effects:         | None.                       |
 
 ---
 
-| `PE_PATCHED`      | Patched Modules            |
-| ---------------- | --------------------------- |
-| Description:     | PE_PATCHED locates malware in image virtual address descriptors which executable pages (in the page tables) differs from kernel prototype memory. |
+| `PE_PATCHED`          | Patched Modules             |
+| --------------------- | --------------------------- |
+| Description:          | PE_PATCHED locates malware in image virtual address descriptors which executable pages (in the page tables) differs from kernel prototype memory. |
 | False&nbsp;Positives: | HIGH : Commonly triggers on relocations predominantly in 32-bit processes. Number of pages reported is limited to 4 per VAD. |
-| Side Effects:    | None. |
+| Side Effects:         | None.                       |
 
 ---
 
-| `PRIVATE_RWX`    | Private Read/Write/Execute  |
-| ---------------- | --------------------------- |
-| Description:     | PRIVATE_RWX locates malware with read/write/execute (RWX) pages in the page table which belongs to a private memory virtual address descriptor. |
+| `PRIVATE_RWX`         | Private Read/Write/Execute  |
+| --------------------- | --------------------------- |
+| Description:          | PRIVATE_RWX locates malware with read/write/execute (RWX) pages in the page table which belongs to a private memory virtual address descriptor. |
 | False&nbsp;Positives: | MEDIUM : RWX memory should be relatively rare on most systems; but in some processes with Just-In-Time code (JIT) it may be common. Number of pages reported is limited to 4 per VAD. Detection is avoided on some processes.  |
-| Side Effects:    | None. |
+| Side Effects:         | None.                       |
 
 ---
 
-| `NOIMAGE_RWX`    | No-Image Read/Write/Execute  |
-| ---------------- | --------------------------- |
-| Description:     | NOIMAGE_RWX locates malware with read/write/execute (RWX) pages in the page table which does not belong to image (module) virtual address descriptors. |
+| `NOIMAGE_RWX`         | No-Image Read/Write/Execute |
+| --------------------- | --------------------------- |
+| Description:          | NOIMAGE_RWX locates malware with read/write/execute (RWX) pages in the page table which does not belong to image (module) virtual address descriptors. |
 | False&nbsp;Positives: | MEDIUM : RWX memory should be relatively rare on most systems; but in some processes with Just-In-Time code (JIT) it may be common. Number of pages reported is limited to 4 per VAD. Detection is avoided on some processes.  |
-| Side Effects:    | None. |
+| Side Effects:         | None.                       |
 
 <hr>
 
-| `PRIVATE_RX`     | Private Read/Execute        |
-| ---------------- | --------------------------- |
-| Description:     | PRIVATE_RX locates malware with read/execute (RX) pages in the page table which belongs to a private memory virtual address descriptor. |
+| `PRIVATE_RX`          | Private Read/Execute        |
+| --------------------- | --------------------------- |
+| Description:          | PRIVATE_RX locates malware with read/execute (RX) pages in the page table which belongs to a private memory virtual address descriptor. |
 | False&nbsp;Positives: | MEDIUM : RX memory should be relatively rare on most systems; but in some processes with Just-In-Time code (JIT) it may be common. Number of pages reported is limited to 4 per VAD. Detection is avoided on some processes.  |
-| Side Effects:    | None. |
+| Side Effects:         | None.                       |
 
 ---
 
-| `NOIMAGE_RX`     | No-Image Read/Execute        |
-| ---------------- | --------------------------- |
-| Description:     | NOIMAGE_RX locates malware with read/execute (RX) pages in the page table which does not belong to image (module) virtual address descriptors. |
+| `NOIMAGE_RX`          | No-Image Read/Execute       |
+| --------------------- | --------------------------- |
+| Description:          | NOIMAGE_RX locates malware with read/execute (RX) pages in the page table which does not belong to image (module) virtual address descriptors. |
 | False&nbsp;Positives: | MEDIUM : RX memory should be relatively rare on most systems; but in some processes with Just-In-Time code (JIT) it may be common. Number of pages reported is limited to 4 per VAD. Detection is avoided on some processes.  |
-| Side Effects:    | None. |
+| Side Effects:         | None.                       |
 
 
 

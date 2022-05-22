@@ -26,21 +26,15 @@ Files _threads.txt_ and _info.txt_ are read only. Other files in the individual 
 The file _threads.txt_ contains information about threads related to the process. The meaning of the different columns are as follows:
 
 ```
-#       PID     TID          ETHREAD STATUS/PRIO   ExitSt     StartAddress                 TEB          StackBase         StackLimit  CreateTime                 ExitTime
-=========================================================================================================================================================================================
-0000    632     636 ffffa50850fbe080  4  0  9  a        0 ffffa50850fbe698 --                0 :                0 >                0 [2019-10-22 15:34:28 UTC :: 2019-10-22 15:34:28 UTC]
-0001    632     652 ffffa50850fbf080  5  0  9  a        0     7ffac836ceb0 --       5ee1e5c000 :       5ee2100000 >       5ee20f4000 [2019-10-22 15:34:28 UTC ::                     ***]
-0002    632     664 ffffa50851c36080  5  0  9  a        0     7ffac836ceb0 --       5ee1e60000 :       5ee2200000 >       5ee21f4000 [2019-10-22 15:34:28 UTC ::                     ***]
-0003    632     668 ffffa50851c35080  5  0  9  9        0 ffffb708e5874510 --       5ee1e62000 :       5ee2280000 >       5ee2274000 [2019-10-22 15:34:28 UTC ::                     ***]
-0004    632     672 ffffa50851c3a040  5  0  9  9        0     7ffac836ceb0 --       5ee1e64000 :       5ee2300000 >       5ee22f4000 [2019-10-22 15:34:28 UTC ::                     ***]
-0005    632     680 ffffa50851c38040  5  0  9  9        0 ffffb708e5876490 --       5ee1e66000 :       5ee2380000 >       5ee2374000 [2019-10-22 15:34:28 UTC ::                     ***]
-0006    632     684 ffffa50851c7c080  5  0  9  9        0 ffffb708e5877630 --       5ee1e68000 :       5ee2400000 >       5ee23f4000 [2019-10-22 15:34:28 UTC ::                     ***]
-0007    632     696 ffffa50853272080  5  0  9  d        0     7ffac836ceb0 --       5ee1e88000 :       5ee2480000 >       5ee2474000 [2019-10-22 15:38:26 UTC ::                     ***]
-0008    632     740 ffffa50851c34040  5  0  9  9        0     7ffac836ceb0 --       5ee1e72000 :       5ee1db0000 >       5ee1da4000 [2019-10-22 15:34:28 UTC ::                     ***]
-0009    632    2220 ffffa508507f5080  5  0  9  9        0     7ffac836ceb0 --       5ee1e7e000 :       5ee2080000 >       5ee2074000 [2019-10-22 15:36:32 UTC ::                     ***]
-000a    632    3964 ffffa50854d45500  5  0  9  a        0     7ffac836ceb0 --       5ee1e82000 :       5ee2500000 >       5ee24f4000 [2019-10-22 15:36:32 UTC ::                     ***]
-000b    632    8248 ffffa50851f94080  5  0  9  9        0     7ffac836ceb0 --       5ee1e84000 :       5ee2580000 >       5ee2574000 [2019-10-22 15:36:43 UTC ::                     ***]
-000c    632   10112 ffffa50854d4a080  5  0  9  9        0     7ffac836ceb0 --       5ee1e86000 :       5ee2180000 >       5ee217b000 [2019-10-22 15:38:15 UTC ::                     ***]
+   #    PID     TID          ETHREAD Status     WaitReason           Prio      ExitSt     StartAddress   InstructionPtr                 TEB          StackBase           StackPtr         StackLimit  CreateTime                 ExitTime                
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------                
+0000   2788     404 ffffd00feda95080 5 Waiting  6 UserRequest        0  8  9        0     7ffeff16ce50                0 --           a18000 :          82e0000 >                0 >          82d2000 [2020-04-05 23:51:12 UTC ::                     ***]
+0001   2788    1120 ffffd00fedca5080 5 Waiting  6 UserRequest        0  9  b        0     7ffeff16ce50     7ffefcec9a84 --           be6000 :          2f70000 >          2f6fc28 >          2f62000 [2020-04-05 23:51:10 UTC ::                     ***]
+0002   2788    1176 ffffd00fee71d080 5 Waiting 15 WrQueue            0  8  8        0 ffffe0082ad6deb0                0 --           bea000 :          3070000 >                0 >          3062000 [2020-04-05 23:51:10 UTC ::                     ***]
+0003   2788    1228 ffffd00fe999e080 5 Waiting  6 UserRequest        0  8  9        0     7ffeff16ce50                0 --           a44000 :          b990000 >                0 >          b982000 [2020-04-05 23:51:15 UTC ::                     ***]
+0004   2788    2044 ffffd00fed45e080 5 Waiting  6 UserRequest        0  8  9        0     7ffeff16ce50                0 --           a9a000 :          6ed0000 >                0 >          6ec2000 [2020-04-05 23:53:36 UTC ::                     ***]
+0005   2788    2332 ffffd00fed775080 5 Waiting  6 UserRequest        0  8  a        0 ffffe0082798b3a0                0 --           a06000 :          5de0000 >                0 >          5dd2000 [2020-04-05 23:51:11 UTC ::                     ***]
+0006   2788    2504 ffffd00fed490040 4 Term    22 WrTerminated       0  8  9        0     7ffeff16ce50                0 --                0 :                0 >                0 >                0 [2020-04-05 23:51:14 UTC :: 2020-04-05 23:57:47 UTC]
 
 
 ```
@@ -52,4 +46,4 @@ The example below shows the files in the _threads/5372_ sub-directory of the _ms
 [[resources/proc_threads.png]]
 
 ### For Developers
-The _threads_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_threadinfo.c_ in the _vmm_ project.
+The _threads_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_proc_threadinfo.c_ in the _vmm_ project.

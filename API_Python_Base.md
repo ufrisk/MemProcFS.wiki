@@ -358,7 +358,7 @@ WINREG_RESOURCE_REQUIREMENTS_LIST
 WINREG_QWORD
 
 # CONFIG GET/SET OPTION VALUES BELOW:
-# used together with vmm.get_option() / vmm.set_option()
+# used together with vmm.get_config() / vmm.set_config()
 OPT_CORE_PRINTF_ENABLE           # RW
 OPT_CORE_VERBOSE                 # RW
 OPT_CORE_VERBOSE_EXTRA           # RW

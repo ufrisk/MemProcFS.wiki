@@ -131,12 +131,13 @@ process.maps.handle() # -> list:dict
 
 # Retrieve process heap information.
 # -- return
-process.maps.heap() # -> list:dict
-# example:
-#   process.maps.heap() ->
-#   [{'va': 15663104, 'size': 1044480, 'size-uncommitted': 0, 'id': 0, 'primary': True},
-#    {'va': 268042240, 'size': 61440, 'size-uncommitted': 0, 'id': 1, 'primary': True},
-#    ...]
+process.maps.heap() # -> dict:dict
+
+
+# Retrieve process heap allocation information.
+# -- heap_address_or_number = virtual address or heap number.
+# -- return
+process.maps.heapalloc(int: heap_address_or_number) # -> list:dict
 
 
 # Retrieve process page table entry (PTE) information.

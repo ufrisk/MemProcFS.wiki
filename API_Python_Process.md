@@ -134,12 +134,6 @@ process.maps.handle() # -> list:dict
 process.maps.heap() # -> dict:dict
 
 
-# Retrieve process heap allocation information.
-# -- heap_address_or_number = virtual address or heap number.
-# -- return
-process.maps.heapalloc(int: heap_address_or_number) # -> list:dict
-
-
 # Retrieve process page table entry (PTE) information.
 # -- is_identify_modules = optional value to to force module identification; default: False.
 # -- return

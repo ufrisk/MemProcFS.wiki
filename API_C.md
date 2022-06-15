@@ -426,10 +426,15 @@ BOOL VMMDLL_Map_GetIATW(
     _Inout_ PDWORD pcbIatMap
 );
 
-BOOL VMMDLL_Map_GetHeap(
+BOOL VMMDLL_Map_GetHeapEx(
     _In_ DWORD dwPID,
-    _Out_writes_bytes_opt_(*pcbHeapMap) PVMMDLL_MAP_HEAP pHeapMap,
-    _Inout_ PDWORD pcbHeapMap
+    _Out_ PVMMDLL_MAP_HEAP *pHeapMap,
+);
+
+BOOL VMMDLL_Map_GetHeapAllocEx(
+    _In_ DWORD dwPID,
+    _In_ QWORD qwHeapNumOrAddress
+    _Out_ PVMMDLL_MAP_HEAPALLOC *pHeapAllocMap,
 );
 
 BOOL VMMDLL_Map_GetThread(

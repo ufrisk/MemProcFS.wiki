@@ -8,10 +8,12 @@ The files and directories and their contents are listed below:
 
 | File           | Description                                |
 | -------------- | ------------------------------------------ |
+| integrity.txt  | Process integrity level.                   |
 | luid.txt       | User Logon ID.                             |
 | privileges.txt | List of process privileges.                |
 | session.txt    | The session ID of the process.             |
 | sid.txt        | The User SID.                              |
+| sid-all.txt    | All SIDs in the primary process token.     |
 | user.txt       | The Username                               |
 
 The directory exists only on Windows.

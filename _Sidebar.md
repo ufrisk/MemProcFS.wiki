@@ -43,6 +43,7 @@
 - [__files__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Files)
 - [__findevil__](https://github.com/ufrisk/MemProcFS/wiki/FS_FindEvil)
 - [__handles__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Handles)
+- [__heaps__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Heaps)
 - [__memmap__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_MemMap)
 - [__minidump__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Minidump)
 - [__modules__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Modules)

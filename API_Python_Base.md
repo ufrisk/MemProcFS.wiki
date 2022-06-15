@@ -209,6 +209,19 @@ vmm.maps.pfn(list<int>: pfns_to_query) # -> dict:dict
 #    2: {'pfn': 2, 'pid': 0, 'va': 0, 'va-pte': 18446639966764083528, 'tp': 'Bad', 'tpex': 'Unused'}}
 
 
+# Retrieve kernel pool allocations.
+# Pool allocations are sorted by pool tag and virtual address.
+# -- return
+vmm.maps.pool() # -> dict
+# example:
+#   vmm.maps.pool() ->
+#   { 'va':  {18446690201385311152: {'va': 18446690201385311152, 'cb': 384, 'alloc': True, 'tpPool': 1, 'tpSS': 1, 'dwTag': 1701603654, 'tag': 'File'},
+#             ... }
+#   { 'tag': {'File': {18446690201385311152: {'va': 18446690201385311152, 'cb': 384, 'alloc': True, 'tpPool': 1, 'tpSS': 1, 'dwTag': 1701603654, 'tag': 'File'},
+#                      ...},
+#             ...}}
+
+
 # List a directory in the MemProcFS virtual file system.
 # -- path = virtual file system path starting with '/' or '\\'
 # -- return = dict keyed by file name

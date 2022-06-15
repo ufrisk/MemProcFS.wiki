@@ -101,6 +101,8 @@ To mount MemProcFS at __/home/pi/mnt__ specify command line option:<br>
 <hr>
 
 ### `-pythonpath`
+Specify a custom path to the Python installation to be used.
+<details>
 MemProcFS allows for Python plugin functionality. Examples of such plugins are the _procstruct_ plugin showing _EPROCESS_ and _PEB_ in a convenient format and the 3rd party _pypykatz_ plugin providing mimikatz-style functionality to MemProcFS. In order to run Python plugins MemProcFS needs access to a Python installation.
 
 By default MemProcFS will use the 64-bit Python 3.6 or later installation found on the current PATH. If no Python installation is found on the PATH MemProcFS will try load a Python environment from its Python sub-directory.
@@ -113,17 +115,64 @@ Use a non-default 64-bit Python installation at _C:\Program Files\Python37_:<br>
 
 #### Note:
 Python plugins are not yet supported on Linux.
+</details>
 
 
 
 <hr>
 
-### `-pythondisable`
-MemProcFS allows for Python plugin functionality. If this is not desirable it's possible to disable loading of the Python plugin sub-system by supplying the `-pythondisable` command line argument.
+### `-disable-python`
+Disable all Python functionality.
+<details>
+MemProcFS allows for Python plugin functionality. If this is not desirable it's possible to disable loading of the Python plugin sub-system by supplying the `-disable-python` command line argument.
 
 #### Example:
 Disable the use of Python plugins:<br>
-`-pythondisable`
+`-disable-python`
+</details>
+
+
+
+<hr>
+
+### `-disable-symbolserver`
+Disable automatic downloading of debug symbols from Microsoft.
+<details>
+By default MemProcFS tries to download symbols from the Microsoft Symbol Server. Symbols are required for the MemProcFS .pdb debug symbol sub-system which some MemProcFS is dependent on. If one do not wish to automatically download symbols from the Microsoft Symbol Server it's possible to specify the `-disable-symbolserver`.
+
+Symbols already in the local cache will still be loaded, but no connections towards the Microsoft Symbol Server will take place when the `-disable-symbolserver` command line option is specified.
+
+Please also note that the 1st time MemProcFS is started the user is asked to accept an EULA for the Microsoft Symbol Server. If the user answers no a file __symsrv.no__ will be created and the symbol server will be permanently disabled until the __symsrv.no__ file is deleted manually from the MemProcFS directory.
+
+#### Note:
+Debug symbols downloaded from Microsoft are not yet supported on Linux.
+</details>
+
+
+
+<hr>
+
+### `-disable-symbols`
+Disable symbol lookup from debug symbols.
+<details>
+Disable the debug symbol subsystem. This will prevent downloading of debug symbols from Microsoft servers (`-disable-symbolserver`) as well as the usage of already locally stored symbols in the form of cached .pdb files.
+
+Any symbols still possible to look-up from info.db will still work. Disable info.db symbol lookup with `-disable-infodb`.
+
+#### Note:
+Debug symbols downloaded from Microsoft are not yet supported on Linux.
+</details>
+
+
+
+<hr>
+
+### `-disable-infodb`
+Disable usage and symbol lookup of cached symbols from the locally stored info.db.
+<details>
+Disable any lookups from the info.db file. This will have the same effect as deleting the info.db file for the MemProcFS instance. Symbol lookups via the Microsoft symbol subsystem may still work (disable with `-disable-symbols`).
+
+</details>
 
 
 
@@ -148,20 +197,6 @@ Use _pagefile.sys_ and _swapfile.sys_ to increase memory analysis quality of a W
 If live memory is captured either via driver or PCIleech FPGA device MemProcFS will auto-detect this and do background updates to update process listings and other information. Background refreshes are done to keep data up-to-date and to provide a good user experience (= fast and responsive with relevant current data).
 
 Background refreshes take up small amounts of system resources and may not always be desirable. It's possible to disable background refreshes by specifying the `-norefresh` command line option. Please note that it's usually not recommended to set this option. This option have no meaning if static memory such as a memory dump file is analyzed.
-
-
-
-<hr>
-
-### `-symbolserverdisable`
-By default MemProcFS tries to download symbols from the Microsoft Symbol Server. Symbols are required for the MemProcFS .pdb debug symbol sub-system which some MemProcFS is dependent on. If one do not wish to automatically download symbols from the Microsoft Symbol Server it's possible to specify the `-symbolserverdisable`.
-
-Symbols already in the local cache will still be loaded, but no connections towards the Microsoft Symbol Server will take place when the `-symbolserverdisable` command line option is specified.
-
-Please also note that the 1st time MemProcFS is started the user is asked to accept an EULA for the Microsoft Symbol Server. If the user answers no a file __symsrv.no__ will be created and the symbol server will be permanently disabled until the __symsrv.no__ file is deleted manually from the MemProcFS directory.
-
-#### Note:
-Debug symbols are not yet supported on Linux.
 
 
 

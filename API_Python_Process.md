@@ -45,6 +45,8 @@ process.tp_system   # int: system type. ex: process.tp_system -> 2
 process.luid        # int: process token LUID. ex: process.luid -> 225102
 process.session     # int: process token session id. ex: process.session -> 1
 process.sid         # str: process token SID. ex: process.sid -> 'S-1-5-21-3317879871-105768242-2947499445-1001'
+process.cmdline     # str: process command line. ex: process.cmdline -> 'cmd.exe /c calc.exe'
+process.integrity   # int: process integrity level as specified by VMMDLL_PROCESS_INTEGRITY_LEVEL. ex: process.integrity -> 3
 process.maps        # VmmProcessMaps: see methods below. ex: process.maps -> ProcessMaps:4280
 process.memory      # VmmVirtualMemory: see methods below. ex: process.memory -> VirtualMemory:4280
 ```
@@ -131,7 +133,19 @@ process.maps.handle() # -> list:dict
 
 # Retrieve process heap information.
 # -- return
-process.maps.heap() # -> dict:dict
+process.maps.heap() # -> dict
+# example:
+#   process.maps.heap() ->
+#   {'heap': {0: {'va': 4980736, 'tp': 1, 'heapid': 0}, ...},
+#    'segment': [{'va': 196608, 'tp': 1, 'heapid': 1, 'size': 65536}, ...]}
+
+# Retrieve process heap allocation information.
+# -- heap_address_or_number = virtual address or heap number.
+# -- return
+process.maps.heapalloc(int: heap_address_or_number) # -> list
+# example:
+#   process.maps.heapalloc(1) ->
+#   [{'va': 8455984, 'tp': 1, 'size': 144}, ...]
 
 
 # Retrieve process page table entry (PTE) information.

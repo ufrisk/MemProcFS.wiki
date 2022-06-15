@@ -46,4 +46,4 @@ The example below shows the files in the _threads/5372_ sub-directory of the _ms
 [[resources/proc_threads.png]]
 
 ### For Developers
-The _threads_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_proc_threadinfo.c_ in the _vmm_ project.
+The _threads_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_proc_thread.c_ in the _vmm_ project.

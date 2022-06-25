@@ -6,6 +6,7 @@
 ## **API**
 - [__C/C++ API__](https://github.com/ufrisk/MemProcFS/wiki/API_C)
 - [__C# API__](https://github.com/ufrisk/MemProcFS/wiki/API_CSharp)
+- [__Java API__](https://github.com/ufrisk/MemProcFS/wiki/API_Java)
 - [__Python API__](https://github.com/ufrisk/MemProcFS/wiki/API_Python)
   - [__base__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Base)
   - [__process__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Process)

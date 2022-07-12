@@ -6,7 +6,7 @@ The plugin .DLLs should be placed in the plugins directory and be named on the f
 
 ```C
 __declspec(dllexport)
-VOID InitializeVmmPlugin(_In_ PVMMDLL_PLUGIN_REGINFO pRegInfo)
+VOID InitializeVmmPlugin(_In_ VMM_HANDLE H, _In_ PVMMDLL_PLUGIN_REGINFO pRegInfo)
 {
     if((pRegInfo->magic != VMMDLL_PLUGIN_REGINFO_MAGIC) || (pRegInfo->wVersion != VMMDLL_PLUGIN_REGINFO_VERSION)) { return; }
     // Ensure that the plugin support the memory model that is used. The plugin

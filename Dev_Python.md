@@ -1,5 +1,7 @@
 # Developing plugins in Python
 
+**NB! Python plugins are currently only supported on Windows.**
+
 ## Light plugins
 
 Light plugins are smaller faster-to-run plugins which is utilizing the VmmPy API.

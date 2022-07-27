@@ -20,17 +20,14 @@ Files in the _sys/drivers_ directory and sub-directories are read-only.
 The file _drivers.txt_ contains summary information about loaded active kernel drivers. The meaning of the different columns are as follows:
 
 ```
-   #   Object Address Driver               Size Drv Range: Start-End              Service Key      Driver Name                 
---------------------------------------------------------------------------------------------------------------                 
-0000 ffffcf00cb5f5450 ahcache             41000 fffff809b6240000-fffff809b6280fff ahcache          \Driver\ahcache
-0001 ffffcf00cb337e60 iorate              11000 fffff809b6480000-fffff809b6490fff iorate           \Driver\iorate
-0002 ffffcf00c9ff5ac0 pcw                 13000 fffff809b59e0000-fffff809b59f2fff pcw              \Driver\pcw
-0003 ffffcf00c9f61c40 VBoxNetLwf          49000 fffff809b6b20000-fffff809b6b68fff VBoxNetLwf       \Driver\VBoxNetLwf
-0004 ffffcf00c9819390 lxss                 b000 fffff809b5420000-fffff809b542afff lxss             \Driver\lxss
-0005 ffffcf00cdd3b060 rspndr              1a000 fffff809bb420000-fffff809bb439fff rspndr           \Driver\rspndr
-0006 ffffcf00cd6d2e60 WINUSB              1d000 fffff809bb180000-fffff809bb19cfff WINUSB           \Driver\WINUSB
-0007 ffffcf00cb312d20 volume               b000 fffff809b7380000-fffff809b738afff volume           \Driver\volume
-0008 ffffcf00c9547e60 SoftwareDevice          0 fffff8032ae89000-fffff8032ae89000 \Driver\Software \Driver\SoftwareDevice
+   #   Object Address Driver      Size Drv Range: Start-End              Service Key    Driver Name            Driver Path
+--------------------------------------------------------------------------------------------------------------------------
+0000 ffff8a8923cdce50 RAW            0                0-               0                \FileSystem\RAW
+0001 ffff8a89318d9e30 Win32k         0 ffffaf93317a0000-ffffaf93317a0000 \Driver\Win32k \Driver\Win32k         \SystemRoot\System32\win32kbase.sys
+0002 ffff8a8923386e40 CldFlt     76000 fffff8013c200000-fffff8013c275fff CldFlt         \FileSystem\CldFlt     \SystemRoot\system32\drivers\cldflt.sys
+0003 ffff8a892339be40 storqosflt 1b000 fffff8013c280000-fffff8013c29afff storqosflt     \FileSystem\storqosflt \SystemRoot\system32\drivers\storqosflt.sys
+0004 ffff8a8926ed35e0 WudfRd     4c000 fffff8013c2a0000-fffff8013c2ebfff WUDFWpdFs      \Driver\WudfRd         \SystemRoot\system32\DRIVERS\WUDFRd.sys
+0005 ffff8a892331ee50 WpdUpFltr   d000 fffff8013c2f0000-fffff8013c2fcfff WpdUpFltr      \Driver\WpdUpFltr      \SystemRoot\System32\drivers\WpdUpFltr.sys
 ...
 ```
 

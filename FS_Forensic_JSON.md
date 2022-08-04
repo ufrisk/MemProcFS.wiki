@@ -9,9 +9,9 @@ The directory contains json files optimized for Elasticsearch importation as wel
 The files in the **forensic/json** directory are listed in the table below:
 | File                           | Description                                               |
 | ------------------------------ | --------------------------------------------------------- |
-| elastic_import.ps1             | Elasticsearch import script (localhost unauth instance).  |
+| elastic_import.ps1             | Elasticsearch import script.                              |
+| elastic_import_unauth.ps1      | Elasticsearch import script (localhost unauth instance).  |
 | general.json                   | General information. Lots of various info.                |
-| general-v.json                 | Verbose general information (not automatically imported). |
 | registry.json                  | Registry information.                                     |
 | timeline.json                  | Timeline information.                                     |
 

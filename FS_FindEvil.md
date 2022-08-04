@@ -120,6 +120,14 @@ Indicators of Evil are generally sorted by likelyhood and severeness. Some indic
 
 ---
 
+| `DRIVER_PATH`         | Kernel driver loaded from non-standard path |
+| --------------------- | ------------------------------------------- |
+| Description:          | DRIVER_PATH flag kernel drivers that are loaded from a non-standard path. DRIVER_PATH also flag if no corresponding module could be located. |
+| False&nbsp;Positives: | MEDIUM : Legit drivers aren't usually loaded from non-standard paths - but they exist. Missing modules may flag on corrupt memory. |
+| Side Effects:         | None.                       |
+
+---
+
 | `PRIVATE_RWX`         | Private Read/Write/Execute  |
 | --------------------- | --------------------------- |
 | Description:          | PRIVATE_RWX locates malware with read/write/execute (RWX) pages in the page table which belongs to a private memory virtual address descriptor. |

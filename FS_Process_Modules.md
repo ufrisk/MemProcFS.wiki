@@ -2,7 +2,13 @@
 
 The directory _modules_ exists as a sub-directory in each process directory.
 
-The _modules_ directory contains one sub-directory for each loaded module (.DLLs and EXEs). It also contains the _modules.txt_ and _unloaded_modules.txt_ info files with shorthand information about each module.
+The _modules_ directory contains one sub-directory for each loaded module (.DLLs and EXEs). It also contains the following files:
+
+| File                 | Description                                                                  |
+| -------------------- | ---------------------------------------------------------------------------- |
+| modules.txt          | Overview of loaded modules.                                                  |
+| modules-v.txt        | Verbose overview of loaded modules.                                          |
+| unloaded_modules.txt | Information about unloaded modules.                                          |
 
 For _kernel_ "processes" such as the System process in Windows (PID 4) the directory will contain loaded drivers (.SYS-files and .DLLs)
 

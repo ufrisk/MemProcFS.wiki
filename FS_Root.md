@@ -2,16 +2,26 @@
 
 The root directory of the Memory Process File System contains multiple directories and files which contains the physical memory of the target.
 
-#### Process directories:
-The `/name/` and `/pid/` directories list processes by name and by pid.
-
-#### Plugin directories:
-Other directories are related to plugins with primary examples being the _.status_ and _py_ directories.
+#### Directories:
+The files in the **root** directory are listed in the table below:
+| Directory                                                        | Description                                        |
+| ---------------------------------------------------------------- | -------------------------------------------------- |
+| [conf](https://github.com/ufrisk/MemProcFS/wiki/FS_Conf)         | Configuration and Status.                          |
+| [forensic](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic) | Forensic mode.                                     |
+| [misc](https://github.com/ufrisk/MemProcFS/wiki/FS_Misc)         | Miscellaneous functionality                        |
+| name                                                             | Per-process directories listed by process name.    |
+| pid                                                              | Per-process directories listed by process pid.     |
+| py                                                               | Python based plugins.                              |
+| [registry](https://github.com/ufrisk/MemProcFS/wiki/FS_Registry) | Registry information.                              |
+| [sys](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo)       | System information.                                |
 
 #### Files:
-The file `memory.pmem` contains the raw physical memory being analyzed.
 
-The file `memory.dmp` contains the physical memory being analyzed slightly adjusted to conform with the Microsoft crash dump format and WinDbg. The file exists on Windows 7 or later.
+The files in the **root** directory are listed in the table below:
+| File              | Description                                                             |
+| ----------------- | ----------------------------------------------------------------------- |
+| memory.pmem       | The raw physical memory being analyzed.                                 |
+| time-boot.txt     | The physical memory being analyzed slightly adjusted to conform with the Microsoft crash dump format and WinDbg. |
 
 The files are writable if a write-capable memory acquisition device is used.
 

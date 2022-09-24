@@ -27,6 +27,7 @@
   - [__phys2virt__](https://github.com/ufrisk/MemProcFS/wiki/FS_Phys2Virt)
   - [__search__](https://github.com/ufrisk/MemProcFS/wiki/FS_Search)
   - [__web__](https://github.com/ufrisk/MemProcFS/wiki/FS_Web)
+  - [__view__](https://github.com/ufrisk/MemProcFS/wiki/FS_View)
 - [__registry__](https://github.com/ufrisk/MemProcFS/wiki/FS_Registry)
 - [__sys__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo)
   - [__certificates__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Certificates)

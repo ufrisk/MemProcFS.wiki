@@ -38,7 +38,4 @@ MemProcFS is also available on the [LeechCore library](https://github.com/ufrisk
 
 ## Limitations:
 MemProcFS for Linux currently do not support:
-* Compressed Memory
 * Microsoft symbol server debug symbols (pdbs) - limited support for cached symbols however exist retrieved from the info.db database.
-
-The lack of compressed memory support will somewhat degrade results and may lead to lower quality and/or missed results. It's unknown when compressed memory will be implemented.

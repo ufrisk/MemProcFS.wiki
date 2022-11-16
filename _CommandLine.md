@@ -202,6 +202,33 @@ Background refreshes take up small amounts of system resources and may not alway
 
 <hr>
 
+### `-vm`
+Enable detection of supported [virtual machines](https://github.com/ufrisk/MemProcFS/wiki/VM).
+
+VM detection is resource intense and is only supported on 64-bit MemProcFS builds. Detected VMs are mounted either as physical memory or as a full MemProcFS file system under the ` /vm/` root directory. Detection of nested VMs (additional VMs inside the detected VM) will be disabled.
+
+
+
+<hr>
+
+### `-vm-basic`
+Enable detection of supported [virtual machines](https://github.com/ufrisk/MemProcFS/wiki/VM).
+
+VM detection is resource intense and is only supported on 64-bit MemProcFS builds. Detected VMs are mounted as physical memory under the ` /vm/` root directory.
+
+
+
+<hr>
+
+### `-vm-nested`
+Enable detection of supported [virtual machines](https://github.com/ufrisk/MemProcFS/wiki/VM).
+
+VM detection is resource intense and is only supported on 64-bit MemProcFS builds. Detected VMs are mounted either as physical memory or as a full MemProcFS file system under the ` /vm/` root directory. Detection of nested VMs (additional VMs inside the detected VM) will be enabled.
+
+
+
+<hr>
+
 ### `-waitinitialize`
 To decrease startup time tasks, such as starting the .pdb debug symbol sub-system, is started asynchronously after system startup. This may lead to certain functionality being unavailable for the first seconds after startup. This may in some cases have undesirable effects - such as missing data and limited memory recovery rates for the first seconds after startup.
 

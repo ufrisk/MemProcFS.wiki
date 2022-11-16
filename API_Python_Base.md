@@ -19,6 +19,7 @@ The core MemProcFS virtual memory manager.
 ### Sources:
 * `memprocfs.Vmm([str1, ..., strN])` - constructor: create a new vmm object with a parameter list.
 * `memprocfs.Vmm()` - constructor: grab a reference to an already initialized vmm object.
+* [`virtualmachine.Vmm()`](https://github.com/ufrisk/MemProcFS-dev/wiki/API_Python_VirtualMachine#Methods) - constructor: analyze a virtual machine.
 
 ### Attributes:
 ```Python
@@ -220,6 +221,21 @@ vmm.maps.pool() # -> dict
 #   { 'tag': {'File': {18446690201385311152: {'va': 18446690201385311152, 'cb': 384, 'alloc': True, 'tpPool': 1, 'tpSS': 1, 'dwTag': 1701603654, 'tag': 'File'},
 #                      ...},
 #             ...}}
+
+```
+
+Please see **[`VmmVirtualMachine`](API_Python_VirtualMachine)** for information about how to use the `VmmVirtualMachine` returned by function `vmm.maps.virtualmachines()` which is documented below. Please also note that one of the startup arguments `-vm` / `-vm-basic` / `-vm-nested` must have been supplied at `Vmm()` initialization for `vmm.maps.virtualmachines()` to work.
+
+```Python
+
+# List available virtual machines. Please note that the VMM must have
+# been initialized with the -vm option for virtual machines to parse.
+# -- path = virtual file system path starting with '/' or '\\'
+# -- return = list of VmmVirtualMachine
+vmm.maps.virtualmachines() # -> list:VmmVirtualMachine
+# example:
+#   vmm.maps.virtualmachines() ->
+#   [VmmVirtualMachine, VmmVirtualMachine, ...]
 
 
 # List a directory in the MemProcFS virtual file system.

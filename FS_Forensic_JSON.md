@@ -63,6 +63,13 @@ Debug&PDB information. `desc`: module, `desc2`: age, guid and pdb name/path.
 
 
 
+<details><summary>type: device</summary>
+
+Device information. `obj`: device object, `num`: device tree depth, `addr`: attached device object, `addr2`: driver object, `desc`: name, `desc2`: driver name and extra info (such as volume name).
+</details>
+
+
+
 <details><summary>type: driver</summary>
 
 Driver information. `obj`: driver object, `addr`: driver module to/from address, `desc`: name, `desc2`: service name and path.
@@ -179,6 +186,12 @@ Unloaded Modules.
 
 Information about Virtual Address Descriptors (VADs).
 <img src="https://github.com/ufrisk/MemProcFS/wiki/resources/fc/json_vad.png"/>
+</details>
+
+
+<details><summary>type: virtualmachine</summary>
+
+Device information. `obj`: vm object address, `hex`: partition id, `addr`: max guest physical memory address, `desc`: name, `desc2`: active/type/osbuild.
 </details>
 
 ## Timeline JSON:

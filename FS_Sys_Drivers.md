@@ -2,11 +2,12 @@
 
 The directory _sys/drivers_ exists as a sub-directory to the file system root.
 
-The directory and its sub-directories contains information about loaded active kernel drivers.
+The directory and its sub-directories contains information about loaded active kernel drivers and their devices.
 
 The files in the **sys/drivers** directory are listed in the table below:
 | File                           | Description                                               |
 | ------------------------------ | --------------------------------------------------------- |
+| devices.txt                    | Summary information about all devices.                    |
 | drivers.txt                    | Summary information about all drivers.                    |
 | driver_irp.txt                 | Information about IRPs related to all drivers.            |
 | by-name/[driver]/*             | Information about the Driver object and its header.       |
@@ -16,24 +17,48 @@ Files in the _sys/drivers_ directory and sub-directories are read-only.
 
 
 
+### File: devices.txt
+
+The file _devices.txt_ contains summary information about loaded active kernel devices in a device tree format. The meaning of the different columns are as follows:
+
+```           
+   # Depth DeviceAddress     DeviceName          DriverAddress DriverName       DeviceType / ExtraInfo
+------------------------------------------------------------------------------------------------------
+0000 - ffffbb8c5ba6e280      00000015         ffffbb8c5bb91970 ACPI             FILE_DEVICE_ACPI(50)
+0001 - ffffbb8c5ba8f3d0      RESOURCE_HUB     ffffbb8c5bb56780 acpiex           FILE_DEVICE_UNKNOWN(34)
+0002 - ffffbb8c5baad0a0      KMDF0            ffffbb8c5bbde9e0 Wdf01000         FILE_DEVICE_UNKNOWN(34)
+0003 - ffffbb8c5bab3ca0      KsecDD           ffffbb8c5bc43060 KSecDD           FILE_DEVICE_KSEC(57)
+...
+009d - ffffbb8c5cbf1030      ---              ffffbb8c5c94ce00 volsnap          FILE_DEVICE_DISK(7)
+009e -- ffffbb8c5c969de0     ---              ffffbb8c5c94be00 volume           FILE_DEVICE_DISK(7)
+009f --- ffffbb8c5ca618d0    ---              ffffbb8c5c94de00 rdyboost         FILE_DEVICE_DISK(7)
+00a0 ---- ffffbb8c5cbf0930   ---              ffffbb8c5c95ae00 iorate           FILE_DEVICE_DISK(7)
+00a1 ----- ffffbb8c5cbef030  ---              ffffbb8c5c940e00 fvevol           FILE_DEVICE_DISK(7)
+00a2 ------ ffffbb8c5caa18f0 HarddiskVolume3  ffffbb8c5bb804f0 volmgr           FILE_DEVICE_DISK(7) / DeviceFS:[ffffbb8c5cc1d030] VolumeLabel:[SYSTEMDRIVE]
+...
+```
+
+
+
 ### File: drivers.txt
 
 The file _drivers.txt_ contains summary information about loaded active kernel drivers. The meaning of the different columns are as follows:
 
 ```
-   #   Object Address Driver               Size Drv Range: Start-End              Service Key      Driver Name                 
---------------------------------------------------------------------------------------------------------------                 
-0000 ffffcf00cb5f5450 ahcache             41000 fffff809b6240000-fffff809b6280fff ahcache          \Driver\ahcache
-0001 ffffcf00cb337e60 iorate              11000 fffff809b6480000-fffff809b6490fff iorate           \Driver\iorate
-0002 ffffcf00c9ff5ac0 pcw                 13000 fffff809b59e0000-fffff809b59f2fff pcw              \Driver\pcw
-0003 ffffcf00c9f61c40 VBoxNetLwf          49000 fffff809b6b20000-fffff809b6b68fff VBoxNetLwf       \Driver\VBoxNetLwf
-0004 ffffcf00c9819390 lxss                 b000 fffff809b5420000-fffff809b542afff lxss             \Driver\lxss
-0005 ffffcf00cdd3b060 rspndr              1a000 fffff809bb420000-fffff809bb439fff rspndr           \Driver\rspndr
-0006 ffffcf00cd6d2e60 WINUSB              1d000 fffff809bb180000-fffff809bb19cfff WINUSB           \Driver\WINUSB
-0007 ffffcf00cb312d20 volume               b000 fffff809b7380000-fffff809b738afff volume           \Driver\volume
-0008 ffffcf00c9547e60 SoftwareDevice          0 fffff8032ae89000-fffff8032ae89000 \Driver\Software \Driver\SoftwareDevice
+   #   Object Address Driver          Size Drv Range: Start-End              Service Key      Driver Name
+---------------------------------------------------------------------------------------------------------
+0000 ffffcf00cb5f5450 ahcache        41000 fffff809b6240000-fffff809b6280fff ahcache          \Driver\ahcache
+0001 ffffcf00cb337e60 iorate         11000 fffff809b6480000-fffff809b6490fff iorate           \Driver\iorate
+0002 ffffcf00c9ff5ac0 pcw            13000 fffff809b59e0000-fffff809b59f2fff pcw              \Driver\pcw
+0003 ffffcf00c9f61c40 VBoxNetLwf     49000 fffff809b6b20000-fffff809b6b68fff VBoxNetLwf       \Driver\VBoxNetLwf
+0004 ffffcf00c9819390 lxss            b000 fffff809b5420000-fffff809b542afff lxss             \Driver\lxss
+0005 ffffcf00cdd3b060 rspndr         1a000 fffff809bb420000-fffff809bb439fff rspndr           \Driver\rspndr
+0006 ffffcf00cd6d2e60 WINUSB          d000 fffff809bb180000-fffff809bb19cfff WINUSB           \Driver\WINUSB
+0007 ffffcf00cb312d20 volume          b000 fffff809b7380000-fffff809b738afff volume           \Driver\volume
+0008 ffffcf00c9547e60 SoftwareDevice     0 fffff8032ae89000-fffff8032ae89000 \Driver\Software \Driver\SoftwareDevice
 ...
 ```
+
 
 
 ### File: driver_irp.txt
@@ -45,8 +70,8 @@ Please note that unsupported requests point to the default unsupported function 
 The meaning of the different columns are as follows:
 
 ```
-   # Driver            # IRP_MJ_*                          Address Target Module       
---------------------------------------------------------------------------------       
+   # Driver            # IRP_MJ_*                          Address Target Module
+--------------------------------------------------------------------------------
 0000 ahcache           0 CREATE                   fffff809b626a610 ahcache
 0001 ahcache           1 CREATE_NAMED_PIPE        fffff8032aece2c0 ---
 0002 ahcache           2 CLOSE                    fffff809b626a610 ahcache

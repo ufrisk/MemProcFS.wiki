@@ -696,8 +696,18 @@ BOOL VMMDLL_Map_GetUsersU(
     _Out_ PVMMDLL_MAP_USER *ppUserMap
 );
 
-BOOL VMMDLL_Map_GetUsersW(_In_ VMM_HANDLE hVMM,
+BOOL VMMDLL_Map_GetUsersW(
+    _In_ VMM_HANDLE hVMM,
     _Out_ PVMMDLL_MAP_USER *ppUserMap
+);
+
+BOOL VMMDLL_Map_GetVMU(
+    _In_ VMM_HANDLE hVMM,
+    _Out_ PVMMDLL_MAP_VM *ppVmMap
+);
+BOOL VMMDLL_Map_GetVMW(
+    _In_ VMM_HANDLE hVMM,
+    _Out_ PVMMDLL_MAP_VM *ppVmMap
 );
 
 BOOL VMMDLL_Map_GetServicesU(
@@ -710,6 +720,62 @@ BOOL VMMDLL_Map_GetServicesW(
     _Out_ PVMMDLL_MAP_SERVICE *ppServiceMap
 );
 ```
+
+
+
+#### Virtual Machine (VM) API:
+
+```C
+
+VMM_HANDLE VMMDLL_VmGetVmmHandle(
+    _In_ VMM_HANDLE hVMM,
+    _In_ VMMVM_HANDLE hVM
+);
+
+VMMDLL_SCATTER_HANDLE VMMDLL_VmScatterInitialize(
+    _In_ VMM_HANDLE hVMM,
+    _In_ VMMVM_HANDLE hVM
+);
+
+BOOL VMMDLL_VmMemRead(
+    _In_ VMM_HANDLE hVMM,
+    _In_ VMMVM_HANDLE hVM,
+    _In_ ULONG64 qwGPA,
+    _Out_writes_(cb) PBYTE pb,
+    _In_ DWORD cb
+);
+
+DWORD VMMDLL_VmMemReadScatter(
+    _In_ VMM_HANDLE hVMM,
+    _In_ VMMVM_HANDLE hVM,
+    _Inout_ PPMEM_SCATTER ppMEMsGPA,
+    _In_ DWORD cpMEMsGPA,
+    _In_ DWORD flags
+);
+
+BOOL VMMDLL_VmMemWrite(
+    _In_ VMM_HANDLE hVMM,
+    _In_ DWORD dwPID,
+    _In_ ULONG64 qwGPA,
+    _In_reads_(cb) PBYTE pb,
+    _In_ DWORD cb
+);
+
+DWORD VMMDLL_VmMemWriteScatter(
+    _In_ VMM_HANDLE hVMM,
+    _In_ VMMVM_HANDLE hVM,
+    _Inout_ PPMEM_SCATTER ppMEMsGPA,
+    _In_ DWORD cpMEMsGPA
+);
+
+BOOL VMMDLL_VmMemVirt2Phys(
+    _In_ VMM_HANDLE hVMM,
+    _In_ VMMVM_HANDLE hVM,
+    _In_ ULONG64 qwGPA,
+    _Out_ PULONG64 pqwPA
+);
+
+````
 
 
 

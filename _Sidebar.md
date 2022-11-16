@@ -41,6 +41,7 @@
   - [__syscall__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Syscall)
   - [__tasks__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_ScheduledTasks)
   - [__users__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Users)
+- [__vm__](https://github.com/ufrisk/MemProcFS/wiki/VM)
 
 ## **Per-Process File System**
 - [__(root)__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process)

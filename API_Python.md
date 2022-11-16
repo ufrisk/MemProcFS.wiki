@@ -41,12 +41,14 @@ The components are roughly related to eachother as given in the tree below:
 * `memprocfs` - package.
   * [`Vmm`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Base#Vmm) - base object.
     * `VmmMap` - info maps.
+      * [`VmmVirtualMachine`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_VirtualMachine)
     * `VmmVfs` - virtual file system (vfs) info.
     * `VmmKernel` - kernel info.
     * `VmmPysicalMemory`
     * [`VmmProcess`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Process#VmmProcess)
       * `VmmMap` - process info maps.
       * `VmmVirtualMemory`
+        * [`VmmScatterMemory`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_ScatterMemory)
       * [`VmmModule`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Process#VmmModule)
         * `VmmMap` - module info maps.
         * [`VmmPdb`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Base#VmmPdb) - PDB debug symbols.

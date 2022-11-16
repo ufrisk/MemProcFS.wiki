@@ -7,6 +7,8 @@ The _vm_ directory is hidden by default. It will appear if supported virtual mac
 #### Prior art - Hyper-V Internals and LiveCloudKd:
 The MemProcFS virtual machine (VM) detection and parsing is largely based on the works of [@gerhart_x](https://twitter.com/gerhart_x) and his most awesome research presented on his blog [Hyper-V Internals](http://hvinternals.blogspot.com/). The MemProcFS expands on this work by also supporting analysis of memory dump files. For live introspection of Hyper-V virtual machines [LiveCloudKd](https://github.com/gerhart01/LiveCloudKd) and its [MemProcFS plugin](https://github.com/ufrisk/LeechCore/wiki/Device_LiveCloudKd) is recommended since it will also support writing to guest memory and additional types of virtual machines.
 
+MemProcFS also support access to live [VMWare](https://github.com/ufrisk/LeechCore/wiki/Device_VMWare) virtual machines. MemProcFS is currently not able to parse VMWare from memory dump files.
+
 ## MemProcFS Virtual Machine support:
 MemProcFS support parsing of Hyper-V machines natively. VM parsing is only supported on 64-bit MemProcFS builds.
 

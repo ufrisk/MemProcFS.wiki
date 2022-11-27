@@ -10,7 +10,7 @@ Forensic mode may be enabled either via the command line parameter `-forensic` o
 
 The forensic mode may take some time to analyze. It will read the complete memory dump sequentially in one pass and perform multiple analysis tasks in parallel. The result will be saved to a SQLITE database. Depending on which number 1-4 was selected for startup one may open the sqlite database in the sqlite browser upon finish. Upon finish Timelines and NTFS MFT analysis amongst other things will be made available as sub-directories to the forensic directory.
 
-**Note! The forensic sub-system is not available for live memory - such as memory retrieved by the PCILeech FPGA devices. If one wish to run the forensic mode analysis on live memory dump it first to a file and then run the forensic mode analysis.**
+**Note! The forensic sub-system is not recommended for live memory - such as memory retrieved by the PCILeech FPGA devices due to drift/smear. Forensic mode for live memory is supported with degraded quality of results only.**
 
 <br>The files in the **forensic** directory are listed in the table below:
 | File                 | Access     | Description                                           |

@@ -1,9 +1,11 @@
 MemProcFS on Linux
 =============================================
 
-MemProcFS version 4.0 and above is supported on Linux. Pre-built binaries exist for x64 and aarch64 (RPi4). MemProcFS is dependent on the following packages: `sudo apt-get install libusb-1.0 fuse openssl lz4`
+**MemProcFS is supported on Linux with some limitations ([see below](#Limitations)). However; MemProcFS will only analyze Windows memory images - not Linux memory!**
 
-It's possible to use the MemProcFS either as a FUSE file system or via it's C/C++ API or its Python API.
+Pre-built Linux binaries exist for x64 and aarch64 (RPi4). MemProcFS is dependent on the following packages: `sudo apt-get install libusb-1.0 fuse openssl lz4`
+
+It's possible to use the MemProcFS either as a FUSE file system or via its C/C++ or Python API.
 
 The Python version of MemProcFS requires Python 3.6+ and is available on Python pip. Please install with: `pip install memprocfs` or `pip3 install memprocfs`. Make the dependencies are covered before installing: `sudo apt-get install make gcc pkg-config libusb-1.0 libusb-1.0-0-dev fuse libfuse-dev openssl libssl-dev lz4 liblz4-dev`
 
@@ -37,5 +39,5 @@ MemProcFS is also available on the [LeechCore library](https://github.com/ufrisk
 
 
 ## Limitations:
-MemProcFS for Linux currently do not support:
-* Microsoft symbol server debug symbols (pdbs) - limited support for cached symbols however exist retrieved from the info.db database.
+* PCILeech PCIe FPGA performance is around 50% of Windows performance due to driver issues.
+* Microsoft symbol server debug symbols (pdbs) are not supported - limited support for cached symbols however exist retrieved from the info.db database.

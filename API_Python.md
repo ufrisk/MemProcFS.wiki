@@ -1,14 +1,12 @@
 ## Python API
 
-**MemProcFS since v3.9 contains a new rewritten Python API. The new API is NOT compatible with the previous API.**
-
 **MemProcFS is available on Python pip!** `pip install memprocfs`
 
 **If installing on Linux** supporting packages may be required: `sudo apt-get install make gcc pkg-config libusb-1.0 libusb-1.0-0-dev fuse libfuse-dev openssl libssl-dev lz4 liblz4-dev` Some functionality may be degraded on Linux. Please see the Linux section for more information.
 
 Most functionality in MemProcFS is exported in a Python API. To make things easier the API is packaged in a pip package which is available as [`memprocfs`](https://pypi.org/project/memprocfs/) on Python PIP. This is also the preferred way of installing the Python package even though it's completely possible to compile and install locally or to run it from the MemProcFS folder.
 
-If using the Python API outside the Python PIP package please note that Python may have to be started from the same folder as `vmmpyc.pyd` (Windows).
+If using the Python API outside the Python PIP package please note that Python may have to be started from the same folder as `vmmpyc.pyd` (Windows) or `vmmpyc.so` (Linux).
 
 The Python pip package is a native binary CPython C Extension. It has been tested on 64-bit Windows and Linux (x64) as well as on 64-bit ARM (RPi4).
 
@@ -26,7 +24,7 @@ To install MemProcFS for Python please run:
 
 If successful, MemProcFS should now be installed and possible to use. Please note that a 64-bit Python installation is required. 32-bit Python installations will not work! Also for some functionality (such as remembering choices about debug symbols) it may be preferred to install in user-context rather than machine context; alternatively run MemProcFS as administrator the first time to persist the debug symbol choice.
 
-It's also possible use MemProcFS for Python without installing the pip package. Please then start Python from the MemProcFS folder in which `vmmpyc.pyd` resides.
+It's also possible use MemProcFS for Python without installing the pip package. Please then start Python from the MemProcFS folder in which `vmmpyc.pyd` / `vmmpyc.so` resides.
 
 
 
@@ -64,6 +62,8 @@ The components are roughly related to eachother as given in the tree below:
 ## Getting Started with Examples:
 
 Best way to getting started with examples is to have a look at the [`memprocfs_example.py`](https://github.com/ufrisk/MemProcFS/blob/master/files/memprocfs_example.py) file which contains a multitude of examples.
+
+It's also possible to run a Python program at MemProcFS start-up with the `-pythonexec` parameter. This may be interesting in some live forensics scenarios. Please have a look at the example [`memprocfs_pythonexec_example.py`](https://github.com/ufrisk/MemProcFS/blob/master/files/memprocfs_pythonexec_example.py).
 
 ### Example #1 - Initialize from memory dump and read memory:
 

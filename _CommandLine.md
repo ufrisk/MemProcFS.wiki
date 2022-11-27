@@ -80,6 +80,9 @@ When forensic mode is enabled command line and the analysis takes place on a fil
 | 2     | Temporary SQLITE database deleted upon MemProcFS exit. |
 | 3     | Temporary SQLITE database kept upon MemProcFS exit.    |
 | 4     | Well known SQLITE database kept upon MemProcFS exit.   |
+
+#### forensic mode virtual machine support:
+Forensic mode will also enable the detection of virtual machines akin to the `-vm` option. To enable forensic modes inside any detected Windows virtual machines please use the option `-vm-nested`
 </details>
 
 
@@ -100,6 +103,34 @@ To mount MemProcFS at __/home/pi/mnt__ specify command line option:<br>
 
 <hr>
 
+### `-pythonexec`
+Execute a Python batch program at MemProcFS startup.
+<details>
+
+MemProcFS allows execution of a Python program at startup. The Python program is run inside the MemProcFS [Python API](https://github.com/ufrisk/MemProcFS/wiki/API_Python) context.
+
+If the `-pythonexec` option is specified MemProcFS will not mount the virtual file system at startup unless the `-mount` option is explicitly specified. This makes it a perfect way to perform headless command line memory forensics.
+
+If forensic mode is activated by command line the Python program will run only after the forensic mode processing is completed. This may take some time.
+
+An example use case would be to copy MemProcFS with winpmem_x64.sys and an embedded Python installation in the Python sub-directory to a remote host to perform fast physical memory forensics in batch mode without having to install the Dokany file system driver.
+
+The complete MemProcFS Python API is available in the Python execution environment. MemProcFS is already initialized in the object [`vmm`](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Base#Vmm). The vmm object may be used but should not be closed.
+
+An example program is found in the file: `memprocfs_pythonexec_example.py`.
+
+#### Example:
+Execute the Python program _memprocfs_pythonexec_example.py_ after forensic mode is completed and without mounting a file system:<br>
+`memprocfs -forensic 1 -pythonexec memprocfs_pythonexec_example.py`
+
+Execute the Python program _memprocfs_pythonexec_example.py_ before mounting the file system as M:<br>
+`memprocfs -mount m -pythonexec memprocfs_pythonexec_example.py`
+</details>
+
+
+
+<hr>
+
 ### `-pythonpath`
 Specify a custom path to the Python installation to be used.
 <details>
@@ -114,7 +145,7 @@ Use a non-default 64-bit Python installation at _C:\Program Files\Python37_:<br>
 `-pythonpath C:\Program Files\Python37`
 
 #### Note:
-Python plugins are not yet supported on Linux.
+The `-pythonpath` command line option is not supported on Linux. The default Python3 installation will be used.
 </details>
 
 
@@ -204,26 +235,29 @@ Background refreshes take up small amounts of system resources and may not alway
 
 ### `-vm`
 Enable detection of supported [virtual machines](https://github.com/ufrisk/MemProcFS/wiki/VM).
-
+<details>
 VM detection is resource intense and is only supported on 64-bit MemProcFS builds. Detected VMs are mounted either as physical memory or as a full MemProcFS file system under the ` /vm/` root directory. Detection of nested VMs (additional VMs inside the detected VM) will be disabled.
+</details>
 
 
 
 <hr>
 
 ### `-vm-basic`
-Enable detection of supported [virtual machines](https://github.com/ufrisk/MemProcFS/wiki/VM).
-
+Enable detection of supported [virtual machines](https://github.com/ufrisk/MemProcFS/wiki/VM) as physical memory only.
+<details>
 VM detection is resource intense and is only supported on 64-bit MemProcFS builds. Detected VMs are mounted as physical memory under the ` /vm/` root directory.
+</details>
 
 
 
 <hr>
 
 ### `-vm-nested`
-Enable detection of supported [virtual machines](https://github.com/ufrisk/MemProcFS/wiki/VM).
-
+Enable detection of supported [virtual machines](https://github.com/ufrisk/MemProcFS/wiki/VM) included nested virtual machines.
+<details>
 VM detection is resource intense and is only supported on 64-bit MemProcFS builds. Detected VMs are mounted either as physical memory or as a full MemProcFS file system under the ` /vm/` root directory. Detection of nested VMs (additional VMs inside the detected VM) will be enabled.
+</details>
 
 
 

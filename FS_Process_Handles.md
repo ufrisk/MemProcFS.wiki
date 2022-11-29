@@ -2,7 +2,9 @@
 
 The directory _handles_ exists as a sub-directory in each process directory.
 
-The _handles_ directory currently have one file - **handles.txt** which contains information about open process handles, such as files, mutexes, registry keys and more. The current, relatively limited, handle functionality will be expanded upon in the future.
+The _handles_ directory have one file - **handles.txt** which contains information about open process handles, such as files, mutexes, registry keys and more. The current, relatively limited, handle functionality will be expanded upon in the future.
+
+The _handles_ directory have one directory - **by-id** which contains additional handle information by handle id.
 
 ### File: handles.txt
 

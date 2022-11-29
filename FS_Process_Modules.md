@@ -58,9 +58,9 @@ The file _sections.txt_ contains information about the module PE sections. The m
 
 ### Example
 
-The example below shows the files in the _modules/Actioncenter.dll_ sub-directory of the _explorer.exe_ process. All files are related to the _Actioncenter.dll_ module which is loaded into the explorer.exe process.
+The example below shows the files in the _modules/ADVAPI.dll_ sub-directory of the _connector_ctrl_ process. All files are related to the _ADVAPI.dll_ module which is loaded into the connector_ctrl process.
 
-Shown in Notepad++ are the sections of the .DLL. While Ubuntu shows the entry, size, exported functions and the three first imported functions.
+Shown in Notepad are the sections of the .DLL. While Ubuntu shows the entry, size, exported functions and the three first imported functions.
 
 [[resources/proc_modules.png]]
 

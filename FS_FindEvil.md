@@ -67,7 +67,7 @@ Indicators of Evil are generally sorted by likelyhood and severeness. Some indic
 | `PEB_MASQ`            | PEB Masquerading                          |
 | --------------------- | ----------------------------------------- |
 | Description:          | PEB_MASQ will flag PEB Masquerading attempts. If PEB_MASQ is detected please investigate further in /sys/proc/proc-v.txt |
-| False&nbsp;Positives: | LOW                                  |
+| False&nbsp;Positives: | LOW                                       |
 | Side Effects:         | PE_NOLINK findings are suppressed.        |
 
 ---
@@ -77,6 +77,22 @@ Indicators of Evil are generally sorted by likelyhood and severeness. Some indic
 | Description:          | BAD_PEB_LDR will flag if no in-process modules are enumerated from the PEB/LDR_DATA structures. |
 | False&nbsp;Positives: | HIGH : Often trigger on corrupt PEB/LDR_DATA memory for non-malware reasons - such as paged out or otherwise unavailable memory; or drift during memory acquisition. |
 | Side Effects:         | PE_NOLINK findings are suppressed.        |
+
+---
+
+| `PROC_BAD_DTB`        | Invalid process DirectoryTableBase (DTB)  |
+| --------------------- | ----------------------------------------- |
+| Description:          | PROC_BAD_DTB will flag active processes with an invalid DirectoryTableBase (DTB) in the kernel _EPROCESS object. |
+| False&nbsp;Positives: | HIGH: May trigger on corrupt memory as well as malware activities. |
+| Side Effects:         | None.                                     |
+
+<details><summary>Additional Information:</summary>
+
+In the case of a maliciously modified DirectoryTableBase/DTB/CR3 it may be possible to recover it manually.
+
+This is done by looking at potential DTBs without any related process in the file `dtb.txt` in the [`/misc/procinfo/`](./FS_Misc_ProcInfo) module. If such entries are found they can be tested by writing them to the `dtb.txt` in the process root folder. This is likely to be some trial and error involved and is not something MemProcFS will do automatically.
+
+</details>
 
 ---
 

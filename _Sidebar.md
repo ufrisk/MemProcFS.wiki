@@ -25,6 +25,7 @@
   - [__bitlocker__](https://github.com/ufrisk/MemProcFS/wiki/FS_BitLocker)
   - [__findevil__](https://github.com/ufrisk/MemProcFS/wiki/FS_FindEvil)
   - [__phys2virt__](https://github.com/ufrisk/MemProcFS/wiki/FS_Phys2Virt)
+  - [__procinfo__](https://github.com/ufrisk/MemProcFS/wiki/FS_Misc_ProcInfo)
   - [__search__](https://github.com/ufrisk/MemProcFS/wiki/FS_Search)
   - [__web__](https://github.com/ufrisk/MemProcFS/wiki/FS_Web)
   - [__view__](https://github.com/ufrisk/MemProcFS/wiki/FS_View)

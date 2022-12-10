@@ -6,25 +6,26 @@ Each process directory contains both files and sub-directories related to the pr
 
 The files and their functions are listed in the table below:
 
-| File                | Description                                                                              |
-| ------------------- | ---------------------------------------------------------------------------------------- |
-| dtb.txt             | Directory table base in physical address space (memory model dependent).                 |
-| dtb-user.txt        | User-mode directory table base in physical address space.                                |
-| memory.vmem         | The virtual memory as a file.                                                            |
-| name.txt            | Name of the process - max 15 characters.                                                 |
-| name-long.txt       | Complete name of the process.                                                            |
-| pid.txt             | Process IDentifier (PID).                                                                |
-| ppid.txt            | Parent process identifier.                                                               |
-| state.txt           | EPROCESS state of the process (0 = active).                                              |
-| time-create.txt     | Process creation time.                                                                   |
-| time-exit.txt       | Process exit time (does not exist on active processes).                                  |
-| win-cmdline.txt     | Command line of the application                                                          |
-| win-environment.txt | Environment variables.                                                                   |
-| win-eprocess.txt    | Virtual address of the EPROCESS struct.                                                  |
-| win-path.txt        | Kernel path of the process executable.                                                   |
-| win-peb.txt         | Process Environment Block (PEB).                                                         |
-| win-peb32.txt       | 32-bit Process Environment Block (PEB) if existing.                                      |
-| win-title           | Window title of the application.                                                         |
+| File                | Description                                                                                  |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| dtb.txt             | Directory table base in physical address space. By default the kernel DTB will be used. <br/> File is **writable** should the user wish to override the DTB/CR3 (not recommended).         |
+| dtb-kernel.txt      | Kernel-mode directory table base in physical address space. (shown if different from dtb.txt)|
+| dtb-user.txt        | User-mode directory table base in physical address space.                                    |
+| memory.vmem         | The virtual memory as a file.                                                                |
+| name.txt            | Name of the process - max 15 characters.                                                     |
+| name-long.txt       | Complete name of the process.                                                                |
+| pid.txt             | Process IDentifier (PID).                                                                    |
+| ppid.txt            | Parent process identifier.                                                                   |
+| state.txt           | EPROCESS state of the process (0 = active).                                                  |
+| time-create.txt     | Process creation time.                                                                       |
+| time-exit.txt       | Process exit time (does not exist on active processes).                                      |
+| win-cmdline.txt     | Command line of the application                                                              |
+| win-environment.txt | Environment variables.                                                                       |
+| win-eprocess.txt    | Virtual address of the EPROCESS struct.                                                      |
+| win-path.txt        | Kernel path of the process executable.                                                       |
+| win-peb.txt         | Process Environment Block (PEB).                                                             |
+| win-peb32.txt       | 32-bit Process Environment Block (PEB) if existing.                                          |
+| win-title           | Window title of the application.                                                             |
 
 The memory map only contain user-mode accessible memory for normal processes. Kernel memory mapped into the processes are filtered out for normal processes. The most noteworthy exception is the Windows System process (PID 4) which displays kernel memory.
 
@@ -32,7 +33,7 @@ The virtual memory file `memory.vmem` is an 1:1 mapping between file and user-ac
 
 The win-eprocess.txt file shows the address of the EPROCESS structure in virtual memory. Since EPROCESS is a kernel structure it's not displayed by the Memory Process File System in the process memory map or memory.vmem file for the specific process - even though it may exist in it. To view the EPROCESS in the memory.vmem file please address the memory.vmem file of the System (4) process.
 
-All files in the process base directory are read-only with the exception of the _memory.vmem_ file. The _memory.vmem_ file is writable if a write-capable memory acquisition device is used.
+All files in the process base directory are read-only with the exception of the _dtb.txt_ and _memory.vmem_ files. The _memory.vmem_ file is writable if a write-capable memory acquisition device is used.
 
 ### Example
 

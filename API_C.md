@@ -318,6 +318,12 @@ BOOL VMMDLL_ProcessGetInformation(
     _In_ PSIZE_T pcbProcessInformation
 );
 
+BOOL VMMDLL_ProcessGetInformationAll(
+    _In_ VMM_HANDLE hVMM,
+    _Out_ PVMMDLL_PROCESS_INFORMATION *ppProcessInformationAll,
+    _Out_ PDWORD pcProcessInformation
+);
+
 LPSTR VMMDLL_ProcessGetInformationString(
     _In_ VMM_HANDLE hVMM,
     _In_ DWORD dwPID,

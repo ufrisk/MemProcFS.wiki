@@ -31,9 +31,11 @@ virtualmachine.type         # int: the virtual machine type as given by VMMDLL_V
 ```Python
 
 # Create a new Vmm sub-analysis handle to analyze this Windows virtual machine.
+# It's best to only call this function once per virtual machine and re-use the
+# created Python Vmm object since this is a very performance intense operation.
 # Please note that this is only possible on active Windows virtual machines.
 -- return
-vmm.memory.Vmm() # -> None
+virtualmachine.Vmm() # -> Vmm
 # example:
 #   virtualmachine.Vmm() # -> Vmm
 

@@ -20,17 +20,19 @@ The MemProcFS virtual machine parsing should at the moment be considered as expe
 
 #### Supported VMs:
 * Full Hyper-V virtual machines.
+* Hyper-V containers and Sandboxes.
 * WSL2 virtual machines.
+* Windows Hypervisor Platform VMs (VMWare/VirtualBox on Hyper-V).
 
 #### Unsupported VMs:
 * Virtual machines on host operating systems older than Windows 10 - i.e. Windows 8, Server2012R2.
 * The Windows Secure Kernel including Credential Guard.
-* Non-Hyper-V virtual machines (VMWare, VirtualBox).
-* Hyper-V containers and sandboxes.
+* Virtual machines on 32-bit operating systems.
+* Non-Hyper-V hypervisors such as native VMWare/VirtualBox.
 
 #### Command-line arguments to enable VM detection:
 
-Virtual machine detection is not enabled by default. It must be enabled with a command-line argument at startup.
+Virtual machine detection is not enabled by default. Virtual machine detection must be enabled with a command-line argument at startup.
 
 | Command-line          | Description |
 |-----------------------|-------------|

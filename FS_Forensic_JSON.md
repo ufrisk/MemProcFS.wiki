@@ -55,14 +55,6 @@ Certificates. `desc`: certificate issuer, `desc2`: store, thumbprint and issuer.
 
 
 
-<details><summary>type: codeview</summary>
-
-Debug&PDB information. `desc`: module, `desc2`: age, guid and pdb name/path.
-<img src="https://github.com/ufrisk/MemProcFS/wiki/resources/fc/json_codeview.png"/>
-</details>
-
-
-
 <details><summary>type: device</summary>
 
 Device information. `obj`: device object, `num`: device tree depth, `addr`: attached device object, `addr2`: driver object, `desc`: name, `desc2`: driver name and extra info (such as volume name).
@@ -122,6 +114,21 @@ Physical Memory Map. `size`: region byte size. `addr(2)`: region address (base-t
 
 Loaded Modules (DLLs, EXEs). `size`: module size in memory. `addr(2)`: module address range (base-top), `desc`: name.
 <img src="https://github.com/ufrisk/MemProcFS/wiki/resources/fc/json_module.png"/>
+</details>
+
+
+
+<details><summary>type: module-codeview</summary>
+
+Debug and PDB information. `desc`: module, `desc2`: age, guid and pdb name/path.
+<img src="https://github.com/ufrisk/MemProcFS/wiki/resources/fc/json_codeview.png"/>
+</details>
+
+
+
+<details><summary>type: module-versioninfo</summary>
+
+Module version information. `desc`: module, `desc2`: CompanyName, FileDescription, FileVersion, InternalName, LegalCopyright, OriginalFilename, ProductName, ProductVersion.
 </details>
 
 

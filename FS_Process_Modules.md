@@ -4,11 +4,12 @@ The directory _modules_ exists as a sub-directory in each process directory.
 
 The _modules_ directory contains one sub-directory for each loaded module (.DLLs and EXEs). It also contains the following files:
 
-| File                 | Description                                                                  |
-| -------------------- | ---------------------------------------------------------------------------- |
-| modules.txt          | Overview of loaded modules.                                                  |
-| modules-v.txt        | Verbose overview of loaded modules.                                          |
-| unloaded_modules.txt | Information about unloaded modules.                                          |
+| File                    | Description                                                                  |
+| ----------------------- | ---------------------------------------------------------------------------- |
+| modules.txt             | Overview of loaded modules.                                                  |
+| modules-v.txt           | Verbose overview of loaded modules.                                          |
+| modules-versioninfo.txt | Module version information.                                                  |
+| unloaded_modules.txt    | Information about unloaded modules.                                          |
 
 For _kernel_ "processes" such as the System process in Windows (PID 4) the directory will contain loaded drivers (.SYS-files and .DLLs)
 
@@ -33,14 +34,16 @@ Files in the individual module directories are read-only. pefile.dll and files i
 
 The file _export.txt_ contains information about exported functions. The meaning of the columns are as follows:
 ```
-#   ordinal fn_offset  function_address  function_name
-======================================================
-0000   1000     37410  00007ffd77347410  ---                                      
-0001   1001     2c880  00007ffd7733c880  I_ScGetCurrentGroupStateW                
-0002   1002     91868  00007ffd773a1868  A_SHAFinal                               
-0003   1003     91883  00007ffd773a1883  A_SHAInit                                
-0004   1004     9189f  00007ffd773a189f  A_SHAUpdate                              
-0005   1005     41890  00007ffd77351890  AbortSystemShutdownA                  
+   # Ordinal Offset        Address Name                       ForwardedFunction
+===============================================================================
+0000  1000   39290 00007ff8892e9290 ---
+0001  1001   2e380 00007ff8892de380 I_ScGetCurrentGroupStateW
+0002  1002       0 0000000000000000 A_SHAFinal                NTDLL.A_SHAFinal
+0003  1003       0 0000000000000000 A_SHAInit                 NTDLL.A_SHAInit
+0004  1004       0 0000000000000000 A_SHAUpdate               NTDLL.A_SHAUpdate
+0005  1005   43710 00007ff8892f3710 AbortSystemShutdownA
+0006  1006   437b0 00007ff8892f37b0 AbortSystemShutdownW
+...
 ```
 
 ### File: sections.txt

@@ -393,27 +393,31 @@ BOOL VMMDLL_Map_GetVadEx(
 BOOL VMMDLL_Map_GetModuleU(
     _In_ VMM_HANDLE hVMM,
     _In_ DWORD dwPID,
-    _Out_ PVMMDLL_MAP_MODULE *ppModuleMap
+    _Out_ PVMMDLL_MAP_MODULE *ppModuleMap,
+    _In_ DWORD flags
 );
 
 BOOL VMMDLL_Map_GetModuleW(
     _In_ VMM_HANDLE hVMM,
     _In_ DWORD dwPID,
-    _Out_ PVMMDLL_MAP_MODULE *ppModuleMap
+    _Out_ PVMMDLL_MAP_MODULE *ppModuleMap,
+    _In_ DWORD flags
 );
 
 BOOL VMMDLL_Map_GetModuleFromNameU(
     _In_ VMM_HANDLE hVMM,
     _In_ DWORD dwPID,
     _In_opt_ LPSTR  uszModuleName,
-    _Out_ PVMMDLL_MAP_MODULEENTRY *ppModuleMapEntry
+    _Out_ PVMMDLL_MAP_MODULEENTRY *ppModuleMapEntry,
+    _In_ DWORD flags
 );
 
 BOOL VMMDLL_Map_GetModuleFromNameW(
     _In_ VMM_HANDLE hVMM,
     _In_ DWORD dwPID,
     _In_opt_ LPWSTR wszModuleName,
-    _Out_ PVMMDLL_MAP_MODULEENTRY *ppModuleMapEntry
+    _Out_ PVMMDLL_MAP_MODULEENTRY *ppModuleMapEntry,
+    _In_ DWORD flags
 );
 
 BOOL VMMDLL_Map_GetUnloadedModuleU(
@@ -774,11 +778,12 @@ DWORD VMMDLL_VmMemWriteScatter(
     _In_ DWORD cpMEMsGPA
 );
 
-BOOL VMMDLL_VmMemVirt2Phys(
-    _In_ VMM_HANDLE hVMM,
+BOOL VMMDLL_VmMemTranslateGPA(
+    _In_ VMM_HANDLE H,
     _In_ VMMVM_HANDLE hVM,
     _In_ ULONG64 qwGPA,
-    _Out_ PULONG64 pqwPA
+    _Out_opt_ PULONG64 pPA,
+    _Out_opt_ PULONG64 pVA
 );
 
 ````

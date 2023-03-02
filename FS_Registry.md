@@ -37,6 +37,6 @@ The example below shows the **registry\\hive_files\\** directory and its content
 
 
 ### For Developers
-The _registry_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_winreg.c_ in the _vmm_ project.
+The _registry_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_winreg.c_ in the _vmm_ project.
 
 Also check the [C/C++ API](./API_C) and the [Python API](./API_Python) wiki sections for information about the registry API.

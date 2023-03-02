@@ -68,4 +68,4 @@ Shown in Notepad are the sections of the .DLL. While Ubuntu shows the entry, siz
 [[resources/proc_modules.png]]
 
 ### For Developers
-The _modules_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_proc_ldrmodules.c_ in the _vmm_ project.
+The _modules_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_proc_ldrmodules.c_ in the _vmm_ project.

@@ -24,4 +24,4 @@ Optionally, the memory map of a process may be searched for the located virtual 
 [[resources/root_phys2virt.png]]
 
 ### For Developers
-The _phys2virt_ sub-directories are implemented as a built-in native C-code plugin. The plugin source is located in the file _m_phys2virt.c_ in the _vmm_ project.
+The _phys2virt_ sub-directories are implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_phys2virt.c_ in the _vmm_ project.

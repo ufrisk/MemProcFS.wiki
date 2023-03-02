@@ -25,4 +25,4 @@ Note that the event logs in the example below may sometimes be opened as-is, wit
 [[resources/proc_files.png]]
 
 ### For Developers
-The _files_ sub-directory is implemented as two separate built-in native C-code plugins. The plugin source is located in the files _m_file_handles_vads.c_ and _m_file_modules.c_ in the _vmm_ project.
+The _files_ sub-directory is implemented as two separate built-in native C-code plugins. The plugin source is located in the files _modules/m_proc_file_handles_vads.c_ and _modules/m_proc_file_modules.c_ in the _vmm_ project.

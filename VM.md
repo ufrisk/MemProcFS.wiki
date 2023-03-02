@@ -52,4 +52,4 @@ The example shows browsing the sys folder and the computer name of the VM named 
 [[resources/root_vm.png]]
 
 ### For Developers
-The _vm_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_vm.c_ in the vmm project. Substantial VM functionality is part of the MemProcFS core.
+The _vm_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_vm.c_ in the vmm project. Substantial VM functionality is part of the MemProcFS core.

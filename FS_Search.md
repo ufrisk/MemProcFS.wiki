@@ -49,4 +49,4 @@ The example shows the search for pointer address references to the address `0xff
 
 
 ### For Developers
-The _search_ sub-directories are implemented as a built-in native C-code plugin. The plugin source is located in the file _m_search.c_ in the _vmm_ project.
+The _search_ sub-directories are implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_search.c_ in the _vmm_ project.

@@ -13,8 +13,6 @@ The files in the **sys/syscall** directory are listed in the table below:
 
 Files in the _sys/syscall_ directory are read-only.
 
-The directory exists only on Windows. Linux support is planned for the future.
-
 
 ### Files: syscall_nt.txt, syscall_nt_shadow.txt and syscall_win32k.txt:
 The files syscall_nt.txt, syscall_nt_shadow.txt and syscall_win32k.txt contains syscall information as described below:
@@ -40,5 +38,5 @@ The example shows the _sys/syscall_ directory with the files _syscall_nt.txt_ an
 
 
 ### For Developers
-The _sys/syscall_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys_syscall.c_ in the _vmm_ project.
+The _sys/syscall_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_sys_syscall.c_ in the _vmm_ project.
 

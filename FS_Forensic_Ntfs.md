@@ -40,4 +40,4 @@ The example shows browsing of the user desktop folder, as well as listings of th
 [[resources/root_forensic_ntfs.png]]
 
 ### For Developers
-The _forensic/ntfs_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_fc_ntfs.c_ in the vmm project.
+The _forensic/ntfs_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_fc_ntfs.c_ in the vmm project.

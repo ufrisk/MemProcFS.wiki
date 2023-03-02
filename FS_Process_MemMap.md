@@ -77,4 +77,4 @@ The example below shows the files _pte.txt_ and _vad.txt_. The file _pte.txt_ is
 [[resources/proc_memmap.png]]
 
 ### For Developers
-The _memmap_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_proc_memmap.c_ in the _vmm_ project.
+The _memmap_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_proc_memmap.c_ in the _vmm_ project.

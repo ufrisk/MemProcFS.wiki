@@ -81,4 +81,4 @@ The example below shows the files in the _heaps/0_ sub-directory of the _cmd.exe
 [[resources/proc_heap.png]]
 
 ### For Developers
-The _heaps_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_proc_heap.c_ in the _vmm_ project.
+The _heaps_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_proc_heap.c_ in the _vmm_ project.

@@ -48,4 +48,4 @@ The example shows the timeline directory containing timelines. The process timel
 [[resources/root_forensic_timeline.png]]
 
 ### For Developers
-The _forensic/timeline_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_fc_timeline.c_ in the vmm project. It's possible for plugins to generate a timeline of their own by implementing the _pfnTimeline_ callback function. An example of such a plugin is the networking plugin found in _m_sysinfo_net.c_ in the vmm project.
+The _forensic/timeline_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_fc_timeline.c_ in the vmm project. It's possible for plugins to generate a timeline of their own by implementing the _pfnTimeline_ callback function. An example of such a plugin is the networking plugin found in _m_sysinfo_net.c_ in the vmm project.

@@ -29,4 +29,4 @@ The first column of the map file shows which page table. Then the physical addre
 [[resources/proc_virt2phys.png]]
 
 ### For Developers
-The _virt2phys_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_virt2phys.c_ in the _vmm_ project. The plugin contains limited caching functionality that will allow it to store the contents of virt file even though the process list may be refreshed in a read/write scenario.
+The _virt2phys_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_virt2phys.c_ in the _vmm_ project. The plugin contains limited caching functionality that will allow it to store the contents of virt file even though the process list may be refreshed in a read/write scenario.

@@ -177,4 +177,4 @@ This is done by looking at potential DTBs without any related process in the fil
 
 
 ### For Developers
-The _findevil_ sub-directories are implemented as a built-in native C-code plugin. The plugin source is located in the file _m_findevil.c_ in the _vmm_ project.
+The _findevil_ sub-directories are implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_findevil.c_ in the _vmm_ project.

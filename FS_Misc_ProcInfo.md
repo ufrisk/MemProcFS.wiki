@@ -45,4 +45,4 @@ The example shows the _misc/procinfo_ directory with DTBs related to processes a
 [[resources/root_misc_procinfo.png]]
 
 ### For Developers
-The _misc/procinfo_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_misc_procinfo.c_ in the vmm project.
+The _misc/procinfo_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_misc_procinfo.c_ in the vmm project.

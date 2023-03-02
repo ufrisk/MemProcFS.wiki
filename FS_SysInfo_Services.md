@@ -56,4 +56,4 @@ The example shows the _sys/services_ directory with the summary information and 
 [[resources/root_sysinfo_services.png]]
 
 ### For Developers
-The _sys/svc_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys_svc.c_ in the vmm project.
+The _sys/svc_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_sys_svc.c_ in the vmm project.

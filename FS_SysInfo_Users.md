@@ -27,4 +27,4 @@ The example shows the _sys/users_ directory and the file users.txt
 [[resources/root_sysinfo_users.png]]
 
 ### For Developers
-The _sys/users_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys_user.c_ in the vmm project.
+The _sys/users_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_sys_user.c_ in the vmm project.

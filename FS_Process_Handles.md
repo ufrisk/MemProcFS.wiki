@@ -33,6 +33,6 @@ The example below shows open handles in the _handles/handles.txt_ for the _cmd.e
 [[resources/proc_handles.png]]
 
 ### For Developers
-The _handles_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_proc_handles.c_ in the _vmm_ project.
+The _handles_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_proc_handles.c_ in the _vmm_ project.
 
 The handle map, which is exported in vmm.dll, contains additional information such as number of pointers to the individual handles which is now shown in _handles.txt_.

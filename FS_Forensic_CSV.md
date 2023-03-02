@@ -39,4 +39,4 @@ The example shows looking at the _drivers.csv_ file in Timeline Explorer.
 
 
 ### For Developers
-The _forensic/csv_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_fc_csv.c_ in the vmm project.
+The _forensic/csv_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_fc_csv.c_ in the vmm project.

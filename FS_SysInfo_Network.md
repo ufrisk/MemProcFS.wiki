@@ -36,4 +36,4 @@ The example shows the _sys/net_ directory and the ordinary non-verbose networkin
 [[resources/root_sysinfo_net.png]]
 
 ### For Developers
-The _sys/net_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys_net.c_ in the vmm project.
+The _sys/net_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_sys_net.c_ in the vmm project.

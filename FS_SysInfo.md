@@ -27,4 +27,4 @@ The example shows the _sys_ directory, the computer name and operating system ve
 [[resources/root_sysinfo2.png]]
 
 ### For Developers
-The _sys_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys.c_ in the _vmm_ project.
+The _sys_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_sys.c_ in the _vmm_ project.

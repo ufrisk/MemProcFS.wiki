@@ -45,4 +45,4 @@ The example show the conf directory and its contents. The statistics file conten
 [[resources/root_status.png]]
 
 ### For Developers
-The _conf_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_conf.c_ in the _vmm_ project. In addition of being responsible for global status and configuration settings it's responsible for per-process status and configuration settings.
+The _conf_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_conf.c_ in the _vmm_ project. In addition of being responsible for global status and configuration settings it's responsible for per-process status and configuration settings.

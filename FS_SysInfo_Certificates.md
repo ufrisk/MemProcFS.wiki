@@ -22,4 +22,4 @@ The example shows the Local Machine certificate store inside the _sys/cert_ dire
 [[resources/root_sysinfo_certificates.png]]
 
 ### For Developers
-The _sys/certificates_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys_cert.c_ in the vmm project.
+The _sys/certificates_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_sys_cert.c_ in the vmm project.

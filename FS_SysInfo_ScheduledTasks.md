@@ -52,4 +52,4 @@ The example shows the _sys/tasks_ directory with the summary information and det
 [[resources/root_sysinfo_tasks.png]]
 
 ### For Developers
-The _sys/tasks_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys_task.c_ in the vmm project.
+The _sys/tasks_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_sys_task.c_ in the vmm project.

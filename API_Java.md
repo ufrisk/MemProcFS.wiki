@@ -1,6 +1,6 @@
 ## Java API
 
-Most functionality in the Memory Process File System is made available in a Java API for the use by developers. The Java API is a wrapper for the C/C++ API. Since the MemProcFS native library is 64-bit only the Java process must be running in 64-bit mode to be able to make use of the C# library.
+Most functionality in the Memory Process File System is made available in a Java API for the use by developers. The Java API is a wrapper for the C/C++ API. Since the MemProcFS native library is 64-bit only the Java process must be running in 64-bit mode to be able to make use of the native library.
 
 The Java API requires [Java Native Access (JNA)](https://github.com/java-native-access/jna) on the classpath.
 

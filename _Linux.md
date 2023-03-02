@@ -40,4 +40,3 @@ MemProcFS is also available on the [LeechCore library](https://github.com/ufrisk
 
 ## Limitations:
 * PCILeech PCIe FPGA performance is around 50% of Windows performance due to driver issues.
-* Microsoft symbol server debug symbols (pdbs) are not supported - limited support for cached symbols however exist retrieved from the info.db database.

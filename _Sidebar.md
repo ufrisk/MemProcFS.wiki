@@ -7,6 +7,7 @@
 - [__C/C++ API__](https://github.com/ufrisk/MemProcFS/wiki/API_C)
 - [__C# API__](https://github.com/ufrisk/MemProcFS/wiki/API_CSharp)
 - [__Java API__](https://github.com/ufrisk/MemProcFS/wiki/API_Java)
+- [__Rust API__](https://github.com/ufrisk/MemProcFS/wiki/API_Rust)
 - [__Python API__](https://github.com/ufrisk/MemProcFS/wiki/API_Python)
   - [__base__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Base)
   - [__process__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Process)
@@ -65,6 +66,7 @@
 ## **Development**
 - [__Building__](https://github.com/ufrisk/MemProcFS/wiki/Dev_Building)
 - [__C Plugins__](https://github.com/ufrisk/MemProcFS/wiki/Dev_C)
+- [__Rust Plugins__](https://github.com/ufrisk/MemProcFS/wiki/Dev_Rust)
 - [__Python Plugins__](https://github.com/ufrisk/MemProcFS/wiki/Dev_Python)
 
 ## **Other**

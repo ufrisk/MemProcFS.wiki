@@ -117,4 +117,4 @@ The example shows the loaded kernel driver list and its IRPs - which are both ma
 
 
 ### For Developers
-The _sys/drivers_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys_driver.c_ in the vmm project.
+The _sys/drivers_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_sys_driver.c_ in the vmm project.

@@ -44,4 +44,4 @@ The example shows the global kernel object hierarchy made available as a file sy
 
 
 ### For Developers
-The _sys/objects_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys_obj.c_ in the vmm project.
+The _sys/objects_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_sys_obj.c_ in the vmm project.

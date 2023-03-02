@@ -29,5 +29,5 @@ The example shows the _misc/web_ directory with the files _readme.txt_ and _web.
 
 
 ### For Developers
-The _misc/web_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_misc_web.c_ in the _vmm_ project.
+The _misc/web_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_misc_web.c_ in the _vmm_ project.
 

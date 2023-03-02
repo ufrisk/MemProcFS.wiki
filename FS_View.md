@@ -15,5 +15,5 @@ The directory _misc/view/bin_ and sub-directories exists as a mirror to the root
 
 
 ### For Developers
-The _misc/view_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_misc_view.c_ in the _vmm_ project.
+The _misc/view_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_misc_view.c_ in the _vmm_ project.
 

@@ -1,17 +1,45 @@
 ## Rust API
 
-Most functionality in the Memory Process File System is made available in a Java API for the use by developers. The Java API is a wrapper for the C/C++ API. Since the MemProcFS native library is 64-bit only the Java process must be running in 64-bit mode to be able to make use of the C# library.
+Most functionality in the Memory Process File System is made available in a easy-to-use convenient Rust API for the use by developers. The Rust API is a wrapper around the native C/C++ API with some extras.
 
-The Java API requires [Java Native Access (JNA)](https://github.com/java-native-access/jna) on the classpath.
+### Crate and API Documentation:
 
-The Java API is included in the form of `vmm.jar` in the pre-built version which should be included on the classpath.
+The MemProcFS Rust API is published as the **[memprocfs crate](https://crates.io/crates/memprocfs/) at crates.io** - which makes it very easy to include in your memory analysis projects!
 
-API documentation in the form of [JavaDoc is available](https://ufrisk.github.io/javadoc/index.html).
+Check out the **[API documentation](https://docs.rs/memprocfs/) at docs.rs**.
 
-### Example:
+### Example projects:
+Check out the
+[example project](https://github.com/ufrisk/MemProcFS/blob/master/vmmrust/memprocfs_example/src/main.rs) and the 
+[example MemProcFS plugin](https://github.com/ufrisk/MemProcFS/blob/master/vmmrust/m_example_plugin/src/lib.rs).
 
-An example file containing a lot of use cases are found in the file [`VmmExample.java`](https://github.com/ufrisk/MemProcFS/blob/master/vmmjava/VmmExample.java). The Java API is similar to the Python API.
 
-### Functionality:
+### Quick Examples:
 
-The Rust API functionality mirror the functionality of the C/C++ API at large. Please consult the [API documentation](https://docs.rs/memprocfs/) at docs.rs and the source code (including example projects) for information and guidance.
+```Rust
+// Initialize MemProcFS on Linux targeting a live Windows system
+// by reading memory using a PCILeech PCIe FPGA hardware device.
+// After initialization list all processes.
+let mut args = ["-printf", "-device", "fpga"].to_vec();
+let vmm = Vmm::new("/home/user/memprocfs/vmm.so", &args)?
+if let Ok(process_all) = vmm.process_list() {
+    for process in &*process_all {
+        println!("{} : {}", process.pid, process.info()?.name);
+    }
+}
+```
+
+```Rust
+// Initialize MemProcFS on Windows - analyzing a memory dump file.
+// Also trigger the forensic mode and scan for VMs.
+// List all processes in the virtual file system directory /name/.
+let mut args = ["-printf", "-forensic", "1", "-vm",
+                "-device", "C:\\dumps\\memory.dmp"].to_vec();
+let vmm = Vmm::new("C:\\MemProcFS\\vmm.dll", &args)?
+if let Ok(vfs_all) = vmm.vfs_list("/name/") {
+    println!("Number of files/directories: {}.", vfs_all.len());
+    for vfs in &*vfs_all {
+        println!("{vfs}");
+    }
+}
+```

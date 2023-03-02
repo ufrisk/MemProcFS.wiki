@@ -52,7 +52,7 @@ The example shows the general 'all' pool allocations as well as a select pool ta
 
 
 ### For Developers
-The _sys/pool_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys_pool.c_ in the vmm project.
+The _sys/pool_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_sys_pool.c_ in the vmm project.
 
 
 

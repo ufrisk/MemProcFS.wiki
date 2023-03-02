@@ -14,6 +14,7 @@ The files in the **root** directory are listed in the table below:
 | py                                                               | Python based plugins.                              |
 | [registry](https://github.com/ufrisk/MemProcFS/wiki/FS_Registry) | Registry information.                              |
 | [sys](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo)       | System information.                                |
+| [vm](https://github.com/ufrisk/MemProcFS/wiki/VM)                | Virtual Machine (VM) information.                  |
 
 #### Files:
 

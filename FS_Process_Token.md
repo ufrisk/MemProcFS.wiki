@@ -45,4 +45,4 @@ The example below shows the sid, username and process privileges of a process.
 [[resources/proc_token.png]]
 
 ### For Developers
-The _token_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_proc_token.c_ in the _vmm_ project.
+The _token_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_proc_token.c_ in the _vmm_ project.

@@ -34,4 +34,4 @@ The example shows the _sys/memory_ directory with the physical memory map and se
 [[resources/root_sysinfo_memory.png]]
 
 ### For Developers
-The _sys/memory_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _m_sys_mem.c_ in the vmm project.
+The _sys/memory_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_sys_mem.c_ in the vmm project.

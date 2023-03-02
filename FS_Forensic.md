@@ -37,4 +37,4 @@ The example shows the **forensic/** directory, with the file _forensic_enable.tx
 [[resources/root_forensic.png]]
 
 ### For Developers
-The _forensic_ directory is implemented as a built-in native C-code plugin. The plugin source is located in the vmm project in the file _m_fc.c_.
+The _forensic_ directory is implemented as a built-in native C-code plugin. The plugin source is located in the vmm project in the file _modules/m_fc.c_.

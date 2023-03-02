@@ -14,4 +14,4 @@ An example file containing a lot of use cases are found in the file [`VmmExample
 
 ### Functionality:
 
-The functionality mirror the functionality of the C/C++ API at large. Please consult the [API documentation](https://docs.rs/memprocfs/) at docs.rs and the source code (including example projects) for information and guidance.
+The Rust API functionality mirror the functionality of the C/C++ API at large. Please consult the [API documentation](https://docs.rs/memprocfs/) at docs.rs and the source code (including example projects) for information and guidance.

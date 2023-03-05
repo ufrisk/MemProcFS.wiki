@@ -12,6 +12,7 @@
   - [__base__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Base)
   - [__process__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Process)
   - [__registry__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Registry)
+  - [__Jupyter notebook__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Jupyter)
 
 ## **Root File System**
 - [__(root)__](https://github.com/ufrisk/MemProcFS/wiki/FS_Root)

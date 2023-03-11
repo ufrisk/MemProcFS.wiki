@@ -2,9 +2,7 @@
 
 **IMPORTANT NOTE! - FindEvil is work in progress. FindEvil will miss certain types of malware while quickly locating others. FindEvil only detects user-mode malware. FindEvil have false positives in its current implementation. FindEvil is only available on 64-bit Windows 11, 10 and 8.1.**
 
-The directory _findevil_ exists as a sub-directory to the file system root under _/misc/findevil_,  _/forensic/findevil_ and in each process directory.
-
-The find evil task will start when a per-process directory is viewed and asynchronously when the _/misc/findevil_ is viewed.
+The directory _findevil_ exists as a sub-directory to the file system root under _/forensic/findevil_. NB! forensic mode must be activated to run findevil detections.
 
 FindEvil locates signs of malware by analyzing select indicators of evil. FindEvil swiftly discovers certain code injection techniques commonly employed by malware while it is completely unaware of other not-yet implemented indicators.
 

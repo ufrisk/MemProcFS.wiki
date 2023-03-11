@@ -10,8 +10,7 @@ The files in the **findevil** directories are listed in the table below:
 | File                 | Description                                                                  |
 | -------------------- | ---------------------------------------------------------------------------- |
 | findevil.txt         | Result file with possible detections of evil.                                |
-| readme.txt           | Readme file.                                                                 |
-| progress_percent.txt | Progress indicator in percent % of findevil progress. Only in /misc/findevil |
+| readme.txt           | README file.                                                                 |
 
 Files in the _findevil_ directories are read-only.
 

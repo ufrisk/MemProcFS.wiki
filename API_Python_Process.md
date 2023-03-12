@@ -165,9 +165,10 @@ process.maps.thread() # -> list:dict
 # example:
 #   process.maps.thread() ->
 #   [{'tid': 8, 'pid': 4280, 'exitstatus': 0, 'state': 5, 'running': 0, 'priority': 8, 'basepriority': 8,
-#     'va-ethread': 18446644053931507840, 'va-teb': 12820480, 'va-start': 140715077586608, 'va-stackbase': 249823232,
-#     'va-stacklimit': 249765888, 'va-stackbase-kernel': 18446613807492460544, 'va-stacklimit-kernel': 18446613807492435968,
-#     'va-trapframe': 18446613807492459264, 'reg-rip': 140715044149892, 'reg-rsp': 249820904, 'time-create': 132162320870207758,
+#     'va-ethread': 18446644053931507840, 'va-teb': 12820480, 'va-start': 140715077586608, 'va-win32start': 140715077586608,
+#     'va-stackbase': 249823232, 'va-stacklimit': 249765888, 'va-stackbase-kernel': 18446613807492460544,
+#     'va-stacklimit-kernel': 18446613807492435968, 'va-trapframe': 18446613807492459264, 'reg-rip': 140715044149892,
+#     'reg-rsp': 249820904, 'time-create': 132162320870207758,
 #     'time-exit': 0, 'time-create-str': '2019-10-22 15:34:47 UTC', 'time-exit-str': '                    ***'},
 #    ...]
 

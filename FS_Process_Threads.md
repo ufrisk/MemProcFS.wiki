@@ -16,6 +16,7 @@ Each module directory contains a number of informational files and directories r
 | [tid]/__kstack__   | The kernel mode thread stack.                                                 |
 | [tid]/__stack__    | The user mode thread stack.                                                   |
 | [tid]/__teb__      | The thread environment block page.                                            |
+| [tid]/__impersonation__ | Impersonation [token](https://github.com/ufrisk/MemProcFS-dev/wiki/FS_Process_Token) (if existing). |
 
 Files _threads.txt_ and _info.txt_ are read only. Other files in the individual thread sub-directories are writable if a write-capable memory acquisition device is used.
 

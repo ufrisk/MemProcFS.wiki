@@ -1,10 +1,10 @@
-## The `search` root and per-process directories
+## The `search/bin` root and per-process directories
 
-The directory _search_ exists as a sub-directory to the file system root under _/misc/search_ and in each process directory.
+The directory _search/bin_ exists as a sub-directory to the file system root under _/misc/search/bin_ and in each process directory.
 
 The search functionality allows for flexible efficient searching in process virtual memory and/or physical memory.
 
-The files in the **search** directories are listed in the table below:
+The files in the **search/bin** directories are listed in the table below:
 | File                 | Description                                                                  |
 | -------------------- | ---------------------------------------------------------------------------- |
 | addr-min.txt         | Minimum address to search from.                                              |
@@ -18,7 +18,7 @@ The files in the **search** directories are listed in the table below:
 | status.txt           | Status of an ongoing or completed search.                                    |
 
 
-Files in the _search_ directories are read-write with the exception of _readme.txt_, _result.txt_ and _status.txt_.
+Files in the _search/bin_ directories are read-write with the exception of _readme.txt_, _result.txt_ and _status.txt_.
 
 
 
@@ -49,4 +49,4 @@ The example shows the search for pointer address references to the address `0xff
 
 
 ### For Developers
-The _search_ sub-directories are implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_search.c_ in the _vmm_ project.
+The _search/bin_ sub-directories are implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_search.c_ in the _vmm_ project.

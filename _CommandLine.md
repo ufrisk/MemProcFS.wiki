@@ -65,6 +65,15 @@ Logfile. Use in conjunction with `-loglevel`. Example: `-logfile c:\temp\memproc
 
 <hr>
 
+### `-forensic-yara-rules`
+Yara rules file. The rules file may contain compiled rules or source rules (including index rules referencing other rules).
+
+Example: `-forensic-yara-rules C:\rules\malware\MALW_TrickBot.yar`
+
+
+
+<hr>
+
 ### `-forensic`
 Enable forensic mode by command line (recommended way to run forensic mode). Example: `-forensic 2`
 

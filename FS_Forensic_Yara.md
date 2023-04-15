@@ -2,22 +2,24 @@
 
 The directory _forensic/yara_ exists as a sub-directory to the file system root.
 
-The directory is hidden by default. It will appear once forensic mode has been started and processing is completed.
+The directory is hidden by default. It will appear once forensic mode has been started and processing is completed if optional yara rules have been specified.
 
-The directory contains results of a forensic yara scan of process address spaces.
+The directory contains results of a forensic yara scan of process and kernel virtual address spaces.
 
-Please find a description of the files below:
+The forensic scan is conducted with rules specified in the start-up option `-forensic-yara-rules`. The rules may be either compiled rules or source rules (including index rules referencing other rules).
+
+The files in the **forensic/yara** directory are listed in the table below:
 
 | File                      | Description                                   |
 | ------------------------- | --------------------------------------------- |
-| XXXX.csv                  | Kernel drivers.                               |
-| XXXX.csv                  | Handles related to all processes.             |
+| match-count.txt           | The number of yara matches.                   |
+| result.txt                | Detailed yara match information.              |
 
 
 
 ### Example
 
-The example shows looking at XXXXXX.
+The example shows looking at forensic yara matches which indicates Trickbot in the svchost.exe process.
 
 [[resources/root_forensic_yara.png]]
 

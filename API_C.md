@@ -228,6 +228,15 @@ BOOL VMMDLL_MemSearch(
     _Out_ PQWORD *ppva,
     _Out_ PDWORD pcva
 );
+
+BOOL VMMDLL_YaraSearch(
+    _In_ VMM_HANDLE hVMM,
+    _In_ DWORD dwPID,
+    _In_ PVMMDLL_YARA_CONFIG pYaraConfig,
+    _In_ VMMYARA_SCAN_MEMORY_CALLBACK pfnScanMemoryCallback,
+    _Out_opt_ PQWORD *ppva,
+    _Out_opt_ PDWORD pcva
+);
 ```
 
 

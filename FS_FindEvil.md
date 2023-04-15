@@ -1,8 +1,8 @@
-## The `findevil` root, forensic and per-process directories
+## The `findevil` forensic directory
 
-**IMPORTANT NOTE! - FindEvil is work in progress. FindEvil will miss certain types of malware while quickly locating others. FindEvil only detects user-mode malware. FindEvil have false positives in its current implementation. FindEvil is only available on 64-bit Windows 11, 10 and 8.1.**
+**IMPORTANT NOTE! - FindEvil is work in progress. FindEvil will miss certain types of malware while quickly locating others. FindEvil only detects user-mode malware. FindEvil have false positives in its current implementation. FindEvil is primarily available on 64-bit Windows 10 and 11**
 
-The directory _findevil_ exists as a sub-directory to the file system root under _/forensic/findevil_. NB! forensic mode must be activated to run findevil detections.
+The directory _findevil_ exists as a sub-directory to the forensic directory at _/forensic/findevil_. To active findevil and scan for indicators of evil forensic mode must be activated.
 
 FindEvil locates signs of malware by analyzing select indicators of evil. FindEvil swiftly discovers certain code injection techniques commonly employed by malware while it is completely unaware of other not-yet implemented indicators.
 
@@ -12,7 +12,7 @@ The files in the **findevil** directories are listed in the table below:
 | findevil.txt         | Result file with possible detections of evil.                                |
 | readme.txt           | README file.                                                                 |
 
-Files in the _findevil_ directories are read-only.
+Files in the _findevil_ directory is read-only.
 
 ### Description of `findevil.txt`
 
@@ -26,25 +26,25 @@ Files in the _findevil_ directories are read-only.
 
 ...
 
-#       PID Process         Type        VirtualAddress OffSet:Bytes PhysicalAddr              PTE Flags      VADVirtAddr  VadPhysAddr           VadPTE VadFlagsType   VadName
+#       PID Process         Type        VirtualAddress    PhysicalAddr              PTE Flags      VADVirtAddr  VadPhysAddr           VadPTE VadFlagsType   VadName
 =============================================================================================================================================================================
-04ef   1192 svchost.exe     PE_PATCHED  00007ffd723f2000  000:fde   000000123000 0000000000123157 A rwx ffffbe8e75a83930 000070dee000 0a00000070dee121 A Image ---wxc \Windows\System32\msvcp_win.dll
-04f0   1192 svchost.exe     PE_PATCHED  00007ffd723fe000  000:f41   000054686000 0000000054686477 A rwx ffffbe8e75a83930 000003ce1000 0a00000003ce1121 A Image ---wxc \Windows\System32\msvcp_win.dll
-04f1   5392 MicrosoftEdgeC  PE_PATCHED  00007ffd6f69d000  000:f51   0000510af000 02000000510af005 A r-x ffffbe8e7a2341c0 00006f097000 8a0000006f097121 A Image ---wxc ndows\System32\CoreMessaging.dll
-04f2   5392 MicrosoftEdgeC  PE_PATCHED  00007ffd6f6a0000  000:f59   00005119c000 020000005119c005 A r-x ffffbe8e7a2341c0 00006f098000 8a0000006f098121 A Image ---wxc ndows\System32\CoreMessaging.dll                   
-04fa   2188 spoolsv.exe     PRIVATE_RWX 0000000001840000            0000131a8000 08000000131a8867 A rwx ffffbe8e77e690b0 000000000000 0000000000000000 -       p-rwx-
-04fb   2188 spoolsv.exe     PRIVATE_RWX 0000000001841000            000031629000 0800000031629867 A rwx ffffbe8e77e690b0 000000000000 0000000000000000 -       p-rwx-
-04fc   2188 spoolsv.exe     PRIVATE_RWX 0000000001842000            00005f9aa000 080000005f9aa867 A rwx ffffbe8e77e690b0 000000000000 0000000000000000 -       p-rwx-
-04fd   2188 spoolsv.exe     PRIVATE_RWX 0000000001843000            00001ffab000 080000001ffab867 A rwx ffffbe8e77e690b0 000000000000 0000000000000000 -       p-rwx-
-0508   4312 svchost.exe     PRIVATE_RX  00000139cfe07000            000000000000 0000000000000015 A r-x ffffbe8e79f0a4c0 000000000000 0000000000000000 -       p-rw--
-0509   1172 svchost.exe     NOIMAGE_RX  00007ff502202000            000000f00000 0000000000f00745 A r-x ffffbe8e7a1028a0 000000000000 0000000000000000 -       ------
+04ef   1192 svchost.exe     PE_PATCHED  00007ffd723f2000  000000123000 0000000000123157 A rwx ffffbe8e75a83930 000070dee000 0a00000070dee121 A Image ---wxc \Windows\System32\msvcp_win.dll
+04f0   1192 svchost.exe     PE_PATCHED  00007ffd723fe000  000054686000 0000000054686477 A rwx ffffbe8e75a83930 000003ce1000 0a00000003ce1121 A Image ---wxc \Windows\System32\msvcp_win.dll
+04f1   5392 MicrosoftEdgeC  PE_PATCHED  00007ffd6f69d000  0000510af000 02000000510af005 A r-x ffffbe8e7a2341c0 00006f097000 8a0000006f097121 A Image ---wxc ndows\System32\CoreMessaging.dll
+04f2   5392 MicrosoftEdgeC  PE_PATCHED  00007ffd6f6a0000  00005119c000 020000005119c005 A r-x ffffbe8e7a2341c0 00006f098000 8a0000006f098121 A Image ---wxc ndows\System32\CoreMessaging.dll                   
+04fa   2188 spoolsv.exe     PRIVATE_RWX 0000000001840000  0000131a8000 08000000131a8867 A rwx ffffbe8e77e690b0 000000000000 0000000000000000 -       p-rwx-
+04fb   2188 spoolsv.exe     PRIVATE_RWX 0000000001841000  000031629000 0800000031629867 A rwx ffffbe8e77e690b0 000000000000 0000000000000000 -       p-rwx-
+04fc   2188 spoolsv.exe     PRIVATE_RWX 0000000001842000  00005f9aa000 080000005f9aa867 A rwx ffffbe8e77e690b0 000000000000 0000000000000000 -       p-rwx-
+04fd   2188 spoolsv.exe     PRIVATE_RWX 0000000001843000  00001ffab000 080000001ffab867 A rwx ffffbe8e77e690b0 000000000000 0000000000000000 -       p-rwx-
+0508   4312 svchost.exe     PRIVATE_RX  00000139cfe07000  000000000000 0000000000000015 A r-x ffffbe8e79f0a4c0 000000000000 0000000000000000 -       p-rw--
+0509   1172 svchost.exe     NOIMAGE_RX  00007ff502202000  000000f00000 0000000000f00745 A r-x ffffbe8e7a1028a0 000000000000 0000000000000000 -       ------
 ```
 
 
 
 ### Example
 
-The example below shows the global _misc/findevil/findevil.txt_ and with indications of a cobalt strike infection in the svchost, powershell and rundll32 processes. Please note that it may take a few seconds to render the _findevil.txt_ listing asynchronously from first folder access.
+The example below shows the global _forensic/findevil/findevil.txt_ and with indications of a cobalt strike infection in the svchost, powershell and rundll32 processes. Please note that it may take a few seconds to render the _findevil.txt_ listing asynchronously from first folder access.
 
 [[resources/root_findevil.png]]
 
@@ -81,7 +81,6 @@ Indicators of Evil are generally sorted by likelyhood and severeness. Some indic
 | --------------------- | ----------------------------------------- |
 | Description:          | PROC_BAD_DTB will flag active processes with an invalid DirectoryTableBase (DTB) in the kernel _EPROCESS object. |
 | False&nbsp;Positives: | HIGH: May trigger on corrupt memory as well as malware activities. |
-| Side Effects:         | None.                                     |
 
 <details><summary>Additional Information:</summary>
 
@@ -97,7 +96,6 @@ This is done by looking at potential DTBs without any related process in the fil
 | --------------------- | ----------------------------------------- |
 | Description:          | PROC_NOLINK will flag if the process does not exist in the kernel _EPROCESS linked list. |
 | False&nbsp;Positives: | MEDIUM: May trigger on slightly corrupt memory as well as malware activities. |
-| Side Effects:         | None.                                     |
 
 ---
 
@@ -105,7 +103,6 @@ This is done by looking at potential DTBs without any related process in the fil
 | --------------------- | ----------------------------------------- |
 | Description:          | PROC_PARENT will flag if a well known process has a bad parent process. |
 | False&nbsp;Positives: | MEDIUM: May trigger if another process has the same name as a well known process. |
-| Side Effects:         | None.                                     |
 
 ---
 
@@ -113,7 +110,20 @@ This is done by looking at potential DTBs without any related process in the fil
 | --------------------- | ----------------------------------------- |
 | Description:          | PROC_USER may trigger if well known processes are executing as a strange user. Example cmd.exe as SYSTEM. |
 | False&nbsp;Positives: | MEDIUM: May trigger if another process has the same name as a well known process. |
-| Side Effects:         | None.                                     |
+
+---
+
+| `PROC_DEBUG`          | Processes with the SeDebugPrivilege       |
+| --------------------- | ----------------------------------------- |
+| Description:          | PROC_DEBUG flag non-SYSTEM processes with the SeDebugPrivilege. |
+| False&nbsp;Positives: | MEDIUM: Also triggers on legit applications with the SeDebugPrivilege. |
+
+---
+
+| `THREAD`              | Thread based detections.                  |
+| --------------------- | ----------------------------------------- |
+| Description:          | THREAD flag various thread related issues. Detections are listed below.<br>`NO_IMAGE`: Thread not started in image memory. <br>`PRIVATE_MEMORY`: Thread started in private memory. <br>`BAD_MODULE`: Thread started in module without legit entry point. <br>`LOAD_LIBRARY`: Thread starting point is kernel32.dll!LoadLibrary. <br>`SYSTEM_IMPERSONATION`: Thread impersonates SYSTEM. <br>`NO_RTLUSERTHREADSTART`: Thread startup is not RtlUserThreadStart. |
+| False&nbsp;Positives: | HIGH: Often flag legit SYSTEM_IMPERSONATION. Thread start at LOAD_LIBRARY is sometimes used by legit products. |
 
 ---
 
@@ -121,7 +131,6 @@ This is done by looking at potential DTBs without any related process in the fil
 | --------------------- | --------------------------- |
 | Description:          | PE_NOLINK locates malware in image virtual address descriptors which is not linked from the in-process PEB/Ldr lists. |
 | False&nbsp;Positives: | HIGH : Often trigger on corrupt memory for non-malware reasons - such as paged out or otherwise unavailable memory; or drift during memory acquisition. |
-| Side Effects:         | None.                       |
 
 ---
 
@@ -129,7 +138,6 @@ This is done by looking at potential DTBs without any related process in the fil
 | --------------------- | --------------------------- |
 | Description:          | PE_PATCHED locates malware in image virtual address descriptors which executable pages (in the page tables) differs from kernel prototype memory. |
 | False&nbsp;Positives: | HIGH : Commonly triggers on relocations predominantly in 32-bit processes. Number of pages reported is limited to 4 per VAD. |
-| Side Effects:         | None.                       |
 
 ---
 
@@ -137,7 +145,6 @@ This is done by looking at potential DTBs without any related process in the fil
 | --------------------- | ------------------------------------------- |
 | Description:          | DRIVER_PATH flag kernel drivers that are loaded from a non-standard path. DRIVER_PATH also flag if no corresponding module could be located. |
 | False&nbsp;Positives: | MEDIUM : Legit drivers aren't usually loaded from non-standard paths - but they exist. Missing modules may flag on corrupt memory. |
-| Side Effects:         | None.                       |
 
 ---
 
@@ -145,7 +152,6 @@ This is done by looking at potential DTBs without any related process in the fil
 | --------------------- | --------------------------- |
 | Description:          | PRIVATE_RWX locates malware with read/write/execute (RWX) pages in the page table which belongs to a private memory virtual address descriptor. |
 | False&nbsp;Positives: | MEDIUM : RWX memory should be relatively rare on most systems; but in some processes with Just-In-Time code (JIT) it may be common. Number of pages reported is limited to 4 per VAD. Detection is avoided on some processes.  |
-| Side Effects:         | None.                       |
 
 ---
 
@@ -153,7 +159,6 @@ This is done by looking at potential DTBs without any related process in the fil
 | --------------------- | --------------------------- |
 | Description:          | NOIMAGE_RWX locates malware with read/write/execute (RWX) pages in the page table which does not belong to image (module) virtual address descriptors. |
 | False&nbsp;Positives: | MEDIUM : RWX memory should be relatively rare on most systems; but in some processes with Just-In-Time code (JIT) it may be common. Number of pages reported is limited to 4 per VAD. Detection is avoided on some processes.  |
-| Side Effects:         | None.                       |
 
 <hr>
 
@@ -161,7 +166,6 @@ This is done by looking at potential DTBs without any related process in the fil
 | --------------------- | --------------------------- |
 | Description:          | PRIVATE_RX locates malware with read/execute (RX) pages in the page table which belongs to a private memory virtual address descriptor. |
 | False&nbsp;Positives: | MEDIUM : RX memory should be relatively rare on most systems; but in some processes with Just-In-Time code (JIT) it may be common. Number of pages reported is limited to 4 per VAD. Detection is avoided on some processes.  |
-| Side Effects:         | None.                       |
 
 ---
 
@@ -169,9 +173,8 @@ This is done by looking at potential DTBs without any related process in the fil
 | --------------------- | --------------------------- |
 | Description:          | NOIMAGE_RX locates malware with read/execute (RX) pages in the page table which does not belong to image (module) virtual address descriptors. |
 | False&nbsp;Positives: | MEDIUM : RX memory should be relatively rare on most systems; but in some processes with Just-In-Time code (JIT) it may be common. Number of pages reported is limited to 4 per VAD. Detection is avoided on some processes.  |
-| Side Effects:         | None.                       |
 
 
 
 ### For Developers
-The _findevil_ sub-directories are implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_findevil.c_ in the _vmm_ project.
+The _findevil_ sub-directories are implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_fc_findevil.c_ in the _vmm_ project. Scanning for issues are implemented in plugins _m_evil*_.

@@ -30,11 +30,11 @@ The file privileges.txt contains information about process privileges. The meani
 `d` Process privilege is **Enabled by Default**.<br>
 
 ```
-   #    PID Flags Privilege Name                           
+   # Flags Privilege Name                           
 --------------------------------                           
-0003   6516  -p-  SeAssignPrimaryTokenPrivilege
-0004   6516  --d  SeLockMemoryPrivilege
-0007   6516  epd  SeTcbPrivilege
+0003   -p-  SeAssignPrimaryTokenPrivilege
+0004   --d  SeLockMemoryPrivilege
+0007   epd  SeTcbPrivilege
 ...
 ```
 

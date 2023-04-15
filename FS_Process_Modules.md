@@ -15,18 +15,20 @@ For _kernel_ "processes" such as the System process in Windows (PID 4) the direc
 
 Each module directory contains a number of informational files and directories related to the loaded module. The files and directories and their contents are listed below:
 
-| File             | Description                                                                  |
-| ---------------- | ---------------------------------------------------------------------------- |
-| base.txt         | Base virtual address of the module                                           |
-| directories.txt  | Information about the 16 data directories in the PE/MZ header                |
-| entry.txt        | Entry point virtual address of the module                                    |
-| export.txt       | Functions exported by the module                                             |
-| import.txt       | Functions imported by the module and their corresponding modules             |
-| pefile.dll       | Best-effort reconstructed module, .exe/.dll/.sys, file from memory fragments |
-| sections.txt     | Sections of the module                                                       |
-| size.txt         | Size of the module                                                           |
-| **directoriesd** | **Directory containing a file for each of the 16 data directories**          |
-| **sectionsd**    | **Directory containing a file for each section**                             |
+| File             | Description                                                                   |
+| ---------------- | ----------------------------------------------------------------------------- |
+| base.txt         | Base virtual address of the module.                                           |
+| debuginfo.txt    | PDB debug information from the debug directory.                               |
+| directories.txt  | Information about the 16 data directories in the PE/MZ header.                |
+| entry.txt        | Entry point virtual address of the module.                                    |
+| export.txt       | Functions exported by the module.                                             |
+| import.txt       | Functions imported by the module and their corresponding modules.             |
+| pefile.dll       | Best-effort reconstructed module, .exe/.dll/.sys, file from memory fragments. |
+| sections.txt     | Sections of the module.                                                       |
+| size.txt         | Size of the module.                                                           |
+| versioninfo.txt  | Module version information.                                                   |
+| **directoriesd** | **Directory containing a file for each of the 16 data directories.**          |
+| **sectionsd**    | **Directory containing a file for each section.**                             |
 
 Files in the individual module directories are read-only. pefile.dll and files in the **directoriesd** and **sectionsd** sub-directories are writable if a write-capable memory acquisition device is used.
 

@@ -6,11 +6,13 @@ The directory is hidden by default. It will appear once forensic mode has been s
 
 The directory contains a comma separated (csv) files that may be used to import into Excel or Timeline Explorer. Timestamps are in UTC.
 
-Please find a description of the files below:
+The CSV files are described in the table below:
 
 | File                      | Description                                   |
 | ------------------------- | --------------------------------------------- |
+| devices.csv               | Device drivers.                               |
 | drivers.csv               | Kernel drivers.                               |
+| findevil.csv              | Indicators of evil.                           |
 | handles.csv               | Handles related to all processes.             |
 | modules.csv               | Loaded modules information.                   |
 | process.csv               | Process information.                          |
@@ -27,6 +29,8 @@ Please find a description of the files below:
 | timeline_thread.csv       | Threading timeline.                           |
 | timeline_web.csv          | Web timeline.                                 |
 | unloaded_modules.csv      | Unloaded modules information.                 |
+| virtualmachines.csv       | Virtual machines detected. (requires `-vm` startup option). |
+| yara.csv                  | Summary forensic yara scan results.           |
 
 
 
@@ -39,4 +43,4 @@ The example shows looking at the _drivers.csv_ file in Timeline Explorer.
 
 
 ### For Developers
-The _forensic/csv_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_fc_csv.c_ in the vmm project.
+The _forensic/csv_ sub-directory is implemented as a built-in native C-code plugin. The plugin source is located in the file _modules/m_fc_csv.c_ in the vmm project. Populating of the CSVs take place in the forensic sub-system and are spread out amongst different modules.

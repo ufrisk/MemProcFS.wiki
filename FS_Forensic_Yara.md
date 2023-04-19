@@ -6,7 +6,7 @@ The directory is hidden by default. It will appear once forensic mode has been s
 
 The directory contains results of a forensic yara scan of process and kernel virtual address spaces.
 
-The forensic scan is conducted with rules specified in the start-up option `-forensic-yara-rules`. The rules may be either compiled rules or source rules (including index rules referencing other rules).
+The forensic scan is conducted with rules specified in the start-up option `-forensic-yara-rules`. The rules may be either compiled rules or source rules (including index rules referencing other rules). Example: `memprocfs.exe -device c:\dumps\win10.raw -forensic-yara-rules c:\yara\rules\windows_malware_index.yar`
 
 The files in the **forensic/yara** directory are listed in the table below:
 

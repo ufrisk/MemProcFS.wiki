@@ -15,8 +15,6 @@ Minidump files are only generated if certain prerequisites are met:
  1) The process must be an active user-mode process. Special "kernel" processes such as System, Registry and MemCompression won't have minidump files generated.
  2) If debug symbols from the Microsoft symbol server is missing certain functionality will be missing (Threads). The minidump will however still be generated.
 
-The minidump.dmp file for the _lsass.exe_ process is compatible with _Mimikatz_.
-
 The minidump.dmp file is read-only.
 
 ### Example

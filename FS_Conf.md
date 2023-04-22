@@ -16,17 +16,17 @@ The file contains global MemProcFS status and configuration settings not related
 | config_printf_vvv.txt                  | read/write | Enable verbosity level 3.                                         |
 | config_process_<br>_show_terminated.txt| read/write | Show terminated processes.                                        |
 | config_refresh_enable.txt              | read       | Is automatic background refresh enabled?                          |
-| config_refresh_force_all               | write      | Write 1 to initiate a full refresh.                               |
-| config_refresh_force_mem               | write      | Write 1 to clear memory cache.                                    |
-| config_refresh_force_tlb               | write      | Write 1 to clear page table cache.                                |
-| config_refresh_force_fast              | write      | Write 1 to initiate a fast refresh (incl. partial process update).|
-| config_refresh_force_medium            | write      | Write 1 to initiate a medium refresh (incl. full process update). |
-| config_refresh_force_slow              | write      | Write 1 to initiate a slow refresh.                               |
-| config_refresh_period_mem              | read/write | Discard 33% of cached memory each _tick_period_ ms.               |
-| config_refresh_period_tlb              | read/write | Discard 33% of cached page tables each _tick_period_ ms.          |
-| config_refresh_period_fast             | read/write | Fast refresh (incl. partial process update) each _tick_period_ ms.|
-| config_refresh_period_medium           | read/write | Medium refresh (incl. full process update) each _tick_period_ ms. |
-| config_refresh_period_slow             | read/write | Slow refresh each _tick_period_ ms.                               |
+| config_refresh_force_all.txt           | write      | Write 1 to initiate a full refresh.                               |
+| config_refresh_force_mem.txt           | write      | Write 1 to clear memory cache.                                    |
+| config_refresh_force_tlb.txt           | write      | Write 1 to clear page table cache.                                |
+| config_refresh_force_fast.txt          | write      | Write 1 to initiate a fast refresh (incl. partial process update).|
+| config_refresh_force_medium.txt        | write      | Write 1 to initiate a medium refresh (incl. full process update). |
+| config_refresh_force_slow.txt          | write      | Write 1 to initiate a slow refresh.                               |
+| config_refresh_period_mem.txt          | read/write | Discard 33% of cached memory each _tick_period_ ms.               |
+| config_refresh_period_tlb.txt          | read/write | Discard 33% of cached page tables each _tick_period_ ms.          |
+| config_refresh_period_fast.txt         | read/write | Fast refresh (incl. partial process update) each _tick_period_ ms.|
+| config_refresh_period_medium.txt       | read/write | Medium refresh (incl. full process update) each _tick_period_ ms. |
+| config_refresh_period_slow.txt         | read/write | Slow refresh each _tick_period_ ms.                               |
 | config_refresh_tick_period_ms.txt      | read/write | Refresh tick period in milliseconds (ms).                         |
 | config_statistics_fncall.txt           | read       | Internal function call statistics.                                |
 | config_symbol_enable.txt               | read/write | Enable statistic logging of function calls.                       |

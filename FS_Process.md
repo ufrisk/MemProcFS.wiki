@@ -19,7 +19,8 @@ The files and their functions are listed in the table below:
 | state.txt           | EPROCESS state of the process (0 = active).                                                  |
 | time-create.txt     | Process creation time.                                                                       |
 | time-exit.txt       | Process exit time (does not exist on active processes).                                      |
-| win-cmdline.txt     | Command line of the application                                                              |
+| win-cmdline.txt     | Command line.                                                                                |
+| win-curdir.txt      | Current directory.                                                                           |
 | win-environment.txt | Environment variables.                                                                       |
 | win-eprocess.txt    | Virtual address of the EPROCESS struct.                                                      |
 | win-path.txt        | Kernel path of the process executable.                                                       |

@@ -12,6 +12,7 @@ The CSV files are described in the table below:
 | ------------------------- | --------------------------------------------- |
 | devices.csv               | Device drivers.                               |
 | drivers.csv               | Kernel drivers.                               |
+| files.csv                 | Recoverable files.                            |
 | findevil.csv              | Indicators of evil.                           |
 | handles.csv               | Handles related to all processes.             |
 | modules.csv               | Loaded modules information.                   |

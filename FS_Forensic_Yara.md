@@ -14,6 +14,7 @@ The files in the **forensic/yara** directory are listed in the table below:
 | ------------------------- | --------------------------------------------- |
 | match-count.txt           | The number of yara matches.                   |
 | result.txt                | Detailed yara match information.              |
+| rules.txt                 | The user-defined rules used in the scan.      |
 
 
 

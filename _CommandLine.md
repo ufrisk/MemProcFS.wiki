@@ -65,15 +65,6 @@ Logfile. Use in conjunction with `-loglevel`. Example: `-logfile c:\temp\memproc
 
 <hr>
 
-### `-forensic-yara-rules`
-Yara rules file. The rules file may contain compiled rules or source rules (including index rules referencing other rules).
-
-Example: `-forensic-yara-rules C:\rules\malware\MALW_TrickBot.yar`
-
-
-
-<hr>
-
 ### `-forensic`
 Enable forensic mode by command line (recommended way to run forensic mode). Example: `-forensic 2`
 
@@ -93,6 +84,24 @@ When forensic mode is enabled command line and the analysis takes place on a fil
 #### forensic mode virtual machine support:
 Forensic mode will also enable the detection of virtual machines akin to the `-vm` option. To enable forensic modes inside any detected Windows virtual machines please use the option `-vm-nested`
 </details>
+
+
+<hr>
+
+### `-forensic-process-skip`
+List of comma-separated short process names (max 15 chars/process) to skip in forensic yara and findevil scans in addition to default skip list. Allows skipping problematic processes such as anti-virus processes that may contain signatures resulting in false positives.
+
+Example: `-forensic-process-skip "AvastSvc.exe,navapsvc.exe"`
+
+
+
+<hr>
+
+### `-forensic-yara-rules`
+Yara rules file. The rules file may contain compiled rules or source rules (including index rules referencing other rules).
+
+Example: `-forensic-yara-rules C:\rules\malware\MALW_TrickBot.yar`
+
 
 
 <hr>
@@ -161,6 +170,20 @@ The `-pythonpath` command line option is not supported on Linux. The default Pyt
 
 <hr>
 
+### `-debug-pte-quality-threshold`
+Debug option. Set PTE quality threshold. May increase results on the expense of quality. Default = 32.
+<details>
+MemProcFS employs a quality check on page table entries (used in virtual to physical memory translation) in 64-bit mode. The quality check will try to filter away bad page tables to increase quality by default. In some cases it may filter too much. By default it will allow 32 bad entries before marking the page table as bad.
+
+#### Example:
+Completely disable PTE quality checks:<br>
+`-debug-pte-quality-threshold 512`
+</details>
+
+
+
+<hr>
+
 ### `-disable-python`
 Disable all Python functionality.
 <details>
@@ -208,9 +231,40 @@ Debug symbols downloaded from Microsoft are not yet supported on Linux.
 <hr>
 
 ### `-disable-infodb`
-Disable usage and symbol lookup of cached symbols from the locally stored info.db.
+Disable usage and symbol lookup of cached symbols from the locally stored info.db. This also disables built-in Yara rules and some other functionality relying on `info.db`.
 <details>
-Disable any lookups from the info.db file. This will have the same effect as deleting the info.db file for the MemProcFS instance. Symbol lookups via the Microsoft symbol subsystem may still work (disable with `-disable-symbols`).
+Disable any lookups from the `info.db` file. This will have the same effect as deleting the `info.db` file for the MemProcFS instance.
+
+Symbol lookups via the Microsoft symbol subsystem may still work (disable with `-disable-symbols`).
+
+Built-in Yara rules will also stop working.
+
+</details>
+
+
+
+<hr>
+
+### `-disable-yara`
+Disable the Yara scanning sub-system and all Yara related functionality.
+
+
+
+<hr>
+
+### `-disable-yara-builtin`
+Disable built-in Yara rules - but allow user-initiated Yara scans to remain intact.
+
+
+
+<hr>
+
+### `-license-accept-elastic-license-2.0`
+Accept the [Elastic License 2.0 License agreement](https://www.elastic.co/licensing/elastic-license) required for built-in Yara rules used by forensic FindEvil functionality. Acceptance is cached and only has to be given for the first forensic run.
+<details>
+Forensics mode make use of Yara rules from [Elastic Security](https://www.elastic.co/) for additional FindEvil functionality. The rules require acceptance of the [Elastic License 2.0 License agreement](https://www.elastic.co/licensing/elastic-license) for usage. The license agreement only needs to be accepted once. Not accepting the license agreement will disable Yara scanning with rules from Elastic Security.
+
+The Elastic License 2.0 applies to some built-in FindEvil yara rules. The Elastic License 2.0 does not apply to MemProcFS itself.
 
 </details>
 

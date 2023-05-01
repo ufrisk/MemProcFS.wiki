@@ -19,6 +19,7 @@
 - [__conf__](https://github.com/ufrisk/MemProcFS/wiki/FS_Conf)
 - [__forensic__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic)
   - [__csv__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_CSV)
+  - [__files__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Files)
   - [__findevil__](https://github.com/ufrisk/MemProcFS/wiki/FS_FindEvil)
   - [__json__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_JSON)
   - [__ntfs__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Ntfs)

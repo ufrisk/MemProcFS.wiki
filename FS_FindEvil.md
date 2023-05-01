@@ -6,11 +6,14 @@ The directory _findevil_ exists as a sub-directory to the forensic directory at 
 
 FindEvil locates signs of malware by analyzing select indicators of evil. FindEvil swiftly discovers certain code injection techniques commonly employed by malware while it is completely unaware of other not-yet implemented indicators.
 
+FindEvil makes use of built-in [Yara rules from Elastic](https://github.com/elastic/protections-artifacts) for select functionality. To enable the rules the Elastic License 2.0 must be accepted first with start-up option: [`-license-accept-elastic-license-2.0`](https://github.com/ufrisk/MemProcFS-dev/wiki/_CommandLine#-license-accept-elastic-license-2.0).
+
 The files in the **findevil** directories are listed in the table below:
 | File                 | Description                                                                  |
 | -------------------- | ---------------------------------------------------------------------------- |
 | findevil.txt         | Result file with possible detections of evil.                                |
 | readme.txt           | README file.                                                                 |
+| yara.txt             | Detailed information about YR_* detections. ´                                |
 
 Files in the _findevil_ directory is read-only.
 
@@ -52,6 +55,31 @@ The example below shows the global _forensic/findevil/findevil.txt_ and with ind
 
 ### Indicators of Evil
 Indicators of Evil are generally sorted by likelyhood and severeness. Some indicators are only reported a certain number of times before being suppressed.
+
+| `YR_*`                | Yara based detections                     |
+| --------------------- | ----------------------------------------- |
+| Description:          | YR_* are potential evils flagged by Yara scanning. See additional information for each scanning type. |
+| False&nbsp;Positives: | MEDIUM: Yara rules are usually high-quality, but false positives exists. |
+| Other:                | Yara rules are mostly based on [Elastic Security rules](https://github.com/elastic/protections-artifacts/tree/main/yara/rules). Rules are disabled unless license is accepted.<br/>To enable, the [Elastic License 2.0 License agreement](https://www.elastic.co/licensing/elastic-license) must be accepted with command line option: `-license-accept-elastic-license-2.0` |
+
+<details><summary>Additional Information:</summary>
+
+| Type                  | Description                               |
+| --------------------- | ----------------------------------------- |
+| `YR_TROJAN`           |                                           |
+| `YR_VULNDRIVER`       | Known vulnerable driver. Often used for evil, but not malicious in itself. |
+| `YR_HACKTOOL`         | Often used for offensive purposes, may be used in security audits as well. |
+| `YR_EXPLOIT`          |                                           |
+| `YR_SHELLCODE`        |                                           |
+| `YR_ROOTKIT`          |                                           |
+| `YR_RANSOMWARE`       |                                           |
+| `YR_WIPER`            |                                           |
+| `YR_BACKDOOR`         | Often legit remote management software, but often used for evil. |
+| `YR_GENERIC`          | Other classes of Yara rules.             |
+
+</details>
+
+---
 
 | `PE_INJECT`           | Injected Modules            |
 | --------------------- | --------------------------- |

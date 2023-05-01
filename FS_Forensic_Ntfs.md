@@ -4,9 +4,9 @@ The directory _forensic/ntfs_ exists as a sub-directory to the file system root.
 
 The directory is hidden by default. It will appear once forensic mode has been started and processing is completed.
 
-The directory contains a best-efford reconstructed file system reconstructed from NTFS MFT entries located in physical memory. If the files are small enough contents may reside within the NTFS MFT and may be recoverable by opening the file.
+The directory contains a best-effort reconstructed file system reconstructed from NTFS MFT entries located in physical memory. If the files are small enough contents may reside within the NTFS MFT and may be recoverable by opening the file.
 
-The file _ntfs_files.txt_ contains a complete record of the recovered NTFS MFT enties and their path. It's also possible to view the recovered files by clicking around in the sub-folders. Please note that the reconstruction is a best-efford reconstruction and may contain errors as well as missing files and folders.
+The file _ntfs_files.txt_ contains a complete record of the recovered NTFS MFT entities and their path. It's also possible to view the recovered files by clicking around in the sub-folders. Please note that the reconstruction is a best-effort reconstruction and may contain errors as well as missing files and folders.
 
 Each folder contains a special meta-data folder named _$_INFO_. The _$_INFO_ folder contains a directory populated with metadata information about the NTFS MFT record. The metadata files are:
 

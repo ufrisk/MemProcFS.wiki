@@ -388,40 +388,45 @@ WINREG_QWORD
 
 # CONFIG GET/SET OPTION VALUES BELOW:
 # used together with vmm.get_config() / vmm.set_config()
-OPT_CORE_PRINTF_ENABLE           # RW
-OPT_CORE_VERBOSE                 # RW
-OPT_CORE_VERBOSE_EXTRA           # RW
-OPT_CORE_VERBOSE_EXTRA_TLP       # RW
-OPT_CORE_MAX_NATIVE_ADDRESS      # R
+OPT_CORE_PRINTF_ENABLE              # RW
+OPT_CORE_VERBOSE                    # RW
+OPT_CORE_VERBOSE_EXTRA              # RW
+OPT_CORE_VERBOSE_EXTRA_TLP          # RW
+OPT_CORE_MAX_NATIVE_ADDRESS         # R
+OPT_CORE_LEECHCORE_HANDLE           # R - underlying leechcore handle (do not close).
 
-OPT_CORE_SYSTEM                  # R
-OPT_CORE_MEMORYMODEL             # R
-OPT_CONFIG_IS_REFRESH_ENABLED    # R - 1/0
-OPT_CONFIG_TICK_PERIOD           # RW - base tick period in ms
-OPT_CONFIG_READCACHE_TICKS       # RW - memory cache validity period (in ticks)
-OPT_CONFIG_TLBCACHE_TICKS        # RW - page table (tlb) cache validity period (in ticks)
-OPT_CONFIG_PROCCACHE_TICKS_PARTIAL # RW - process refresh (partial) period (in ticks)
-OPT_CONFIG_PROCCACHE_TICKS_TOTAL # RW - process refresh (full) period (in ticks)
-OPT_CONFIG_VMM_VERSION_MAJOR     # R
-OPT_CONFIG_VMM_VERSION_MINOR     # R
-OPT_CONFIG_VMM_VERSION_REVISION  # R
-OPT_CONFIG_STATISTICS_FUNCTIONCALL # RW - enable function call statistics (.status/statistics_fncall file)
-OPT_CONFIG_IS_PAGING_ENABLED     # RW - 1/0
+OPT_CORE_SYSTEM                     # R
+OPT_CORE_MEMORYMODEL                # R
 
-OPT_WIN_VERSION_MAJOR            # R
-OPT_WIN_VERSION_MINOR            # R
-OPT_WIN_VERSION_BUILD            # R
+OPT_CONFIG_IS_REFRESH_ENABLED       # R - 1/0
+OPT_CONFIG_TICK_PERIOD              # RW - base tick period in ms
+OPT_CONFIG_READCACHE_TICKS          # RW - memory cache validity period (in ticks)
+OPT_CONFIG_TLBCACHE_TICKS           # RW - page table (tlb) cache validity period (in ticks)
+OPT_CONFIG_PROCCACHE_TICKS_PARTIAL  # RW - process refresh (partial) period (in ticks)
+OPT_CONFIG_PROCCACHE_TICKS_TOTAL    # RW - process refresh (full) period (in ticks)
+OPT_CONFIG_VMM_VERSION_MAJOR        # R
+OPT_CONFIG_VMM_VERSION_MINOR        # R
+OPT_CONFIG_VMM_VERSION_REVISION     # R
+OPT_CONFIG_STATISTICS_FUNCTIONCALL  # RW - enable function call statistics (.status/statistics_fncall file)
+OPT_CONFIG_IS_PAGING_ENABLED        # RW - 1/0
+OPT_CONFIG_DEBUG                    # W
+OPT_CONFIG_YARA_RULES               # R
 
-OPT_REFRESH_ALL                  # W - refresh all caches
-OPT_REFRESH_FREQ_FAST            # W - refresh fast frequency (including partial process listings)
-OPT_REFRESH_FREQ_MEDIUM          # W - refresh medium frequency (including full process listings)
-OPT_REFRESH_FREQ_SLOW            # W - refresh slow frequency (including registry)
-OPT_REFRESH_READ                 # W - refresh physical read cache
-OPT_REFRESH_TLB                  # W - refresh page table (TLB) cache
-OPT_REFRESH_PAGING               # W - refresh virtual memory 'paging' cache
-OPT_REFRESH_USER                 # W
-OPT_REFRESH_PHYSMEMMAP           # W
-OPT_REFRESH_PFN                  # W
-OPT_REFRESH_OBJ                  # W
-OPT_REFRESH_NET                  # W
+OPT_WIN_VERSION_MAJOR               # R
+OPT_WIN_VERSION_MINOR               # R
+OPT_WIN_VERSION_BUILD               # R
+OPT_WIN_SYSTEM_UNIQUE_ID            # R
+
+OPT_FORENSIC_MODE                   # RW - enable/retrieve forensic mode type [0-4].
+
+OPT_REFRESH_ALL                     # W - refresh all caches
+OPT_REFRESH_FREQ_MEM                # W - refresh memory cache (excl. TLB) [fully]
+OPT_REFRESH_FREQ_MEM_PARTIAL        # W - refresh memory cache (excl. TLB) [partial 33%/call]
+OPT_REFRESH_FREQ_TLB                # W - refresh page table (TLB) cache [fully]
+OPT_REFRESH_FREQ_TLB_PARTIAL        # W - refresh page table (TLB) cache [partial 33%/call]
+OPT_REFRESH_FREQ_FAST               # W - refresh fast frequency - incl. partial process refresh
+OPT_REFRESH_FREQ_MEDIUM             # W - refresh medium frequency - incl. full process refresh
+OPT_REFRESH_FREQ_SLOW               # W - refresh slow frequency.
+
+OPT_PROCESS_DTB                     # W - force set process directory table base. [LO-DWORD: Process PID]
 ```

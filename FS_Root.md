@@ -21,8 +21,8 @@ The files in the **root** directory are listed in the table below:
 The files in the **root** directory are listed in the table below:
 | File              | Description                                                             |
 | ----------------- | ----------------------------------------------------------------------- |
-| memory.pmem       | The raw physical memory being analyzed.                                 |
-| time-boot.txt     | The physical memory being analyzed slightly adjusted to conform with the Microsoft crash dump format and WinDbg. |
+| memory.dmp        | The physical memory slightly adjusted to conform with the Microsoft crash dump format and WinDbg. |
+| memory.pmem       | The raw physical memory.                                                |
 
 The files are writable if a write-capable memory acquisition device is used.
 

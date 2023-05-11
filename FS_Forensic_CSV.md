@@ -16,6 +16,7 @@ The CSV files are described in the table below:
 | findevil.csv              | Indicators of evil.                           |
 | handles.csv               | Handles related to all processes.             |
 | modules.csv               | Loaded modules information.                   |
+| net.csv                   | Network connection information.               |
 | process.csv               | Process information.                          |
 | services.csv              | Services (user mode and kernel drivers).      |
 | tasks.csv                 | Scheduled Tasks.                              |

@@ -1,0 +1,20 @@
+# MemProcFS Remoting
+
+MemProcFS Remoting allows for extremely efficient remote memory analysis and forensics over the network!
+
+Open source memory forensics at scale in corporate active-directory settings are now a real possibility!
+
+MemProcFS Remoting can be run in two different modes:
+1. **Remote File System Mode** in which all memory analysis takes place on the remote target with a memory bandwith of GigaBytes/Second and only file system accesses are sent over the network. This is the recommended way to run MemProcFS Remoting.
+2. **Local File System Mode** in which memory is pulled from the remote system over the network to the local system which performs all analysis. This is more network intense than the Remote File System Mode. This mode is limited by the network capacity.
+
+MemProcFS Remoting is dependent on the [LeechAgent service](https://github.com/ufrisk/LeechCore-dev/wiki/LeechAgent) being installed on the remote computer. If both the local and remote computer are part of the same Active Directory Domain and some minimal firewall openings (SMB - `tcp/445`) is open it's possible to remotely install the LeechAgent as a service on the remote computer. Once the LeechAgent service is installed it's possible to use it for MemProcFS remoting. For information about how to install LeechAgent see the [LeechAgent Install Wiki](https://github.com/ufrisk/LeechCore-dev/wiki/LeechAgent_Install)
+
+The user connecting must be an Administrator on the remote computer and run MemProcFS from an elevated command prompt locally.
+
+
+### Example: Install LeechAgent on a remote computer and perform MemProcFS forensics at GigaBytes/Second:
+
+
+
+

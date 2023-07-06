@@ -158,6 +158,30 @@ vmm.hex(bytes: data, opt int: initial_offset) # -> str
 #   0010    00 00 00 00 00 00 00 00  00 10 00 00 00 00 00 00   ................
 
 
+# Search physical memory
+# See API documentation for search/yara.
+# -- addr_min = opt int: min physical address to search.
+# -- addr_max = opt int: max physical address to search.
+# -- flags = opt int: optional read flags memprocfs.FLAG_*.
+# -- return = VmmSearch object.
+vmm.search(opt int: addr_min, opt int: addr_max, opt int: flags) # -> VmmSearch
+# example:
+#   vmm.search(0, 0x200000000, memprocfs.FLAG_NOCACHE) -> VmmSearch:Physical
+
+
+# Yara search physical memory
+# See API documentation for search/yara.
+# -- rules = list str: yara rule(s) to use to search. str or list of str.
+# -- addr_min = opt int: min physical address to search.
+# -- addr_max = opt int: max physical address to search.
+# -- results = opt int: max search results (max = 0x10000).
+# -- flags = opt int: optional read flags memprocfs.FLAG_*.
+# -- return = VmmYara object.
+vmm.search_yara(list str: rules, opt int: min, opt int: max, opt int: results, opt int: flags) # -> VmmYara
+# example:
+#   vmm.search_yara('c:/temp/rules.yar', 0, 0x200000000, 1000, memprocfs.FLAG_NOCACHE) -> VmmYara:Physical
+
+
 # Retrieve the physical memory map of the system.
 # -- return
 vmm.maps.memmap() # -> list:list:int

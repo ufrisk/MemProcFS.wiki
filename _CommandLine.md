@@ -259,7 +259,7 @@ Disable built-in Yara rules - but allow user-initiated Yara scans to remain inta
 
 <hr>
 
-### `-license-accept-elastic-license-2.0`
+### `-license-accept-elastic-license-2-0`
 Accept the [Elastic License 2.0 License agreement](https://www.elastic.co/licensing/elastic-license) required for built-in Yara rules used by forensic FindEvil functionality. Acceptance is cached and only has to be given for the first forensic run.
 <details>
 Forensics mode make use of Yara rules from [Elastic Security](https://www.elastic.co/) for additional FindEvil functionality. The rules require acceptance of the [Elastic License 2.0 License agreement](https://www.elastic.co/licensing/elastic-license) for usage. The license agreement only needs to be accepted once. Not accepting the license agreement will disable Yara scanning with rules from Elastic Security.
@@ -363,14 +363,26 @@ Analyze live memory acquired in real-time with WinPMEM (requires MemProcFS to be
 <hr>
 
 ### `-remote`
-MemProcFS/LeechCore may connect to a remote instance in the form of a running LeechAgent by specifying the `-remote` option. The remote LeechAgent may use any of the supported memory acquisition devices. For more information about the option consult the [LeechCore wiki entry](https://github.com/ufrisk/LeechCore/wiki/Device_Remote).
+MemProcFS may connect to a remote instance in the form of a running LeechAgent by specifying the `-remote` option. The remote LeechAgent may use any of the supported memory acquisition devices. Default is to run memory analysis on the local machine - acquiring memory from the remote machine over the network. It's also possible to run memory analysis on the remote machine (recommended) with additional command line option `-remotefs`. For more information about the option consult the MemProcFS remoting wiki entry](https://github.com/ufrisk/LeechCore/wiki/_Remoting).
 
 #### Examples:
-Connect to a remote LeechAgent running on the host ad-test.ad.example.org over an insecure unauthenticated cleartext RPC connection:<br>
+Connect to a remote LeechAgent running on the host ad-test.ad.example.org over an insecure unauthenticated cleartext RPC connection - port tcp/28473:<br>
 `-remote rpc://insecure:ad-test.ad.example.org`
 
-Connect to a remote LeechAgent running on the host ad-test.ad.example.org over an active-directory kerberos-secured mutually authenticated encrypted connection:<br>
-`-remote rpc://ad-test$@AD.EXAMPLE.ORG:ad-test.ad.example.org`
+Connect to a remote LeechAgent running on the host ad-test.ad.example.org over an active-directory kerberos-secured mutually authenticated encrypted connection tunneled over SMB/445:<br>
+`-remote smb://ad-test$@AD.EXAMPLE.ORG:ad-test.ad.example.org`
+
+<hr>
+
+### `-remotefs`
+Used in conjunction with the `-remote` command line option (see above). Force the memory analysis to be performed on the remote computer instead of on the local computer. Files are retrieved from the remote computer.
+
+#### Examples:
+Connect to a remote LeechAgent, running MemProcFS on the remote host, on the host ad-test.ad.example.org over an insecure unauthenticated cleartext RPC connection - port tcp/28473:<br>
+`-remote rpc://insecure:ad-test.ad.example.org` -remotefs
+
+Connect to a remote LeechAgent, running MemProcFS on the remote host, running on the host ad-test.ad.example.org over an active-directory kerberos-secured mutually authenticated encrypted connection tunneled over SMB/445:<br>
+`-remote smb://ad-test$@AD.EXAMPLE.ORG:ad-test.ad.example.org` -remotefs
 
 <hr>
 

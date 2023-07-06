@@ -2,6 +2,7 @@
 - [__Home__](https://github.com/ufrisk/MemProcFS/wiki)
 - [__Command Line__](https://github.com/ufrisk/MemProcFS/wiki/_CommandLine)
 - [__MemProcFS on Linux__](https://github.com/ufrisk/MemProcFS/wiki/_Linux)
+- [__MemProcFS Remoting__](https://github.com/ufrisk/MemProcFS/wiki/_Remoting)
 
 ## **API**
 - [__C/C++ API__](https://github.com/ufrisk/MemProcFS/wiki/API_C)
@@ -12,6 +13,7 @@
   - [__base__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Base)
   - [__process__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Process)
   - [__registry__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Registry)
+  - [__search/yara__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Search)
   - [__Jupyter notebook__](https://github.com/ufrisk/MemProcFS/wiki/API_Python_Jupyter)
 
 ## **Root File System**

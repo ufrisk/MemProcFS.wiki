@@ -6,7 +6,7 @@ The directory _findevil_ exists as a sub-directory to the forensic directory at 
 
 FindEvil locates signs of malware by analyzing select indicators of evil. FindEvil swiftly discovers certain code injection techniques commonly employed by malware while it is completely unaware of other not-yet implemented indicators.
 
-FindEvil makes use of built-in [Yara rules from Elastic](https://github.com/elastic/protections-artifacts) for select functionality. To enable the rules the Elastic License 2.0 must be accepted first with start-up option: [`-license-accept-elastic-license-2.0`](https://github.com/ufrisk/MemProcFS-dev/wiki/_CommandLine#-license-accept-elastic-license-2.0).
+FindEvil makes use of built-in [Yara rules from Elastic](https://github.com/elastic/protections-artifacts) for select functionality. To enable the rules the Elastic License 2.0 must be accepted first with start-up option: [`-license-accept-elastic-license-2-0`](https://github.com/ufrisk/MemProcFS-dev/wiki/_CommandLine#-license-accept-elastic-license-2-0).
 
 The files in the **findevil** directories are listed in the table below:
 | File                 | Description                                                                  |
@@ -60,7 +60,7 @@ Indicators of Evil are generally sorted by likelyhood and severeness. Some indic
 | --------------------- | ----------------------------------------- |
 | Description:          | YR_* are potential evils flagged by Yara scanning. See additional information for each scanning type. |
 | False&nbsp;Positives: | MEDIUM: Yara rules are usually high-quality, but false positives exists. |
-| Other:                | Yara rules are mostly based on [Elastic Security rules](https://github.com/elastic/protections-artifacts/tree/main/yara/rules). Rules are disabled unless license is accepted.<br/>To enable, the [Elastic License 2.0 License agreement](https://www.elastic.co/licensing/elastic-license) must be accepted with command line option: `-license-accept-elastic-license-2.0` |
+| Other:                | Yara rules are mostly based on [Elastic Security rules](https://github.com/elastic/protections-artifacts/tree/main/yara/rules). Rules are disabled unless license is accepted.<br/>To enable, the [Elastic License 2.0 License agreement](https://www.elastic.co/licensing/elastic-license) must be accepted with command line option: `-license-accept-elastic-license-2-0` |
 
 <details><summary>Additional Information:</summary>
 
@@ -94,6 +94,19 @@ Indicators of Evil are generally sorted by likelyhood and severeness. Some indic
 | Description:          | PEB_MASQ will flag PEB Masquerading attempts. If PEB_MASQ is detected please investigate further in /sys/proc/proc-v.txt |
 | False&nbsp;Positives: | LOW                                       |
 | Side Effects:         | PE_NOLINK findings are suppressed.        |
+
+---
+
+| `PE_HDR_SPOOF`        | Module PE header may be spoofed.          |
+| --------------------- | ----------------------------------------- |
+| Description:          | PE_HDR_SPOOF - Module PE header employs a known spoof technique. |
+| False&nbsp;Positives: | LOW: May trigger on valid PE headers using one of the detected spoof techniques for legit reasons. |
+
+<details><summary>Additional Information:</summary>
+
+Detects [Low Alignment PE files](https://secret.club/2023/06/05/spoof-pe-sections.html) - i.e. PE files in which everything is mapped into a single section overriding any section headers.
+
+</details>
 
 ---
 

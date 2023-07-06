@@ -25,8 +25,8 @@ Represents a scatter memory read. Scatter memory reads are backed by native C/C+
 
 ### Attributes:
 ```Python
-process.pid         # int: process id (in case of virtual memory scatter object). ex: scatter_memory.pid -> 4280
-process.flags       # int: combination of one or multiple memprocfs.FLAGS_*. ex: scatter_memory.flags -> 1
+scatter_memory.pid   # int: process id (in case of virtual memory scatter object). ex: scatter_memory.pid -> 4280
+scatter_memory.flags # int: combination of one or multiple memprocfs.FLAGS_*. ex: scatter_memory.flags -> 1
 ```
 
 ### Methods:

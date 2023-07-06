@@ -120,6 +120,30 @@ process.module_list() # -> list:VmmModule
 #   [Module:4280:Explorer.EXE, Module:4280:ntdll.dll, Module:4280:KERNEL32.DLL, ...]
 
 
+# Search virtual memory
+# See API documentation for search/yara.
+# -- addr_min = opt int: min virtual address to search.
+# -- addr_max = opt int: max virtual address to search.
+# -- flags = opt int: optional read flags memprocfs.FLAG_*.
+# -- return = VmmSearch object.
+process.search(opt int: addr_min, opt int: addr_max, opt int: flags) # -> VmmSearch
+# example:
+#   process.search(0, 0x200000000, memprocfs.FLAG_NOCACHE) -> VmmSearch:Virtual:420
+
+
+# Yara search virtual memory
+# See API documentation for search/yara.
+# -- rules = list str: yara rule(s) to use to search. str or list of str.
+# -- addr_min = opt int: min virtual address to search.
+# -- addr_max = opt int: max virtual address to search.
+# -- results = opt int: max search results (max = 0x10000).
+# -- flags = opt int: optional read flags memprocfs.FLAG_*.
+# -- return = VmmYara object.
+process.search_yara(list str: rules, opt int: min, opt int: max, opt int: results, opt int: flags) # -> VmmYara
+# example:
+#   process.search_yara('c:/temp/rules.yar', 0, 0x200000000, 1000, memprocfs.FLAG_NOCACHE) -> VmmYara:Virtual:420
+
+
 # Retrieve process handle information.
 # -- return
 process.maps.handle() # -> list:dict

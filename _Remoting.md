@@ -21,3 +21,5 @@ The user connecting must be an Administrator on the remote computer and run MemP
 3. Install LeechAgent as a service on the remote computer: `leechagent.exe -remoteinstall infectedcomputer.evilcorp.evil`. In this example the remote computer is named infectedcomputer and is part of the evilcorp.evil domain.
 4. Connect with MemProcFS performing remote memory forensics utilizing the WinPMEM driver accessing memory at GBs/s. Connect over SMB named pipe `tcp/445`. Perform mutual authentication using the remote computers computer account (LeechAgent service is running as SYSTEM on the remote computer).<br/> `memprocfs.exe -device pmem -remote smb://infectedcompute$@evilcorp.evil:infectedcomputer.evilcorp.evil -remotefs -forensic 1`
 
+[[resources/memprocfs_remoting.png]]
+

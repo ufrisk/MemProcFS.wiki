@@ -14,7 +14,10 @@ The user connecting must be an Administrator on the remote computer and run MemP
 
 
 ### Example: Install LeechAgent on a remote computer and perform MemProcFS forensics at GigaBytes/Second:
-
-
-
+1. Prerequisites
+ * The local user is an administrator on the remote computer.
+ * The local user have network access to the remote computer C$ drive over SMB - `tcp/445`
+2. LeechAgent zip is downloaded from the [LeechCore releases](https://github.com/ufrisk/LeechCore/releases/latest/) section and unzipped.
+3. Install LeechAgent as a service on the remote computer: `leechagent.exe -remoteinstall infectedcomputer.evilcorp.evil`. In this example the remote computer is named infectedcomputer and is part of the evilcorp.evil domain.
+4. Connect with MemProcFS performing remote memory forensics utilizing the WinPMEM driver accessing memory at GBs/s. Connect over SMB named pipe `tcp/445`. Perform mutual authentication using the remote computers computer account (LeechAgent service is running as SYSTEM on the remote computer).<br/> `memprocfs.exe -device pmem -remote rpc://infectedcomputer$@evilcorp.evil:infectedcomputer.evilcorp.evil -remotefs -forensic 1`
 

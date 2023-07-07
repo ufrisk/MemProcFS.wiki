@@ -363,7 +363,7 @@ Analyze live memory acquired in real-time with WinPMEM (requires MemProcFS to be
 <hr>
 
 ### `-remote`
-MemProcFS may connect to a remote instance in the form of a running LeechAgent by specifying the `-remote` option. The remote LeechAgent may use any of the supported memory acquisition devices. Default is to run memory analysis on the local machine - acquiring memory from the remote machine over the network. It's also possible to run memory analysis on the remote machine (recommended) with additional command line option `-remotefs`. For more information about the option consult the MemProcFS remoting wiki entry](https://github.com/ufrisk/LeechCore/wiki/_Remoting).
+MemProcFS may connect to a remote instance in the form of a running LeechAgent by specifying the `-remote` option. The remote LeechAgent may use any of the supported memory acquisition devices. Default is to run memory analysis on the local machine - acquiring memory from the remote machine over the network. It's also possible to run memory analysis on the remote machine (recommended) with additional command line option `-remotefs`. For more information about the option consult the MemProcFS remoting wiki entry](https://github.com/ufrisk/MemProcFS/wiki/_Remoting).
 
 #### Examples:
 Connect to a remote LeechAgent running on the host ad-test.ad.example.org over an insecure unauthenticated cleartext RPC connection - port tcp/28473:<br>
@@ -371,6 +371,9 @@ Connect to a remote LeechAgent running on the host ad-test.ad.example.org over a
 
 Connect to a remote LeechAgent running on the host ad-test.ad.example.org over an active-directory kerberos-secured mutually authenticated encrypted connection tunneled over SMB/445:<br>
 `-remote smb://ad-test$@AD.EXAMPLE.ORG:ad-test.ad.example.org`
+
+Connect to a remote LeechAgent running on the host ad-test.ad.example.org over using NTLM as the authentication method. Set up an encrypted connection tunneled over SMB/445:<br>
+`-remote smb://ntlm:ad-test.ad.example.org`
 
 <hr>
 

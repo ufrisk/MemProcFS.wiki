@@ -1,7 +1,10 @@
-The MemProcFS on ARM64 Windows (Raspberry PI)
-=============================================
+The MemProcFS on ARM64 Windows
+==============================
 
-#### This entry applies to running MemProcFS under Windows on Raspberry PI
+#### This entry applies to running MemProcFS under Windows on ARM64.
+This includes Windows on Apple Silicon - i.e. Windows on Parallels or VMWare Fusion.
+
+This should also include Windows on other ARM64 devices such as the Windows Dev Kit. This is however not tested since Microsoft refuses to sell/deliver to my country.
 
 #### For instructions regarding Linux please check out [MemProcFS on Linux](https://github.com/ufrisk/MemProcFS/wiki/_Linux)
 
@@ -10,18 +13,22 @@ The MemProcFS on ARM64 Windows (Raspberry PI)
 * Memory analysis of ARM64 memory dumps are not yet supported.
 
 #### Features:
-* Full support for analyzing memory dump files on ARM64 Windows.
+* Full support for analyzing x86 and x64 memory dump files on ARM64 Windows.
 
 ## Installation Instructions
-1) Install Windows on your ARM64 device. If using Raspberry PI 4 check out [worproject](https://www.worproject.com/) for more information.
-2) Download or compile MemProcFS and LeechCore for ARM64. A pre-built binary is found in the [Releases section](https://github.com/ufrisk/MemProcFS/releases/tag/v5.1). Please note that the pre-built ARM64 packages aren't updated for every release. It's recommended to build your own binaries from source with Visual Studio.
-3) Install [Visual C++ 2022 redistributables](https://aka.ms/vs/17/release/vc_redist.arm64.exe) from Microsoft.
-4) Install the [Dokany virtual file system](https://github.com/dokan-dev/dokany/releases/latest) driver.
-5) Unzip MemProcFS to a folder of your choosing.
-6) Download and install the Windows SDK from Microsoft. Only select the `Debugging Tools for Windows` feature.
-7) Copy the files below to the folder containing the MemProcFS.exe binary:<br/>
-   7.1) `C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\symsrv.dll`<br/>
-   7.2) `C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\dbghelp.dll`
-8. Run MemProcFS! **Example:** `memprocfs.exe -device c:\dumps\yourmemorydumpfile.raw`
+The x64 version of MemProcFS works on ARM64 devices with decent performance. It's also possible to build MemProcFS for ARM64 natively by yourself.
+1) Install the [Dokany virtual file system](https://github.com/dokan-dev/dokany/releases/latest) driver (DokanSetup.exe).
+2) Unzip [MemProcFS x64 Windows release](https://github.com/ufrisk/MemProcFS/releases/latest) to a folder of your choosing.
+3) Run MemProcFS! **Example:** `memprocfs.exe -device c:\dumps\yourmemorydumpfile.raw`
+
+If the above fails with Dokany error -3 this means that the dokany driver have failed to properly install. In that case see points 4-8 below:
+
+4) Download dokan.zip from [Dokany releases](https://github.com/dokan-dev/dokany/releases/latest).
+5) Unzip dokan.zip
+6) Install driver:
+   6.1. move into dokan\ARM64\Release\Driver\sys
+   6.2. right click dokan.inf and choose in the popup menu: Install
+7) Start driver from administrative elevated command prompt run: `sc.exe create dokan2.sys binPath=C:\windows\system32\drivers\dokan2.sys type=kernel && sc.exe start dokan2.sys` This is only required once.
+8) Run MemProcFS!
 
 **Please note that it is not possible to perform DMA attacks using MemProcFS on ARM64 Windows due to the current lack of driver support.**

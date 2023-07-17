@@ -1,6 +1,7 @@
 ## **Overview**
 - [__Home__](https://github.com/ufrisk/MemProcFS/wiki)
 - [__Command Line__](https://github.com/ufrisk/MemProcFS/wiki/_CommandLine)
+- [__MemProcFS on ARM64__](https://github.com/ufrisk/MemProcFS/wiki/_ARM64)
 - [__MemProcFS on Linux__](https://github.com/ufrisk/MemProcFS/wiki/_Linux)
 - [__MemProcFS Remoting__](https://github.com/ufrisk/MemProcFS/wiki/_Remoting)
 
@@ -75,7 +76,3 @@
 - [__C Plugins__](https://github.com/ufrisk/MemProcFS/wiki/Dev_C)
 - [__Rust Plugins__](https://github.com/ufrisk/MemProcFS/wiki/Dev_Rust)
 - [__Python Plugins__](https://github.com/ufrisk/MemProcFS/wiki/Dev_Python)
-
-## **Other**
-- [__MemProcFS on RPi__](https://github.com/ufrisk/MemProcFS/wiki/_ARM64)
-

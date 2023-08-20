@@ -225,8 +225,8 @@ process.maps.vad(opt int: is_identify_modules) # -> list:dict
 process.maps.vad_ex(int: page_start, page_count) # -> list:dict
 # example:
 #   process.maps.vad_ex(3400, 2) ->
-#   [{'tp': 'P', 'pml': 2, 'va': 61095936, 'pa': 0, 'pte': 0, 'vad-va': 56426496, 'proto-tp': '-', 'proto-pa': 0, 'proto-pte': 0},
-#    {'tp': 'P', 'pml': 2, 'va': 61100032, 'pa': 0, 'pte': 0, 'vad-va': 56426496, 'proto-tp': '-', 'proto-pa': 0, 'proto-pte': 0}
+#   [{'tp': 'P', 'pml': 2, 'va': 61095936, 'pa': 0, 'pte': 0, 'pteflags': 3, 'vad-va': 56426496, 'proto-tp': '-', 'proto-pa': 0, 'proto-pte': 0},
+#    {'tp': 'P', 'pml': 2, 'va': 61100032, 'pa': 0, 'pte': 0, 'pteflags': 3, 'vad-va': 56426496, 'proto-tp': '-', 'proto-pa': 0, 'proto-pte': 0}
 #    ...]
 ```
 

@@ -24,6 +24,25 @@ The `-vvv` option enables extra extra verbosity and will generate a large amount
 
 <hr>
 
+### `-arch`
+CPU / memory architecture. `-arch` is auto-detected. When analyzing raw arm64 memory dumps specify: `-arch arm64`.
+
+
+<details>
+
+| arch   | description       |
+| ------ | ----------------- |
+| x86    | 32-bit x86 paging. Older 32-bit Windows running on Intel/AMD CPUs. |
+| x86pae | 32-bit x86 paging with physical address extension. 32-bit Windows running on Intel/AMD CPUs. |
+| x64    | 64-bit x64 paging. Most common option. Intel/AMD CPUs. |
+| arm64  | 64-bit arm paging. ARM CPUs such as Apple Silicon. |
+
+</details>
+
+
+
+<hr>
+
 ### `-loglevel`
 Logging level. `-loglevel` is a comma-separated list of logging options. `-loglevel` is more fine grained than `-v` and `-vv`.
 

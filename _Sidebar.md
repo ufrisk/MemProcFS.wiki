@@ -27,6 +27,7 @@
   - [__json__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_JSON)
   - [__ntfs__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Ntfs)
   - [__timeline__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Timeline)
+  - [__web__](https://github.com/ufrisk/MemProcFS/wiki/FS_Web)
   - [__yara__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Yara)
 - [__misc__](https://github.com/ufrisk/MemProcFS/wiki/FS_Misc)
   - [__bitlocker__](https://github.com/ufrisk/MemProcFS/wiki/FS_BitLocker)
@@ -35,7 +36,6 @@
   - __search__
     - [__bin__](https://github.com/ufrisk/MemProcFS/wiki/FS_Search)
     - [__yara__](https://github.com/ufrisk/MemProcFS/wiki/FS_YaraSearch)
-  - [__web__](https://github.com/ufrisk/MemProcFS/wiki/FS_Web)
   - [__view__](https://github.com/ufrisk/MemProcFS/wiki/FS_View)
 - [__registry__](https://github.com/ufrisk/MemProcFS/wiki/FS_Registry)
 - [__sys__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo)

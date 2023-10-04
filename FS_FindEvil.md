@@ -81,6 +81,13 @@ Indicators of Evil are generally sorted by likelyhood and severeness. Some indic
 
 ---
 
+| `AV_DETECT`           | Anti-Virus Detection        |
+| --------------------- | --------------------------- |
+| Description:          | AV_DETECT reports malware detected by the anti-virus residing on the analyzed system. |
+| False&nbsp;Positives: | LOW                         |
+
+---
+
 | `PE_INJECT`           | Injected Modules            |
 | --------------------- | --------------------------- |
 | Description:          | PE_INJECT locates malware by scanning for valid .DLLs and .EXEs with executable pages in their page tables located in a private (non-image) virtual address descriptor. |

@@ -35,8 +35,3 @@ MemProcFS is also available on the [LeechCore library](https://github.com/ufrisk
 ### info.db is an sqlite database which contains common type and symbol offsets required for some tasks.
 ~/build/MemProcFS/files$  ./memprocfs -device <your_dumpfile_or_device> -mount <your_full_mount_point>
 ```
-
-
-
-## Limitations:
-* PCILeech PCIe FPGA performance is around 50% of Windows performance due to driver issues.

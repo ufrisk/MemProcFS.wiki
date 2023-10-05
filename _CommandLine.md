@@ -2,23 +2,7 @@
 
 This guide describes the various command line options that is possible to start MemProcFS.exe with. In addition to starting MemProcFS with command line options it's also possible to start it by double clicking on memory dumps and select open with MemProcFS.
 
-MemProcFS uses the [LeechCore](https://github.com/ufrisk/LeechCore) library for physical memory acquisition and alteration. MemProcFS forwards LeechCore related command line options, primarily related to physical memory acquisition devices, to the LeechCore library. Please find a short description about such options primarily the [`-device`](#-device) option in the LeechCore section below.
-
-
-
-<hr>
-
-### `-v` `-vv` `-vvv`
-Verbosity level. By default MemProcFS only print a select few info messages in the console window.
-
-<details>
-
-The `-v` option enables verbosity.
-
-The `-vv` option enables extra verbosity.
-
-The `-vvv` option enables extra extra verbosity and will generate a large amount of data including all memory read/written to/from files or devices. The `-vvv` option is not recommended.
-</details>
+MemProcFS uses the [LeechCore](https://github.com/ufrisk/LeechCore) library for physical memory acquisition and alteration. MemProcFS forwards LeechCore related command line options, primarily related to physical memory acquisition devices, to the LeechCore library. Find a short description about such options primarily the [`-device`](#-device) option in the LeechCore section below.
 
 
 
@@ -43,33 +27,28 @@ CPU / memory architecture. `-arch` is auto-detected. When analyzing raw arm64 me
 
 <hr>
 
-### `-loglevel`
-Logging level. `-loglevel` is a comma-separated list of logging options. `-loglevel` is more fine grained than `-v` and `-vv`.
-
-
+### `-debug-pte-quality-threshold`
+Debug option. Set PTE quality threshold. May increase results on the expense of quality. Default = 32.
 <details>
+MemProcFS employs a quality check on page table entries (used in virtual to physical memory translation) in 64-bit mode. The quality check will try to filter away bad page tables to increase quality by default. In some cases it may filter too much. By default it will allow 32 bad entries before marking the page table as bad.
 
-| loglevel | description      |
-| -------- | ---------------- |
-| 0        | off / no logging |
-| 1        | critical         |
-| 2        | warning          |
-| 3        | info / normal    |
-| 4        | verbose          |
-| 5        | debug            |
-| 6        | trace            |
-| 7        | all              |
+#### Example:
+Completely disable PTE quality checks:<br>
+`-debug-pte-quality-threshold 512`
+</details>
 
-Each loglevel item may be specified as either:
 
-* `[loglevel]` = apply [loglevel] to all modules.
-* `[module]:[loglevel]` = apply [loglevel] to specified [module].
-* `f:[module]:[loglevel]` = apply [loglevel] to specified [module] and log its output to file specified in `-logfile` option.
 
-#### Examples: 
-* `-loglevel 4` = Set default log level to verbose (4)
-* `-loglevel 4,vmm:7` = Set default log level to verbose (4) and loglevel of the VMM module to all.
-* `-loglevel f::4,f:registry:7` = Enable verbose file logging to file specified in `-logfile <file>` option except for registry module which will log all to file.
+<hr>
+
+### `-disable-infodb`
+Disable usage and symbol lookup of cached symbols from the locally stored info.db. This also disables built-in Yara rules and some other functionality relying on `info.db`.
+<details>
+Disable any lookups from the `info.db` file. This will have the same effect as deleting the `info.db` file for the MemProcFS instance.
+
+Symbol lookups via the Microsoft symbol subsystem may still work (disable with `-disable-symbols`).
+
+Built-in Yara rules will also stop working.
 
 </details>
 
@@ -77,8 +56,68 @@ Each loglevel item may be specified as either:
 
 <hr>
 
-### `-logfile`
-Logfile. Use in conjunction with `-loglevel`. Example: `-logfile c:\temp\memprocfslog.txt`.
+### `-disable-python`
+Disable all Python functionality.
+<details>
+MemProcFS allows for Python plugin functionality. If this is not desirable it's possible to disable loading of the Python plugin sub-system by supplying the `-disable-python` command line argument.
+
+#### Example:
+Disable the use of Python plugins:<br>
+`-disable-python`
+</details>
+
+
+
+<hr>
+
+### `-disable-symbols`
+Disable symbol lookup from debug symbols.
+<details>
+Disable the debug symbol subsystem. This will prevent downloading of debug symbols from Microsoft servers (`-disable-symbolserver`) as well as the usage of already locally stored symbols in the form of cached .pdb files.
+
+Any symbols still possible to look-up from info.db will still work. Disable info.db symbol lookup with `-disable-infodb`.
+
+#### Note:
+Debug symbols downloaded from Microsoft are not yet supported on Linux.
+</details>
+
+
+
+<hr>
+
+### `-disable-symbolserver`
+Disable automatic downloading of debug symbols from Microsoft.
+<details>
+By default MemProcFS tries to download symbols from the Microsoft Symbol Server. Symbols are required for the MemProcFS .pdb debug symbol sub-system which some MemProcFS is dependent on. If one do not wish to automatically download symbols from the Microsoft Symbol Server it's possible to specify the `-disable-symbolserver`.
+
+Symbols already in the local cache will still be loaded, but no connections towards the Microsoft Symbol Server will take place when the `-disable-symbolserver` command line option is specified.
+
+Please also note that the 1st time MemProcFS is started the user is asked to accept an EULA for the Microsoft Symbol Server. If the user answers no a file __symsrv.no__ will be created and the symbol server will be permanently disabled until the __symsrv.no__ file is deleted manually from the MemProcFS directory.
+
+#### Note:
+Debug symbols downloaded from Microsoft are not yet supported on Linux.
+</details>
+
+
+
+<hr>
+
+### `-disable-yara`
+Disable the Yara scanning sub-system and all Yara related functionality.
+
+
+
+<hr>
+
+### `-disable-yara-builtin`
+Disable built-in Yara rules - but allow user-initiated Yara scans to remain intact.
+
+
+
+<hr>
+
+### `-f`
+Specify file / memory acquisition device. See [`-device`](https://github.com/ufrisk/MemProcFS/wiki/_CommandLine#-device) for additional information.
 
 
 
@@ -125,6 +164,60 @@ Example: `-forensic-yara-rules C:\rules\malware\MALW_TrickBot.yar`
 
 <hr>
 
+### `-license-accept-elastic-license-2-0`
+Accept the [Elastic License 2.0 License agreement](https://www.elastic.co/licensing/elastic-license) required for built-in Yara rules used by forensic FindEvil functionality. Acceptance is cached and only has to be given for the first forensic run.
+<details>
+Forensics mode make use of Yara rules from [Elastic Security](https://www.elastic.co/) for additional FindEvil functionality. The rules require acceptance of the [Elastic License 2.0 License agreement](https://www.elastic.co/licensing/elastic-license) for usage. The license agreement only needs to be accepted once. Not accepting the license agreement will disable Yara scanning with rules from Elastic Security.
+
+The Elastic License 2.0 applies to some built-in FindEvil yara rules. The Elastic License 2.0 does not apply to MemProcFS itself.
+
+</details>
+
+
+
+<hr>
+
+### `-logfile`
+Logfile. Use in conjunction with `-loglevel`. Example: `-logfile c:\temp\memprocfslog.txt`.
+
+
+
+<hr>
+
+### `-loglevel`
+Logging level. `-loglevel` is a comma-separated list of logging options. `-loglevel` is more fine grained than `-v` and `-vv`.
+
+
+<details>
+
+| loglevel | description      |
+| -------- | ---------------- |
+| 0        | off / no logging |
+| 1        | critical         |
+| 2        | warning          |
+| 3        | info / normal    |
+| 4        | verbose          |
+| 5        | debug            |
+| 6        | trace            |
+| 7        | all              |
+
+Each loglevel item may be specified as either:
+
+* `[loglevel]` = apply [loglevel] to all modules.
+* `[module]:[loglevel]` = apply [loglevel] to specified [module].
+* `f:[module]:[loglevel]` = apply [loglevel] to specified [module] and log its output to file specified in `-logfile` option.
+
+#### Examples: 
+* `-loglevel 4` = Set default log level to verbose (4)
+* `-loglevel 4,vmm:7` = Set default log level to verbose (4) and loglevel of the VMM module to all.
+* `-loglevel f::4,f:registry:7` = Enable verbose file logging to file specified in `-logfile <file>` option except for registry module which will log all to file.
+
+</details>
+
+
+
+<hr>
+
 ### `-mount`
 MemProcFS tries to mount as drive letter __M:__ by default on Windows. MemProcFS may mount at other drive letters as specified by the `-mount` option. On Linux the `-mount` option must be given with the path to mount the fuse file system on. 
 
@@ -135,6 +228,30 @@ To mount MemProcFS as drive letter __Q__ specify command line option:<br>
 #### Example (Linux):
 To mount MemProcFS at __/home/pi/mnt__ specify command line option:<br>
 `-mount /home/pi/mnt`
+
+
+
+<hr>
+
+### `-norefresh`
+If live memory is captured either via driver or PCIleech FPGA device MemProcFS will auto-detect this and do background updates to update process listings and other information. Background refreshes are done to keep data up-to-date and to provide a good user experience (= fast and responsive with relevant current data).
+
+Background refreshes take up small amounts of system resources and may not always be desirable. It's possible to disable background refreshes by specifying the `-norefresh` command line option. Please note that it's usually not recommended to set this option. This option have no meaning if static memory such as a memory dump file is analyzed.
+
+
+
+<hr>
+
+### `-pagefileX`
+Windows use page files to page out memory not frequently used to disk. Page files are in a state of flux and are usually not recommended to use for memory analysis unless they are acquired at the same time, or at the very least very close in time, to the memory dump file acquisition.
+
+On a modern Windows 10 system each page file is given an index number. On a default configured Windows 10 system _pagefile.sys_ will get index 0 while _swapfile.sys_ will get index 1. On a non-default configured system with less or more page files this may differ.
+
+To use page files with MemProcFS please use the `-pagefileX` command line option - where `X` is the page file index number. Please note that if old page files taken at different points time as compared to the memory dump are used then the memory analysis will be severely degraded by bad data.
+
+#### Example:
+Use _pagefile.sys_ and _swapfile.sys_ to increase memory analysis quality of a Windows 10 memory dump:<br>
+`-pagefile0 pagefile.sys -pagefile1 swapfile.sys`
 
 
 
@@ -189,127 +306,17 @@ The `-pythonpath` command line option is not supported on Linux. The default Pyt
 
 <hr>
 
-### `-debug-pte-quality-threshold`
-Debug option. Set PTE quality threshold. May increase results on the expense of quality. Default = 32.
+### `-v` `-vv` `-vvv`
+Verbosity level. By default MemProcFS only print a select few info messages in the console window.
+
 <details>
-MemProcFS employs a quality check on page table entries (used in virtual to physical memory translation) in 64-bit mode. The quality check will try to filter away bad page tables to increase quality by default. In some cases it may filter too much. By default it will allow 32 bad entries before marking the page table as bad.
 
-#### Example:
-Completely disable PTE quality checks:<br>
-`-debug-pte-quality-threshold 512`
+The `-v` option enables verbosity.
+
+The `-vv` option enables extra verbosity.
+
+The `-vvv` option enables extra extra verbosity and will generate a large amount of data including all memory read/written to/from files or devices. The `-vvv` option is not recommended.
 </details>
-
-
-
-<hr>
-
-### `-disable-python`
-Disable all Python functionality.
-<details>
-MemProcFS allows for Python plugin functionality. If this is not desirable it's possible to disable loading of the Python plugin sub-system by supplying the `-disable-python` command line argument.
-
-#### Example:
-Disable the use of Python plugins:<br>
-`-disable-python`
-</details>
-
-
-
-<hr>
-
-### `-disable-symbolserver`
-Disable automatic downloading of debug symbols from Microsoft.
-<details>
-By default MemProcFS tries to download symbols from the Microsoft Symbol Server. Symbols are required for the MemProcFS .pdb debug symbol sub-system which some MemProcFS is dependent on. If one do not wish to automatically download symbols from the Microsoft Symbol Server it's possible to specify the `-disable-symbolserver`.
-
-Symbols already in the local cache will still be loaded, but no connections towards the Microsoft Symbol Server will take place when the `-disable-symbolserver` command line option is specified.
-
-Please also note that the 1st time MemProcFS is started the user is asked to accept an EULA for the Microsoft Symbol Server. If the user answers no a file __symsrv.no__ will be created and the symbol server will be permanently disabled until the __symsrv.no__ file is deleted manually from the MemProcFS directory.
-
-#### Note:
-Debug symbols downloaded from Microsoft are not yet supported on Linux.
-</details>
-
-
-
-<hr>
-
-### `-disable-symbols`
-Disable symbol lookup from debug symbols.
-<details>
-Disable the debug symbol subsystem. This will prevent downloading of debug symbols from Microsoft servers (`-disable-symbolserver`) as well as the usage of already locally stored symbols in the form of cached .pdb files.
-
-Any symbols still possible to look-up from info.db will still work. Disable info.db symbol lookup with `-disable-infodb`.
-
-#### Note:
-Debug symbols downloaded from Microsoft are not yet supported on Linux.
-</details>
-
-
-
-<hr>
-
-### `-disable-infodb`
-Disable usage and symbol lookup of cached symbols from the locally stored info.db. This also disables built-in Yara rules and some other functionality relying on `info.db`.
-<details>
-Disable any lookups from the `info.db` file. This will have the same effect as deleting the `info.db` file for the MemProcFS instance.
-
-Symbol lookups via the Microsoft symbol subsystem may still work (disable with `-disable-symbols`).
-
-Built-in Yara rules will also stop working.
-
-</details>
-
-
-
-<hr>
-
-### `-disable-yara`
-Disable the Yara scanning sub-system and all Yara related functionality.
-
-
-
-<hr>
-
-### `-disable-yara-builtin`
-Disable built-in Yara rules - but allow user-initiated Yara scans to remain intact.
-
-
-
-<hr>
-
-### `-license-accept-elastic-license-2-0`
-Accept the [Elastic License 2.0 License agreement](https://www.elastic.co/licensing/elastic-license) required for built-in Yara rules used by forensic FindEvil functionality. Acceptance is cached and only has to be given for the first forensic run.
-<details>
-Forensics mode make use of Yara rules from [Elastic Security](https://www.elastic.co/) for additional FindEvil functionality. The rules require acceptance of the [Elastic License 2.0 License agreement](https://www.elastic.co/licensing/elastic-license) for usage. The license agreement only needs to be accepted once. Not accepting the license agreement will disable Yara scanning with rules from Elastic Security.
-
-The Elastic License 2.0 applies to some built-in FindEvil yara rules. The Elastic License 2.0 does not apply to MemProcFS itself.
-
-</details>
-
-
-
-<hr>
-
-### `-pagefileX`
-Windows use page files to page out memory not frequently used to disk. Page files are in a state of flux and are usually not recommended to use for memory analysis unless they are acquired at the same time, or at the very least very close in time, to the memory dump file acquisition.
-
-On a modern Windows 10 system each page file is given an index number. On a default configured Windows 10 system _pagefile.sys_ will get index 0 while _swapfile.sys_ will get index 1. On a non-default configured system with less or more page files this may differ.
-
-To use page files with MemProcFS please use the `-pagefileX` command line option - where `X` is the page file index number. Please note that if old page files taken at different points time as compared to the memory dump are used then the memory analysis will be severely degraded by bad data.
-
-#### Example:
-Use _pagefile.sys_ and _swapfile.sys_ to increase memory analysis quality of a Windows 10 memory dump:<br>
-`-pagefile0 pagefile.sys -pagefile1 swapfile.sys`
-
-
-
-<hr>
-
-### `-norefresh`
-If live memory is captured either via driver or PCIleech FPGA device MemProcFS will auto-detect this and do background updates to update process listings and other information. Background refreshes are done to keep data up-to-date and to provide a good user experience (= fast and responsive with relevant current data).
-
-Background refreshes take up small amounts of system resources and may not always be desirable. It's possible to disable background refreshes by specifying the `-norefresh` command line option. Please note that it's usually not recommended to set this option. This option have no meaning if static memory such as a memory dump file is analyzed.
 
 
 
@@ -349,6 +356,13 @@ VM detection is resource intense and is only supported on 64-bit MemProcFS build
 To decrease startup time tasks, such as starting the .pdb debug symbol sub-system, is started asynchronously after system startup. This may lead to certain functionality being unavailable for the first seconds after startup. This may in some cases have undesirable effects - such as missing data and limited memory recovery rates for the first seconds after startup.
 
 If it's desirable to have full functionality available immediately after MemProcFS startup please specify the `-waitinitialize` command line option. Startup times may increase somewhat.
+
+
+
+<hr>
+
+### `-z`
+Specify file / memory acquisition device. See [`-device`](https://github.com/ufrisk/MemProcFS/wiki/_CommandLine#-device) for additional information.
 
 
 

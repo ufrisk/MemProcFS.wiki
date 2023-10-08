@@ -61,6 +61,27 @@ scatter_memory.read(int: address, int: size_to_read) # -> bytes
 #   0010    b8 00 00 00 00 00 00 00  40 00 00 00 00 00 00 00   ........@.......
 
 
+# Fetch a single data type prepared with prepare().
+# Valid types: i8, u8, i16, u16, f32, i32, u32, f64, i64, u64.
+# -- address_virtual
+# -- bytes_to_read
+# -- flags = optional read flags memprocfs.FLAG_*.
+# -- return
+scatter_memory.read_type(int: address_virtual, str: type_to_read, opt int: flags) # -> type
+# example:
+#   process.memory.read_type(0x7FF750930000, 'u16') -> 23117
+
+
+# Fetch multiple data types prepared with prepare().
+# Valid types: i8, u8, i16, u16, f32, i32, u32, f64, i64, u64.
+# -- list_of_types
+# -- flags = optional read flags memprocfs.FLAG_*.
+# -- return
+scatter_memory.read_type(list: list_of_types, str: type_to_read, opt int: flags) # -> [type1, .., typeN]
+# example:
+#   process.memory.read_type([[0x7FF750930000, 'u64'], [0x7FF750930000, 'f32']]) -> [12894362189, 1.325670526335053e-38]
+
+
 # Clear / Reset the scatter object for new use.
 # -- flags
 scatter_memory.clear(opt int: flags) # -> None

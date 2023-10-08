@@ -132,9 +132,9 @@ vmm.memory.read_type(int: address_physical, str: type_to_read, opt int: flags) #
 # -- list_of_types
 # -- flags = optional read flags memprocfs.FLAG_*.
 # -- return
-vmm.read_type(list: list_of_types, str: type_to_read, opt int: flags) # -> [type1, .., typeN]
+vmm.memory.read_type(list: list_of_types, str: type_to_read, opt int: flags) # -> [type1, .., typeN]
 # example:
-#   vmm.read_type([[0x7FF750930000, 'u64'], [0x7FF750930000, 'f32']]) -> [12894362189, 1.325670526335053e-38]
+#   vmm.memory.read_type([[0x7FF750930000, 'u64'], [0x7FF750930000, 'f32']]) -> [12894362189, 1.325670526335053e-38]
 
 
 # Read multiple 0x1000 bytes-sized chunks scattered among listed

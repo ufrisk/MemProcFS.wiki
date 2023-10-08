@@ -65,6 +65,27 @@ process.memory.read(int: address_virtual, int: bytes_to_read, opt int: flags) # 
 #   0010    b8 00 00 00 00 00 00 00  40 00 00 00 00 00 00 00   ........@.......
 
 
+# Read a single native data type from memory.
+# Valid types: i8, u8, i16, u16, f32, i32, u32, f64, i64, u64.
+# -- address_virtual
+# -- bytes_to_read
+# -- flags = optional read flags memprocfs.FLAG_*.
+# -- return
+process.memory.read_type(int: address_virtual, str: type_to_read, opt int: flags) # -> type
+# example:
+#   process.memory.read_type(0x7FF750930000, 'u16') -> 23117
+
+
+# Read multiple native data type from memory.
+# Valid types: i8, u8, i16, u16, f32, i32, u32, f64, i64, u64.
+# -- list_of_types
+# -- flags = optional read flags memprocfs.FLAG_*.
+# -- return
+process.memory.read_type(list: list_of_types, str: type_to_read, opt int: flags) # -> [type1, .., typeN]
+# example:
+#   process.memory.read_type([[0x7FF750930000, 'u64'], [0x7FF750930000, 'f32']]) -> [12894362189, 1.325670526335053e-38]
+
+
 # Read multiple 0x1000 bytes-sized chunks scattered among listed
 # 0x1000 byte aligned addresses.
 # -- address_list = list of 0x1000-aligned virtual addresses.

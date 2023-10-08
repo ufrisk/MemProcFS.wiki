@@ -69,7 +69,7 @@ scatter_memory.read(int: address, int: size_to_read) # -> bytes
 # -- return
 scatter_memory.read_type(int: address_virtual, str: type_to_read, opt int: flags) # -> type
 # example:
-#   process.memory.read_type(0x7FF750930000, 'u16') -> 23117
+#   scatter_memory.read_type(0x7FF750930000, 'u16') -> 23117
 
 
 # Fetch multiple data types prepared with prepare().
@@ -79,7 +79,7 @@ scatter_memory.read_type(int: address_virtual, str: type_to_read, opt int: flags
 # -- return
 scatter_memory.read_type(list: list_of_types, str: type_to_read, opt int: flags) # -> [type1, .., typeN]
 # example:
-#   process.memory.read_type([[0x7FF750930000, 'u64'], [0x7FF750930000, 'f32']]) -> [12894362189, 1.325670526335053e-38]
+#   scatter_memory.read_type([[0x7FF750930000, 'u64'], [0x7FF750930000, 'f32']]) -> [12894362189, 1.325670526335053e-38]
 
 
 # Clear / Reset the scatter object for new use.

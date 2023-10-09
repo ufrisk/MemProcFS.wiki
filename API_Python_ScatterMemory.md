@@ -48,7 +48,7 @@ scatter_memory.execute() # -> None
 #   scatter_memory.execute()
 
 
-# Fetch data prepared with prepare() and already prepared by execute().
+# Fetch data prepared with prepare() and already retrieved by execute().
 # All memory fetched must be within the ranges prepared but may optionally
 # be less than the actual memory read if one so wish.
 # -- address
@@ -59,6 +59,16 @@ scatter_memory.read(int: address, int: size_to_read) # -> bytes
 #   print(vmm.hex( scatter_memory.read(0x7ff7f3a90000, 0x20) )) ->
 #   0000    4d 5a 90 00 03 00 00 00  04 00 00 00 ff ff 00 00   MZ..............
 #   0010    b8 00 00 00 00 00 00 00  40 00 00 00 00 00 00 00   ........@.......
+
+
+# Fetch multiple data ranges prepared with prepare() and already
+# retrieved by execute(). All memory fetched must be within the
+# ranges prepared but may optionally be less than what was prepared.
+# -- list of ranges
+# -- return
+scatter_memory.read(list: list_of_ranges) # -> list: bytes
+# example:
+#   scatter_memory.read([[0x7ff7f3a90000, 0x20], [0x7ff7f3a98000, 0x10]) -> [b'..', b'..']
 
 
 # Fetch a single data type prepared with prepare().

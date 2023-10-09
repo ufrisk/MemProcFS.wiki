@@ -116,6 +116,15 @@ vmm.memory.read(int: address_physical, int: size_to_read, opt int: flags) # -> b
 #   0010    00 00 00 00 00 00 00 00  00 10 00 00 00 00 00 00   ................
 
 
+# Read physical memory (multiple ranges).
+# -- list of physical ranges
+# -- flags = optional read flags memprocfs.FLAG_*.
+# -- return
+vmm.memory.read(list: physical_ranges, opt int: flags) # -> bytes
+# example:
+#   vmm.memory.read( [[0x1000, 0x20], [0x3000, 0x10]] ) -> [b'..', b'..']
+
+
 # Read a single native data type from memory.
 # Valid types: i8, u8, i16, u16, f32, i32, u32, f64, i64, u64.
 # -- address_physical

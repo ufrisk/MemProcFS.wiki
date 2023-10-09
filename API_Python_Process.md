@@ -65,6 +65,15 @@ process.memory.read(int: address_virtual, int: bytes_to_read, opt int: flags) # 
 #   0010    b8 00 00 00 00 00 00 00  40 00 00 00 00 00 00 00   ........@.......
 
 
+# Read memory from process virtual address space (multiple ranges).
+# -- list of virtual ranges
+# -- flags = optional read flags memprocfs.FLAG_*.
+# -- return
+process.memory.read(list: virtual_ranges, opt int: flags) # -> bytes
+# example:
+#   process.memory.read( [[0x7FF750930000, 0x20], [0x7FF750934000, 0x10]] ) -> [b'..', b'..']
+
+
 # Read a single native data type from memory.
 # Valid types: i8, u8, i16, u16, f32, i32, u32, f64, i64, u64.
 # -- address_virtual

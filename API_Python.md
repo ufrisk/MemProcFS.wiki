@@ -2,7 +2,7 @@
 
 **MemProcFS is available on Python pip!** `pip install memprocfs`
 
-**If installing on Linux** supporting packages may be required: `sudo apt-get install make gcc pkg-config libusb-1.0 libusb-1.0-0-dev fuse libfuse-dev openssl libssl-dev lz4 liblz4-dev` Some functionality may be degraded on Linux. Please see the Linux section for more information.
+**If installing on Linux** supporting packages may be required: `sudo apt-get install make gcc pkg-config libusb-1.0 libusb-1.0-0-dev libfuse2 libfuse-dev openssl libssl-dev lz4 liblz4-dev` Some functionality may be degraded on Linux. Please see the Linux section for more information.
 
 Most functionality in MemProcFS is exported in a Python API. To make things easier the API is packaged in a pip package which is available as [`memprocfs`](https://pypi.org/project/memprocfs/) on Python PIP. This is also the preferred way of installing the Python package even though it's completely possible to compile and install locally or to run it from the MemProcFS folder.
 

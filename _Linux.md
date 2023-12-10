@@ -3,22 +3,22 @@ MemProcFS on Linux
 
 **MemProcFS is supported on Linux with some limitations ([see below](#Limitations)). However; MemProcFS will only analyze Windows memory images - not Linux memory!**
 
-Pre-built Linux binaries exist for x64 and aarch64 (RPi4). MemProcFS is dependent on the following packages: `sudo apt-get install libusb-1.0 fuse lz4`
+Pre-built Linux binaries exist for x64 and aarch64 (RPi4). MemProcFS is dependent on the following packages: `sudo apt-get install libusb-1.0 libfuse2 lz4`
 
 It's possible to use the MemProcFS either as a FUSE file system or via its C/C++ or Python API.
 
-The Python version of MemProcFS requires Python 3.6+ and is available on Python pip. Please install with: `pip install memprocfs` or `pip3 install memprocfs`. Make the dependencies are covered before installing: `sudo apt-get install make gcc pkg-config libusb-1.0 libusb-1.0-0-dev fuse libfuse-dev lz4 liblz4-dev`
+The Python version of MemProcFS requires Python 3.6+ and is available on Python pip. Please install with: `pip install memprocfs` or `pip3 install memprocfs`. Make the dependencies are covered before installing: `sudo apt-get install make gcc pkg-config libusb-1.0 libusb-1.0-0-dev libfuse2 libfuse-dev lz4 liblz4-dev`
 
 
 
 ## Building:
-MemProcFS is dependent on packages, before building please do a: `sudo apt-get install make gcc pkg-config libusb-1.0 libusb-1.0-0-dev fuse libfuse-dev lz4 liblz4-dev`
+MemProcFS is dependent on packages, before building please do a: `sudo apt-get install make gcc pkg-config libusb-1.0 libusb-1.0-0-dev libfuse2 libfuse-dev lz4 liblz4-dev`
 
 MemProcFS is also available on the [LeechCore library](https://github.com/ufrisk/LeechCore). Clone leechcore and place it alongside MemProcFS. First build LeechCore. Then build MemProcFS vmm.so by typing `make` in the` MemProcFS/vmm` directory. Then build the MemProcFS FUSE wrapper by typing `make` in the` MemProcFS/memprocfs` directory.
 
 #### Example Build Commands:
 ```bash
-~$  sudo apt-get install make gcc pkg-config libusb-1.0 libusb-1.0-0-dev fuse libfuse-dev lz4 liblz4-dev
+~$  sudo apt-get install make gcc pkg-config libusb-1.0 libusb-1.0-0-dev libfuse2 libfuse-dev lz4 liblz4-dev
 ~$  mkdir build
 ~$  cd build
 ~/build$  git clone https://github.com/ufrisk/LeechCore

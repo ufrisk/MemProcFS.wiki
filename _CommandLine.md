@@ -205,12 +205,13 @@ Each loglevel item may be specified as either:
 
 * `[loglevel]` = apply [loglevel] to all modules.
 * `[module]:[loglevel]` = apply [loglevel] to specified [module].
+* `f:[loglevel]` = apply [loglevel] to all modules and log its output to file specified in `-logfile` option.
 * `f:[module]:[loglevel]` = apply [loglevel] to specified [module] and log its output to file specified in `-logfile` option.
 
 #### Examples: 
 * `-loglevel 4` = Set default log level to verbose (4)
 * `-loglevel 4,vmm:7` = Set default log level to verbose (4) and loglevel of the VMM module to all.
-* `-loglevel f::4,f:registry:7` = Enable verbose file logging to file specified in `-logfile <file>` option except for registry module which will log all to file.
+* `-loglevel f:4,f:registry:7` = Enable verbose file logging to file specified in `-logfile <file>` option except for registry module which will log all to file.
 
 </details>
 

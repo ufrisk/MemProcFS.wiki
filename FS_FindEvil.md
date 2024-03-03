@@ -14,6 +14,7 @@ The files in the **findevil** directories are listed in the table below:
 | findevil.txt         | Result file with possible detections of evil.                                |
 | readme.txt           | README file.                                                                 |
 | yara.txt             | Detailed information about YR_* detections. ´                                |
+| yara_rules.txt       | YARA rules that triggered triggered detections.                              |
 
 Files in the _findevil_ directory is read-only.
 

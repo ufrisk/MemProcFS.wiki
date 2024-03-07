@@ -12,7 +12,7 @@ The minidump file contains:
 Minidump files are reconstructed on a best-effort basis. Process memory may be valid, missing or zero-padded depending whether the backing memory is available or inaccessible due to paging.
 
 Minidump files are only generated if certain prerequisites are met:
- 1) The process must be an active user-mode process. Special "kernel" processes such as System, Registry and MemCompression won't have minidump files generated.
+ 1) The process must be an active user-mode process. Special processes such as System, Registry, LSASS and MemCompression won't have minidump files generated.
  2) If debug symbols from the Microsoft symbol server is missing certain functionality will be missing (Threads). The minidump will however still be generated.
 
 The minidump.dmp file is read-only.

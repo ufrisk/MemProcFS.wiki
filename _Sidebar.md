@@ -79,4 +79,5 @@
 
 ## **FAQ**
 - [__Timing & Refresh__](https://github.com/ufrisk/MemProcFS/wiki/FAQ_Timing)
+- [__DMA not working__](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA_DMA_Not_Working)
 - [__DMA on AMD/<br>Thunderbolt__](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA_AMD_Thunderbolt)

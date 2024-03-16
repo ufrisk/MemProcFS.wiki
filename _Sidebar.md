@@ -76,3 +76,7 @@
 - [__C Plugins__](https://github.com/ufrisk/MemProcFS/wiki/Dev_C)
 - [__Rust Plugins__](https://github.com/ufrisk/MemProcFS/wiki/Dev_Rust)
 - [__Python Plugins__](https://github.com/ufrisk/MemProcFS/wiki/Dev_Python)
+
+## **FAQ**
+- [__Timing & Refresh__](https://github.com/ufrisk/MemProcFS/wiki/FAQ_Timing)
+- [__DMA on AMD/<br>Thunderbolt__](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA_AMD_Thunderbolt)

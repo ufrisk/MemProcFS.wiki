@@ -176,6 +176,13 @@ This is done by looking at potential DTBs without any related process in the fil
 
 ---
 
+| `TIME_CHANGE`         | System Time Change          |
+| --------------------- | --------------------------- |
+| Description:          | TIME_CHANGE reports a system time change backwards in time to a time before the boot time. A system time change is not malicious in itself but may provide important context. |
+| False&nbsp;Positives: | LOW                         |
+
+---
+
 | `PE_NOLINK`           | Unlinked Modules            |
 | --------------------- | --------------------------- |
 | Description:          | PE_NOLINK locates malware in image virtual address descriptors which is not linked from the in-process PEB/Ldr lists. |

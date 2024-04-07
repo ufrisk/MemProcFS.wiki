@@ -1,5 +1,7 @@
 # MemProcFS Remoting
 
+> :warning: **MemProcFS Remoting and LeechAgent is only available on Windows**. It is not possible to either install **nor connect** to a remote system from Linux.
+
 MemProcFS Remoting allows for extremely efficient remote memory analysis and forensics over the network!
 
 Open source memory forensics at scale in corporate active-directory settings are now a real possibility!

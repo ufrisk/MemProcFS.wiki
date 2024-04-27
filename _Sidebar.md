@@ -31,6 +31,7 @@
   - [__yara__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Yara)
 - [__misc__](https://github.com/ufrisk/MemProcFS/wiki/FS_Misc)
   - [__bitlocker__](https://github.com/ufrisk/MemProcFS/wiki/FS_BitLocker)
+  - [__eventlog__](https://github.com/ufrisk/MemProcFS/wiki/FS_Misc_Eventlog)
   - [__phys2virt__](https://github.com/ufrisk/MemProcFS/wiki/FS_Phys2Virt)
   - [__procinfo__](https://github.com/ufrisk/MemProcFS/wiki/FS_Misc_ProcInfo)
   - __search__

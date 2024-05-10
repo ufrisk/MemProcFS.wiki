@@ -5,10 +5,11 @@ The directory _sys/proc_ exists as a sub-directory to the file system root.
 The directory contains process related information in a convenient tree format.
 
 The files in the **sys/proc** directory are listed in the table below:
-| File            | Description                                                             |
-| --------------- | ----------------------------------------------------------------------- |
-| proc.txt        | Process tree - list processes and their parent processes in a tree view |
-| proc-v.txt      | Process tree verbose - also list process image path and command line    |
+| File            | Description                                                              |
+| --------------- | ------------------------------------------------------------------------ |
+| proc.txt        | Process tree - list processes and their parent processes in a tree view. |
+| proc-v.txt      | Process tree verbose - also list process image path and command line.    |
+| proc-time.txt   | Process list - sorted by creation time.                                  |
 
 Files in the _sys/proc_ directory are read-only.
 

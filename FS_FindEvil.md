@@ -230,6 +230,24 @@ This is done by looking at potential DTBs without any related process in the fil
 | Description:          | NOIMAGE_RX locates malware with read/execute (RX) pages in the page table which does not belong to image (module) virtual address descriptors. |
 | False&nbsp;Positives: | MEDIUM : RX memory should be relatively rare on most systems; but in some processes with Just-In-Time code (JIT) it may be common. Number of pages reported is limited to 4 per VAD. Detection is avoided on some processes.  |
 
+---
+
+| `UM_APC`              | User-Mode APC hook                        |
+| --------------------- | ----------------------------------------- |
+| Description:          | UM_APC locates an APC hook - commonly used by malware to hide execution. |
+| False&nbsp;Positives: | LOW                                       |
+
+<details><summary>Additional Information:</summary>
+
+In the Description field of the `UM_APC` detection the following data will be shown in order:
+1) ApcNormalRoutine
+2) ApcNormalContext Address and description
+3) ApcSystemArgument1 Address and description
+4) ApcSystemArgument2 Address and description
+5) Thread ID (TID)
+
+</details>
+
 
 
 ### For Developers

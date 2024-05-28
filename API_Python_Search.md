@@ -48,6 +48,7 @@ search.pid             # int: process id (if virtual memory search). ex: search.
 search.addr_max        # int: max address to search. ex: search.addr_max -> 140737488355327
 search.addr_min        # int: min address to search. ex: search.addr_min -> 0
 search.flags           # int: combination of one or multiple memprocfs.FLAGS_*. ex: search.flags -> 1
+search.strategy        # str: search strategy. possible values: 'default', 'pte', 'vad'. ex: search.strategy = 'pte'
 ```
 
 ### Methods:

@@ -26,6 +26,7 @@
   - [__findevil__](https://github.com/ufrisk/MemProcFS/wiki/FS_FindEvil)
   - [__json__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_JSON)
   - [__ntfs__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Ntfs)
+  - [__prefetch__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Prefetch)
   - [__timeline__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Timeline)
   - [__web__](https://github.com/ufrisk/MemProcFS/wiki/FS_Web)
   - [__yara__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Yara)

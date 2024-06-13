@@ -141,6 +141,13 @@ Network connections.
 
 
 
+<details><summary>type: prefetch</summary>
+
+Prefetch information. `num`: number of executions (runs)., `desc`: executable file name, `desc2`: run_count + file + run_times(x8).
+</details>
+
+
+
 <details><summary>type: process</summary>
 
 Process information. `obj`: object address., `hex`: exe base address in memory. `desc`: process kernel path, `desc2`: flags, user, user-mode path, command line, create-time.

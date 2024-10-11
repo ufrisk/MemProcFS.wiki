@@ -10,10 +10,6 @@ If using the Python API outside the Python PIP package please note that Python m
 
 The Python pip package is a native binary CPython C Extension. It has been tested on 64-bit Windows and Linux (x64) as well as on 64-bit ARM (RPi4).
 
-An introduction demo is available on YouTube.
-
-<a href="https://www.youtube.com/watch?v=pLFU1lxBNM0" alt="Demo of MemProcFS Python API" target="_new"><img src="http://img.youtube.com/vi/pLFU1lxBNM0/0.jpg" height="350"/>
-
 
 
 ## Installing:

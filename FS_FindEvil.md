@@ -141,6 +141,13 @@ This is done by looking at potential DTBs without any related process in the fil
 
 ---
 
+| `PROC_BASEADDR`       | Process base address mismatch             |
+| --------------------- | ----------------------------------------- |
+| Description:          | PROC_BASEADDR is an indication or process hollowing. Flags if the PEB.ImageBaseAddress does not match EPROCESS.SectionBaseAddress. |
+| False&nbsp;Positives: | MEDIUM: Relatively few false positives, but may trigger on legit processes. |
+
+---
+
 | `PROC_NOLINK`         | Module not found in EPROCESS linked list  |
 | --------------------- | ----------------------------------------- |
 | Description:          | PROC_NOLINK will flag if the process does not exist in the kernel _EPROCESS linked list. |

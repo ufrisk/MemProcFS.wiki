@@ -26,6 +26,7 @@ The core MemProcFS virtual memory manager.
 vmm.vfs            # VmmVfs: see methods below. ex: vmm.vfs -> Vfs
 vmm.maps           # VmmMaps: see methods below. ex: vmm.maps -> Maps
 vmm.memory         # VmmMaps: see methods below. ex: vmm.memory -> PhysicalMemory
+vmm.kernel.build   # int: the kernel build number.
 vmm.kernel.pdb     # VmmPdb: the kernel debug symbols. ex: vmm.kernel.pdb -> Pdb:nt
 vmm.kernel.process # VmmProcess: the kernel process. ex: vmm.kernel.process -> Process:4
 ```
@@ -240,6 +241,33 @@ vmm.maps.user() # -> list:dict
 #    ...]
 
 
+# Retrieve kernel device information.
+# -- return
+vmm.maps.kdevice() # -> list:dict
+# example:
+#   vmm.maps.kdevice() ->
+#   [{'va': 18446697356379880928, 'depth': 0, 'type': 0, 'type_name': 'FILE_DEVICE_BUS_EXTENDER', 'va_driver_object': 18446697356459971328, 'va_attached_device': 0, 'va_file_system_device': 0, 'volume_info_str': ''},
+#    ...]
+
+
+# Retrieve kernel driver information.
+# -- return
+vmm.maps.kdriver() # -> list:dict
+# example:
+#   vmm.maps.kdriver() ->
+#   [{'va': 18446697356381322544, 'name': 'RAW', 'path': '\\FileSystem\\RAW', 'service_key_name': '', 'major_function': [18446735291007860560, ...]},
+#    ...]
+
+
+# Retrieve kernel named objects information.
+# -- return
+vmm.maps.kobject() # -> list:dict
+# example:
+#   vmm.maps.kobject() ->
+#   [{'va': 18446714959288364592, 'va_parent': 0, 'name': '\\', 'type': 'Directory', 'va_child': [18446697356386645024, ...]},
+#    ...]
+
+
 # Retrieve services information.
 # -- return = dict keyed by service ordinal.
 vmm.maps.service() # -> dict:dict
@@ -264,12 +292,25 @@ vmm.maps.pfn(list<int>: pfns_to_query) # -> dict:dict
 #    2: {'pfn': 2, 'pid': 0, 'va': 0, 'va-pte': 18446639966764083528, 'tp': 'Bad', 'tpex': 'Unused'}}
 
 
-# Retrieve kernel pool allocations.
+# Retrieve all kernel pool allocations.
 # Pool allocations are sorted by pool tag and virtual address.
 # -- return
 vmm.maps.pool() # -> dict
 # example:
 #   vmm.maps.pool() ->
+#   { 'va':  {18446690201385311152: {'va': 18446690201385311152, 'cb': 384, 'alloc': True, 'tpPool': 1, 'tpSS': 1, 'dwTag': 1701603654, 'tag': 'File'},
+#             ... }
+#   { 'tag': {'File': {18446690201385311152: {'va': 18446690201385311152, 'cb': 384, 'alloc': True, 'tpPool': 1, 'tpSS': 1, 'dwTag': 1701603654, 'tag': 'File'},
+#                      ...},
+#             ...}}
+
+# Retrieve only specific kernel pool allocations by pool tag.
+# List consisting of string, bytes or integers are allowed.
+# Pool allocations are sorted by pool tag and virtual address.
+# -- return
+vmm.maps.pool(opt list<string|bytes|int> pooltags) # -> dict
+# example:
+#   vmm.maps.pool(['File', b'MmSt']) ->
 #   { 'va':  {18446690201385311152: {'va': 18446690201385311152, 'cb': 384, 'alloc': True, 'tpPool': 1, 'tpSS': 1, 'dwTag': 1701603654, 'tag': 'File'},
 #             ... }
 #   { 'tag': {'File': {18446690201385311152: {'va': 18446690201385311152, 'cb': 384, 'alloc': True, 'tpPool': 1, 'tpSS': 1, 'dwTag': 1701603654, 'tag': 'File'},

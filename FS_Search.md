@@ -10,10 +10,12 @@ The files in the **search/bin** directories are listed in the table below:
 | addr-min.txt         | Minimum address to search from.                                              |
 | addr-max.txt         | Maximum address to search to.                                                |
 | align.txt            | Byte-alignment of search (1, 2, 4, 8, 16, 0x1000 bytes etc.).                |
+| ptr32.txt            | Search for 32-bit pointer references. See below for additional info.         |
+| ptr64.txt            | Search for 64-bit pointer references. See below for additional info.         |
 | readme.txt           | README file.                                                                 |
 | reset.txt            | Write 1 to prepare for new search / abort on-going search / empty previous search. |
 | result.txt           | Addresses with search matches.                                               |
-| search.txt           | The search term in hexascii. Please see below for additional info.           |
+| search.txt           | The search term in hexascii. See below for additional info.                  |
 | search-skip-bitmask.txt | Bitmask applied to each bit of search.txt.<br>0 = search normally. 1 = wildcard search of the specific bit. |
 | status.txt           | Status of an ongoing or completed search.                                    |
 
@@ -24,11 +26,15 @@ Files in the _search/bin_ directories are read-write with the exception of _read
 
 ### Search
 
-Before a search is initiated it's possible to set optional constraints, such as min and max address, search alignment and any wildcard characters in the _search-skip-bitmask.txt_ bitmask.
+Before a search is initiated it's possible to set optional constraints, such as min and max address, search alignment and any wildcard characters in the `search-skip-bitmask.txt` bitmask.
 
-The search is initiated by writing a hexascii term into the file _search.txt_. Once written the search starts immediately.
+The search is initiated by writing a hexascii term into the file `search.txt`. Once written the search starts immediately.
 
-It's possible to follow the status of the search by monitoring _status.txt_. It's also possible to abort/clear a previous search by writing 1 into _reset.txt_ - this will allow for new search.
+It's possible to follow the status of the search by monitoring `status.txt`. It's also possible to abort/clear a previous search by writing 1 into `reset.txt` - this will allow for new search.
+
+#### Pointer Search
+
+It's possible to search for pointers by writing to the `ptr32.txt` or `ptr64.txt` files. The search is automatically initiated with alignment 4 for 32-bit pointers and alignment 8 for 64-bit pointers.
 
 
 

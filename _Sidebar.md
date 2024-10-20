@@ -57,6 +57,7 @@
 
 ## **Per-Process File System**
 - [__(root)__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process)
+- [__console__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Console)
 - [__files__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Files)
 - [__handles__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Handles)
 - [__heaps__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Heaps)

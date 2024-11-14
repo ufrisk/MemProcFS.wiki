@@ -19,15 +19,22 @@ The file _files.txt_ have the following format:
 ```
    # OBJECT_ADDRESS   TYPE     SIZE NAME                     PATH
 =================================================================    
-0000 ffff8e03a085a830 Data     2560 svchost.exe.mui          \Windows\System32\en-US\svchost.exe.mui
-0001 ffff8e03a0a96670 Data    17920 oleaccrc.dll.mui         \Windows\System32\en-US\oleaccrc.dll.mui
-0002 ffff8e03a0a9a1d0 Data     5632 twinui.pcshell.dll.mui   \Windows\System32\en-US\twinui.pcshell.dll.mui
+0000 ffff8e03a085a830 D---     2560 svchost.exe.mui          \Windows\System32\en-US\svchost.exe.mui
+0001 ffff8e03a0a96670 D---    17920 oleaccrc.dll.mui         \Windows\System32\en-US\oleaccrc.dll.mui
+0002 ffff8e03a0a9a1d0 D---     5632 twinui.pcshell.dll.mui   \Windows\System32\en-US\twinui.pcshell.dll.mui
 ...
-01b0 ffff8e03a7809950 Cache 1118208 System.evtx              \Windows\System32\winevt\Logs\System.evtx
-01b1 ffff8e03a780a120 Cache 5312512 Security.evtx            \Windows\System32\winevt\Logs\Security.evtx
-01b2 ffff8e03a780a2b0 Cache 1118208 Windows PowerShell.evtx  \Windows\System32\winevt\Logs\Windows PowerShell.evtx
+01b0 ffff8e03a7809950 DC--  1118208 System.evtx              \Windows\System32\winevt\Logs\System.evtx
+01b1 ffff8e03a780a120 DC--  5312512 Security.evtx            \Windows\System32\winevt\Logs\Security.evtx
+01b2 ffff8e03a780a2b0 DC--  1118208 Windows PowerShell.evtx  \Windows\System32\winevt\Logs\Windows PowerShell.evtx
 ...
 ```
+
+| TYPE | Description        |
+| ---- | ------------------ |
+| `D`  | Data backed file   |
+| `C`  | Cache backed file  |
+| `I`  | Image backed file  |
+| `X`  | Duplicate file (file exists with same name and contents, but different file handle) |
 
 Files in the _forensic/files_ directory and its sub-directories are read-only.
 

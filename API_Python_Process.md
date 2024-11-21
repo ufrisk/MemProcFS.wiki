@@ -227,6 +227,19 @@ process.maps.thread() # -> list:dict
 #    ...]
 
 
+# Retrieve process thread callstack information.
+# -- tid = thread id.
+# -- flags = 0, FLAG_NOCACHE or FLAG_FORCECACHE_READ.
+# -- return
+process.maps.thread_callstack(int: tid, opt int flags) # -> list:dict
+# example:
+#   process.maps.thread_callstack(9816) ->
+#   [{'pid': 372, 'tid': 9816, 'i': 0, 'va-retaddr': 140724608669956, 'va-rsp': 0, 'va-base-sp': 0, 'displacement': 0, 'type': ''},
+#    {'pid': 372, 'tid': 9816, 'i': 1, 'va-retaddr': 140724662236621, 'va-rsp': 394261768, 'va-base-sp': 394261776, 'displacement': 20, 'type': 'ZwUserMsgWaitForMultipleObjectsEx'},
+#{'pid': 372, 'tid': 9816, 'i': 2, 'va-retaddr': 140724006932600, 'va-rsp': 394261776, 'va-base-sp': 394261840, 'displacement': 29, 'type': 'RealMsgWaitForMultipleObjectsEx'},
+#{'pid': 372, 'tid': 9816, 'i': 3, 'va-retaddr': 0, 'va-rsp': 394261840, 'va-base-sp': 394262000, 'displacement': 376, 'type': 'CoreSC::xwProcessNL'}]
+
+
 # Retrieve unloaded modules.
 # -- return
 process.maps.unloaded_module() # -> list:dict

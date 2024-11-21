@@ -259,8 +259,9 @@ process.maps.vad(opt int: is_identify_modules) # -> list:dict
 #     'prototype': 18446663847587408016, 'prototype-len': 128, 'mem_commit': False, 'commit_charge': 0,
 #     'protection': '--rw--', 'type': 'Pf   ', 'tag': ''},
 #    ...]
+```
 
-
+```
 # Retrieve extended VAD map.
 # -- page_start = start page number.
 # -- page_count = number of pages.

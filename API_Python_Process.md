@@ -116,40 +116,45 @@ Please see **[`VmmScatterMemory`](API_Python_ScatterMemory)** for information ab
 vmm.memory.scatter_initialize(opt int: flags) # -> VmmScatterMemory
 # example:
 #   vmm.memory.scatter_initialize(memprocfs.FLAG_NOCACHE) -> VmmScatterMemory
+```
 
-
+```Python
 # Write data (if supported) to already mapped process virtual memory.
 # -- address_virtual
 # -- data
 process.memory.write(int: address_virtual, bytes: data) # -> None
 # example:
 #   process.memory.write(0x7FF750930000, b'0000')
+```
 
-
+```Python
 # Translate virtual process memory to physical memory
 # -- address_virtual
 # -- return
 process.memory.virt2phys(int: address_virtual) # -> int
 # example:
 #   process.memory.virt2phys(0x7FFAC7890000) -> 4704169984
+```
 
-
+```Python
 # Retrieve a single module by its name.
 # -- module_name
 # -- return
 process.module(str: module_name) # -> VmmModule
 # example:
 #   process.module('kernel32.dll') -> Module:4280:KERNEL32.DLL
+```
 
-
+```Python
 # List all modules loaded by the process.
 # -- return
 process.module_list() # -> list:VmmModule
 # example:
 #   process.module_list() ->
 #   [Module:4280:Explorer.EXE, Module:4280:ntdll.dll, Module:4280:KERNEL32.DLL, ...]
+```
 
-
+```Python
 # Search virtual memory
 # See API documentation for search/yara.
 # -- addr_min = opt int: min virtual address to search.
@@ -159,8 +164,9 @@ process.module_list() # -> list:VmmModule
 process.search(opt int: addr_min, opt int: addr_max, opt int: flags) # -> VmmSearch
 # example:
 #   process.search(0, 0x200000000, memprocfs.FLAG_NOCACHE) -> VmmSearch:Virtual:420
+```
 
-
+```Python
 # Yara search virtual memory
 # See API documentation for search/yara.
 # -- rules = list str: yara rule(s) to use to search. str or list of str.
@@ -172,8 +178,9 @@ process.search(opt int: addr_min, opt int: addr_max, opt int: flags) # -> VmmSea
 process.search_yara(list str: rules, opt int: min, opt int: max, opt int: results, opt int: flags) # -> VmmYara
 # example:
 #   process.search_yara('c:/temp/rules.yar', 0, 0x200000000, 1000, memprocfs.FLAG_NOCACHE) -> VmmYara:Virtual:420
+```
 
-
+```Python
 # Retrieve process handle information.
 # -- return
 process.maps.handle() # -> list:dict
@@ -183,8 +190,9 @@ process.maps.handle() # -> list:dict
 #     'pooltag': 1852143173, 'chandle': 1, 'cpointer': 32768, 'va-object-creatinfo': 18446644053883285568,
 #     'va-securitydescriptor': 0, 'tag': '', 'type': 'Event'},
 #    ...]
+```
 
-
+```Python
 # Retrieve process heap information.
 # -- return
 process.maps.heap() # -> dict
@@ -192,7 +200,9 @@ process.maps.heap() # -> dict
 #   process.maps.heap() ->
 #   {'heap': {0: {'va': 4980736, 'tp': 1, 'heapid': 0}, ...},
 #    'segment': [{'va': 196608, 'tp': 1, 'heapid': 1, 'size': 65536}, ...]}
+```
 
+```Python
 # Retrieve process heap allocation information.
 # -- heap_address_or_number = virtual address or heap number.
 # -- return
@@ -200,8 +210,9 @@ process.maps.heapalloc(int: heap_address_or_number) # -> list
 # example:
 #   process.maps.heapalloc(1) ->
 #   [{'va': 8455984, 'tp': 1, 'size': 144}, ...]
+```
 
-
+```Python
 # Retrieve process page table entry (PTE) information.
 # -- is_identify_modules = optional value to to force module identification; default: False.
 # -- return
@@ -211,8 +222,9 @@ process.maps.pte(opt int: is_identify_modules) # -> list:dict
 #   [{'va': 12320768, 'size': 4096, 'pages': 1, 'pages-sw': 0, 'wow64': False, 'tag': '', 'flags-pte': 9223372036854775814, 'flags': '-rw-'},
 #    {'va': 12386304, 'size': 28672, 'pages': 7, 'pages-sw': 0, 'wow64': False, 'tag': '', 'flags-pte': 9223372036854775814, 'flags': '-rw-'},
 #    ...]
+```
 
-
+```Python
 # Retrieve process thread information.
 # -- return
 process.maps.thread() # -> list:dict
@@ -225,8 +237,9 @@ process.maps.thread() # -> list:dict
 #     'reg-rsp': 249820904, 'time-create': 132162320870207758,
 #     'time-exit': 0, 'time-create-str': '2019-10-22 15:34:47 UTC', 'time-exit-str': '                    ***'},
 #    ...]
+```
 
-
+```Python
 # Retrieve process thread callstack information.
 # -- tid = thread id.
 # -- flags = 0, FLAG_NOCACHE or FLAG_FORCECACHE_READ.
@@ -238,8 +251,9 @@ process.maps.thread_callstack(int: tid, opt int flags) # -> list:dict
 #    {'pid': 372, 'tid': 9816, 'i': 1, 'va-retaddr': 140724662236621, 'va-rsp': 394261768, 'va-base-sp': 394261776, 'displacement': 20, 'type': 'ZwUserMsgWaitForMultipleObjectsEx'},
 #{'pid': 372, 'tid': 9816, 'i': 2, 'va-retaddr': 140724006932600, 'va-rsp': 394261776, 'va-base-sp': 394261840, 'displacement': 29, 'type': 'RealMsgWaitForMultipleObjectsEx'},
 #{'pid': 372, 'tid': 9816, 'i': 3, 'va-retaddr': 0, 'va-rsp': 394261840, 'va-base-sp': 394262000, 'displacement': 376, 'type': 'CoreSC::xwProcessNL'}]
+```
 
-
+```Python
 # Retrieve unloaded modules.
 # -- return
 process.maps.unloaded_module() # -> list:dict
@@ -247,8 +261,9 @@ process.maps.unloaded_module() # -> list:dict
 #    process.maps.unloaded_module() ->
 #    [{'va': 140714921820160, 'size': 548864, 'wow64': False, 'name': 'ncsi.dll', 'dwCheckSum': 576105, 'dwTimeDateStamp': 3777288024, 'ft': 0},
 #     ...]
+```
 
-
+```Python
 # Retrieve virtual address descriptor (VAD) info.
 # -- is_identify_modules = optional value to to force module identification; default: False.
 # -- return
@@ -261,7 +276,7 @@ process.maps.vad(opt int: is_identify_modules) # -> list:dict
 #    ...]
 ```
 
-```
+```Python
 # Retrieve extended VAD map.
 # -- page_start = start page number.
 # -- page_count = number of pages.

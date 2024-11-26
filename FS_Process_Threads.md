@@ -10,7 +10,9 @@ Each module directory contains a number of informational files and directories r
 
 | File               | Description                                                                   |
 | ------------------ | ----------------------------------------------------------------------------- |
+| __callstack_enable.txt__ | Enable callstack parsing for the current process. *)                    |
 | __threads.txt__    | Summary of threads related to the current process.                            |
+| [tid]/__callstack.txt__ | The callstack if enabled and possible to parse.                          |
 | [tid]/__info.txt__ | Information about the current thread including its user and kernel mode stack, CPU instruction and stack pointers and additional information. |
 | [tid]/__ethread__  | The ETHREAD kernel structure.                                                 |
 | [tid]/__kstack__   | The kernel mode thread stack.                                                 |
@@ -36,9 +38,33 @@ The file _threads.txt_ contains information about threads related to the process
 0004   2788    2044 ffffd00fed45e080 5 Waiting  6 UserRequest        0  8  9        0     7ffeff16ce50                0 --           a9a000 :          6ed0000 >                0 >          6ec2000 [2020-04-05 23:53:36 UTC ::                     ***]
 0005   2788    2332 ffffd00fed775080 5 Waiting  6 UserRequest        0  8  a        0 ffffe0082798b3a0                0 --           a06000 :          5de0000 >                0 >          5dd2000 [2020-04-05 23:51:11 UTC ::                     ***]
 0006   2788    2504 ffffd00fed490040 4 Term    22 WrTerminated       0  8  9        0     7ffeff16ce50                0 --                0 :                0 >                0 >                0 [2020-04-05 23:51:14 UTC :: 2020-04-05 23:57:47 UTC]
+```
 
+
+### File: callstack.txt
+
+The _callstack.txt_ file is disabled by default. Callstack parsing must be enabled by writing `1` to the file _callstack_enable.txt_ in the module root folder.
+
+Callstack parsing is resource intense and may download a significant amount of symbol files to the local symbol cache. Callstack parsing is only available on 64-bit user-mode processes. 32-bit processes and kernel processes are not currently supported.
+
+Callstack parsing is best-effort. It may fail completely or fail in the middle of the stack trace. Results are not guaranteed to always be correct due to heuristics. It may however provide useful insights into interesting/suspicious threads.
+
+Below is an example of a _callstack.txt_ file:
 
 ```
+Index            RSP          RetAddr Module!Function+Displacement
+==================================================================
+00: 0000000000000000 00007ffd004f9904
+01: 000000000bfcf948 00007ffd0380f5cd win32u!ZwUserMsgWaitForMultipleObjectsEx+14
+02: 000000000bfcf950 00007ffce6031338 user32!RealMsgWaitForMultipleObjectsEx+1d
+03: 000000000bfcf990 00007ffd03aac315 stobject!CSSOSharedThread::ThreadProc+c8
+04: 000000000bfcfe30 00007ffd04347e94 shcore!_WrapperThreadProc+f5
+05: 000000000bfcff10 00007ffd0448a251 kernel32!BaseThreadInitThunk+14
+06: 000000000bfcff40 0000000000000000 ntdll!RtlUserThreadStart+21
+
+```
+
+
 
 ### Example
 

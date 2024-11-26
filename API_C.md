@@ -221,6 +221,13 @@ BOOL VMMDLL_MemVirt2Phys(
     _Out_ PULONG64 pqwPA
 );
 
+BOOL VMMDLL_MemCallback(
+    _In_ VMM_HANDLE hVMM,
+    _In_ VMMDLL_MEM_CALLBACK_TP tp,
+    _In_opt_ PVOID ctxUser,
+    _In_opt_ VMMDLL_MEM_CALLBACK_PFN pfnCB
+);
+
 BOOL VMMDLL_MemSearch(
     _In_ VMM_HANDLE hVMM,
     _In_ DWORD dwPID,
@@ -486,6 +493,22 @@ BOOL VMMDLL_Map_GetThread(
     _In_ VMM_HANDLE hVMM,
     _In_ DWORD dwPID,
     _Out_ PVMMDLL_MAP_THREAD *ppThreadMap
+);
+
+_Success_(return) BOOL VMMDLL_Map_GetThread_CallstackU(
+    _In_ VMM_HANDLE hVMM,
+    _In_ DWORD dwPID,
+    _In_ DWORD dwTID,
+    _In_ DWORD flags,
+    _Out_ PVMMDLL_MAP_THREAD_CALLSTACK *ppThreadCallstack
+);
+
+_Success_(return) BOOL VMMDLL_Map_GetThread_CallstackW(
+    _In_ VMM_HANDLE hVMM,
+    _In_ DWORD dwPID,
+    _In_ DWORD dwTID,
+    _In_ DWORD flags,
+    _Out_ PVMMDLL_MAP_THREAD_CALLSTACK *ppThreadCallstack
 );
 
 BOOL VMMDLL_Map_GetHandleU(

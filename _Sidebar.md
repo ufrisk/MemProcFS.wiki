@@ -3,6 +3,7 @@
 - [__Command Line__](https://github.com/ufrisk/MemProcFS/wiki/_CommandLine)
 - [__MemProcFS on ARM64__](https://github.com/ufrisk/MemProcFS/wiki/_ARM64)
 - [__MemProcFS on Linux__](https://github.com/ufrisk/MemProcFS/wiki/_Linux)
+- [__MemProcFS on macOS__](https://github.com/ufrisk/MemProcFS/wiki/_macOS)
 - [__MemProcFS Remoting__](https://github.com/ufrisk/MemProcFS/wiki/_Remoting)
 
 ## **API**

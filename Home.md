@@ -9,4 +9,4 @@ If you are interested in using MemProcFS as a part of your own project - or just
 
 If you are interesting in creating your own plugin functionality please have a look in the plugins sections in this wiki. Well documented example plugins exist for C, Rust and Python.
 
-<p align="center"><img src="https://github.com/ufrisk/MemProcFS/wiki/resources/proc_base3.png" height="190"/><img src="https://github.com/ufrisk/MemProcFS/wiki/resources/proc_modules.png" height="190"/></p>
+<p align="center"><img src="https://github.com/ufrisk/MemProcFS/wiki/resources/proc_base3.png" height="190"/><img src="https://github.com/ufrisk/MemProcFS/wiki/resources/proc_modules.png" height="190"/><img src="https://github.com/ufrisk/MemProcFS/wiki/resources/root_memprocfs_macos.png" height="190"/></p>

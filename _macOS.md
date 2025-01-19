@@ -1,14 +1,13 @@
 MemProcFS on macOS
 =============================================
 
-**MemProcFS is supported on macOS with some limitations ([see below](#Limitations)). However; MemProcFS will only analyze Windows memory images - not Linux memory!**
+**MemProcFS is supported on macOS with some limitations ([see below](#Limitations)). However; MemProcFS will only analyze Windows memory images - not Linux or macOS memory!**
 
-Pre-built macOS binaries exist for macOS running on Apple silicon. MemProcFS is dependent on macFuse which may be downloaded and installed from [here](https://github.com/macfuse/macfuse/releases/latest).
+MemProcFS is dependent on macFuse which may be downloaded and installed from [here](https://github.com/macfuse/macfuse/releases/latest).
 
 
 
 ## Limitations:
-* MemProcFS requires Apple silicon. macOS on Intel is not supported by MemProcFS.
 * MemProcFS as a mounted file system depends on **macFuse** which requires a .kext to be installed.
 * MemProcFS API availability is: C/C++/Rust. Python and Java APIs are not yet supported on macOS.
 

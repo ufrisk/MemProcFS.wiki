@@ -172,7 +172,7 @@ Please see MemProcFS `plugins/pyp_reg_*.py` plugins for example usage.
 # Convert a Windows FileTime integer to string.
 # -- ft_int = int: Windows FileTime value.
 # -- return = str: 23 char time in format: '%Y-%m-%d %H:%M:%S UTC' / '2020-01-01 23:59:59 UTC'.
-memprocfs.ft2str(ft_int) # -> str
+memprocfs.RegUtil.ft2str(ft_int) # -> str
 
 
 # Print a key-value pair on the screen with formatting
@@ -182,7 +182,7 @@ memprocfs.ft2str(ft_int) # -> str
 # -- line_length = int: optional line length; default: 80.
 # -- is_line_truncate = bool: optional truncate flag; default False.
 # -- is_value_bracked = bool: optional put value str inside []; default False.
-memprocfs.print_keyvalue(indent_int, key_str, value_str = '', line_length = 80, is_line_truncate = False, is_value_bracket = False)
+memprocfs.RegUtil.print_keyvalue(indent_int, key_str, value_str = '', line_length = 80, is_line_truncate = False, is_value_bracket = False)
 
 
 # Print a keyname/filetime pair on the screen with formatting.
@@ -192,7 +192,7 @@ memprocfs.print_keyvalue(indent_int, key_str, value_str = '', line_length = 80, 
 # -- line_length = int: optional line length; default: 80.
 # -- is_line_truncate = bool: optional truncate flag; default False.
 # -- is_value_bracked = bool: optional put value str inside []; default False.
-memprocfs.print_filetime(indent_int, key_str, ft_int, line_length = 80, is_line_truncate = False, is_value_bracket = False)
+memprocfs.RegUtil.print_filetime(indent_int, key_str, ft_int, line_length = 80, is_line_truncate = False, is_value_bracket = False)
 
 
 # Read a UTF-16 value from registry with exceptions suppressed.
@@ -200,14 +200,14 @@ memprocfs.print_filetime(indent_int, key_str, ft_int, line_length = 80, is_line_
 # -- reg_value_path = str: value path/name __OR__ bytes: raw value.
 # -- is_skip_typecheck = bool: skip typecheck (REG_SZ, REG_EXPAND_SZ); default False.
 # -- return = str: value on success, '' on fail.
-memprocfs.read_utf16(vmm, reg_value_path, is_skip_typecheck = False) # -> str
+memprocfs.RegUtil.read_utf16(vmm, reg_value_path, is_skip_typecheck = False) # -> str
 
 
 # Read an ascii value from registry with exceptions suppressed.
 # -- vmm = Vmm: MemProcFS VMM object.
 # -- reg_value_path = str: value path/name __OR__ bytes: raw value.
 # -- return = str: value on success, '' on fail.
-memprocfs.read_ascii(vmm, reg_value_path) # -> str
+memprocfs.RegUtil.read_ascii(vmm, reg_value_path) # -> str
 
 
 # Read a 64-bit 'QWORD' value from registry with exceptions suppressed.
@@ -215,7 +215,7 @@ memprocfs.read_ascii(vmm, reg_value_path) # -> str
 # -- reg_value_path = str: value path/name __OR__ bytes: raw value.
 # -- is_skip_typecheck = bool: skip typecheck; default False.
 # -- return = int: value on success, -1 on fail.
-memprocfs.read_qword(vmm, reg_value_path, is_skip_typecheck = False) # -> int
+memprocfs.RegUtil.read_qword(vmm, reg_value_path, is_skip_typecheck = False) # -> int
 
 
 # Read a 32-bit 'DWORD' value from registry with exceptions suppressed.
@@ -223,11 +223,11 @@ memprocfs.read_qword(vmm, reg_value_path, is_skip_typecheck = False) # -> int
 # -- reg_value_path = str: value path/name __OR__ bytes: raw value.
 # -- is_skip_typecheck = bool: skip typecheck; default False.
 # -- return = int: value on success, -1 on fail.
-memprocfs.read_dword(vmm, reg_value_path, is_skip_typecheck = False) # -> int
+memprocfs.RegUtil.read_dword(vmm, reg_value_path, is_skip_typecheck = False) # -> int
 
 
 # Convert a MRUListEx reg value into a list.
 # -- mrulistex_bytes = bytes: value of MRUListEx data.
 # -- return = array: int of value MRUListEx values.
-memprocfs.mrulistex_expand(mrulistex_bytes) -> list
+memprocfs.RegUtil.mrulistex_expand(mrulistex_bytes) -> list
 ```

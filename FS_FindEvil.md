@@ -255,6 +255,13 @@ In the Description field of the `UM_APC` detection the following data will be sh
 
 </details>
 
+---
+
+| `HIGH_ENTROPY`        | High entropy region                       |
+| --------------------- | ----------------------------------------- |
+| Description:          | HIGH_ENTROPY identifies memory regions with high entropy, commonly used by encrypted malware. |
+| False&nbsp;Positives: | MEDIUM : HIGH_ENTROPY memory regions are indicative of encryption regardless if it's used in malware or not. Obfuscated binaries and DRM may trigger false positives. |
+
 
 
 ### For Developers

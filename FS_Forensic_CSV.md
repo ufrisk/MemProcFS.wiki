@@ -17,6 +17,7 @@ The CSV files are described in the table below:
 | handles.csv               | Handles related to all processes.             |
 | modules.csv               | Loaded modules information.                   |
 | net.csv                   | Network connection information.               |
+| netdns.csv                | DNS cache information.                        |
 | process.csv               | Process information.                          |
 | services.csv              | Services (user mode and kernel drivers).      |
 | tasks.csv                 | Scheduled Tasks.                              |

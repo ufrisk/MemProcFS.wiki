@@ -17,9 +17,7 @@ The files in the **forensic/json** directory are listed in the table below:
 
 Files in the _forensic/json_ directory are read-only.
 
-An introduction demo is available on YouTube.
 
-<a href="https://www.youtube.com/watch?v=JcIlowlrvyI" alt="Demo of MemProcFS Python API" target="_new"><img src="http://img.youtube.com/vi/JcIlowlrvyI/0.jpg" height="350"/>
 
 ## Elasticsearch integration:
 
@@ -137,6 +135,16 @@ Module version information. `desc`: module, `desc2`: CompanyName, FileDescriptio
 
 Network connections.
 <img src="https://github.com/ufrisk/MemProcFS/wiki/resources/fc/json_net.png"/>
+</details>
+
+
+
+<details><summary>type: netdns</summary>
+
+System Cached DNS information:
+* obj: Virtual address of the DNS struct in the DNS-caching svchost.exe process.
+* desc: DNS name.
+* desc2: Type, TTL, Flags and data such as CNAME, IP-address etc.
 </details>
 
 

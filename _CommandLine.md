@@ -221,6 +221,22 @@ Each loglevel item may be specified as either:
 
 <hr>
 
+### `-memmap`
+Specify a physical memory map to use. The memory map can be either one of below types:
+
+| Type     | Description                             |
+| -------- | --------------------------------------- |
+| `none`   | No memory map in use (default setting). |
+| `auto`   | Try to auto-detect the memory map using MemProcFS if possible. DMA may stop working in some circumstances if the auto-detect fails. |
+| `<file>` | Specify a manual, user created, [physical memory map file](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA_AMD_Thunderbolt). |
+<details>
+Thunderbolt and AMD CPUs are sensitive for DMA out-of-bounds reads. If an out of bound read occurs it's likely that the active PCIe DMA link will stop working until reboot. This can to a large degree be prevented by using a memory map with the -memmap option to either PCILeech or MemProcFS.
+</details>
+
+
+
+<hr>
+
 ### `-mount`
 MemProcFS tries to mount as drive letter __M:__ by default on Windows. MemProcFS may mount at other drive letters as specified by the `-mount` option. On Linux the `-mount` option must be given with the path to mount the fuse file system on. 
 

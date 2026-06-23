@@ -304,7 +304,7 @@ Represents a loaded module, such as a .dll, .sys or .exe file.
 
 ### Attributes:
 ```Python
-module.name          # int: module name. ex: module.name -> 'KERNEL32.DLL'
+module.name          # str: module name. ex: module.name -> 'KERNEL32.DLL'
 module.fullname      # str: full name / path. ex: module.fullname -> 'C:\\Windows\\System32\\KERNEL32.DLL'
 module.process       # VmmProcess: module parent process. ex: module.process -> Process:4280
 module.is_wow64      # bool: module is 32-bit on 64-bit Windows. ex: module.is_wow64 -> False

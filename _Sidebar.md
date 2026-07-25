@@ -22,6 +22,7 @@
 - [__(root)__](https://github.com/ufrisk/MemProcFS/wiki/FS_Root)
 - [__conf__](https://github.com/ufrisk/MemProcFS/wiki/FS_Conf)
 - [__forensic__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic)
+  - [__amcache__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Amcache)
   - [__csv__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_CSV)
   - [__files__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Files)
   - [__findevil__](https://github.com/ufrisk/MemProcFS/wiki/FS_FindEvil)
@@ -75,6 +76,7 @@
 - [__token__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Token)
 - [__virt2phys__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_Virt2Phys)
 - [__vmemd__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_VMemD)
+- [__winterm__](https://github.com/ufrisk/MemProcFS/wiki/FS_Process_WinTerm)
 
 ## **Development**
 - [__Building__](https://github.com/ufrisk/MemProcFS/wiki/Dev_Building)

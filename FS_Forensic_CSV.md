@@ -4,7 +4,7 @@ The directory _forensic/csv_ exists as a sub-directory to the file system root.
 
 The directory is hidden by default. It will appear once forensic mode has been started and processing is completed.
 
-The directory contains a comma separated (csv) files that may be used to import into Excel or Timeline Explorer. Timestamps are in UTC.
+The directory contains comma-separated value (CSV) files that may be imported into Excel or Timeline Explorer. Timestamps are in UTC.
 
 The CSV files are described in the table below:
 
@@ -12,6 +12,9 @@ The CSV files are described in the table below:
 | ------------------------- | --------------------------------------------- |
 | devices.csv               | Device drivers.                               |
 | drivers.csv               | Kernel drivers.                               |
+| eventlog.csv              | Parsed Windows event log records.             |
+| eventlog_data.csv         | Structured event data values from event log records. |
+| eventlog_summary.csv      | Per-log event recovery and parsing statistics. |
 | files.csv                 | Recoverable files.                            |
 | findevil.csv              | Indicators of evil.                           |
 | handles.csv               | Handles related to all processes.             |
@@ -23,6 +26,7 @@ The CSV files are described in the table below:
 | tasks.csv                 | Scheduled Tasks.                              |
 | threads.csv               | Information about all threads on the system.  |
 | timeline_all.csv          | Amalgamation of all timelines.                |
+| timeline_eventlog.csv     | Windows event log timeline.                   |
 | timeline_kernelobject.csv | Kernel object manager objects.                |
 | timeline_net.csv          | Network timeline.                             |
 | timeline_ntfs.csv         | NTFS MFT timeline.                            |

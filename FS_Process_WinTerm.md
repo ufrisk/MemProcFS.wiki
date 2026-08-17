@@ -27,7 +27,7 @@ Files in the _winterm_ directory are read-only.
 
 ### Example
 
-The example below shows _terminal.txt_ recovered from a Windows 11 memory capture. The file is selected in Explorer and its recovered PowerShell screen and scrollback text is shown in the preview pane.
+The example below shows _terminal.txt_ recovered from a Windows 11 memory capture. The file is selected in Explorer and its recovered PowerShell screen and scrollback text is shown in notepad.
 
 [[resources/proc_winterm.png]]
 

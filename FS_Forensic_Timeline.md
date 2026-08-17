@@ -4,12 +4,13 @@ The directory _forensic/timeline_ exists as a sub-directory to the file system r
 
 The directory is hidden by default. It will appear once forensic mode has been started and processing is completed.
 
-The directory contains various system artifacts ordered by time stamp in timelines. Currently timelines are shown in text format. A JSON data format is planned for the future but not yet implemented.
+The directory contains various system artifacts ordered by timestamp in timelines. Timelines are shown in text format.
 
 The files in the **forensic/timeline** directory are listed in the table below:
 | File                           | Description                                               |
 | ------------------------------ | --------------------------------------------------------- |
 | timeline/timeline_all.txt      | All timelining information bundled into a single file.    |
+| timeline/timeline_eventlog.txt | Windows event log timeline.                               |
 | timeline/timeline_net.txt      | Network connection timeline.                              |
 | timeline/timeline_ntfs.txt     | NTFS MFT timeline.                                        |
 | timeline/timeline_process.txt  | Process timeline.                                         |

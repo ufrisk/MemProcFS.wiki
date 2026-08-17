@@ -8,7 +8,7 @@ The forensic sub-system is a collection of more thorough batch-oriented analysis
 
 Forensic mode may be enabled either via the command line parameter `-forensic` or by editing the file `forensic_enable.txt`. Both the command line parameter and the file takes a number between 1-4 to start forensic mode.
 
-The forensic mode may take some time to analyze. It will read the complete memory dump sequentially in one pass and perform multiple analysis tasks in parallel. The result will be saved to a SQLITE database. Depending on which number 1-4 was selected for startup one may open the sqlite database in the sqlite browser upon finish. Upon finish Timelines and NTFS MFT analysis amongst other things will be made available as sub-directories to the forensic directory.
+The forensic mode may take some time to analyze. It will read the complete memory dump sequentially in one pass and perform multiple analysis tasks in parallel. The result will be saved to a SQLITE database. Depending on which number 1-4 was selected for startup one may open the sqlite database in the sqlite browser upon finish. Upon finish Timelines, CSV files and NTFS MFT analysis amongst other things will be made available as sub-directories to the forensic directory.
 
 **Note! The forensic sub-system is not recommended for live memory - such as memory retrieved by the PCILeech FPGA devices due to drift/smear. Forensic mode for live memory is supported with degraded quality of results only.**
 

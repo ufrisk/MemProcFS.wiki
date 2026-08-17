@@ -34,7 +34,6 @@
   - [__yara__](https://github.com/ufrisk/MemProcFS/wiki/FS_Forensic_Yara)
 - [__misc__](https://github.com/ufrisk/MemProcFS/wiki/FS_Misc)
   - [__bitlocker__](https://github.com/ufrisk/MemProcFS/wiki/FS_BitLocker)
-  - [__eventlog__](https://github.com/ufrisk/MemProcFS/wiki/FS_Misc_Eventlog)
   - [__phys2virt__](https://github.com/ufrisk/MemProcFS/wiki/FS_Phys2Virt)
   - [__procinfo__](https://github.com/ufrisk/MemProcFS/wiki/FS_Misc_ProcInfo)
   - __search__
@@ -45,6 +44,7 @@
 - [__sys__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo)
   - [__certificates__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Certificates)
   - [__drivers__](https://github.com/ufrisk/MemProcFS/wiki/FS_Sys_Drivers)
+  - [__eventlog__](https://github.com/ufrisk/MemProcFS/wiki/FS_Sys_Eventlog)
   - [__memory__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Memory)
   - [__objects__](https://github.com/ufrisk/MemProcFS/wiki/FS_Sys_Objects)
   - [__net__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Network)

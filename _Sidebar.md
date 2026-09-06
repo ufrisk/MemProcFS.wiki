@@ -50,6 +50,7 @@
   - [__net__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Network)
   - [__pool__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Pool)
   - [__proc__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Process)
+    - [__cpu__](https://github.com/ufrisk/MemProcFS/wiki/FS_Sys_Cpu)
   - [__services__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Services)
   - [__syscall__](https://github.com/ufrisk/MemProcFS/wiki/FS_SysInfo_Syscall)
   - [__sysinfo__](https://github.com/ufrisk/MemProcFS/wiki/FS_Sys_Sysinfo)

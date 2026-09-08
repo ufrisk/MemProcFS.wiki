@@ -79,6 +79,7 @@ regkey.path     # str: key path. ex: regkey.path -> 'HKLM\\SOFTWARE\\Microsoft\\
 regkey.parent   # VmmRegKey: parent registry key. ex: regkey.parent -> RegKey:CurrentVersion
 regkey.time_int # int: key last write time. ex: regkey.time_int -> 131983260431204405
 regkey.time_str # str: key last write time. ex: regkey.time_str -> '2019-03-29 09:40:43 UTC'
+regvalue.name_original # str: original value name. ex: regkey.name -> 'Run'
 ```
 
 ### Methods:
@@ -125,6 +126,7 @@ regvalue.parent # VmmRegKey: parent registry key. ex: regvalue.parent -> RegKey:
 regvalue.size   # int: value byte size. ex: regvalue.size -> 90
 regvalue.type   # int: value type as memprocfs.WINREG_*. ex: regvalue.type -> 2
 regvalue.value  # bytes: the raw registry value as a bytes object. ex: regvalue.value -> b'%\x00P\x00r\x00o\x00g\x00r\x00a\x00m\x00F ...'
+regvalue.name_original # str: original value name. ex: regvalue.name_original -> 'SecurityHealth'
 ```
 
 ### Methods:

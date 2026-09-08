@@ -79,7 +79,7 @@ regkey.path     # str: key path. ex: regkey.path -> 'HKLM\\SOFTWARE\\Microsoft\\
 regkey.parent   # VmmRegKey: parent registry key. ex: regkey.parent -> RegKey:CurrentVersion
 regkey.time_int # int: key last write time. ex: regkey.time_int -> 131983260431204405
 regkey.time_str # str: key last write time. ex: regkey.time_str -> '2019-03-29 09:40:43 UTC'
-regvalue.name_original # str: original value name. ex: regkey.name -> 'Run'
+regkey.name_original # str: original value name. ex: regkey.name -> 'Run'
 ```
 
 ### Methods:
